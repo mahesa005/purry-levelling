@@ -15,8 +15,8 @@ INCLUDE_DIR = include
 TARGET = $(BIN_DIR)/game
 
 # Source files
-SRCS = $(wildcard $(SRC_DIR)/*.cpp)
-OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
+SRCS = $(shell find $(SRC_DIR) -name "*.cpp")
+OBJS = $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SRCS))
 
 # Main targets
 all: directories $(TARGET)
@@ -31,6 +31,7 @@ $(TARGET): $(OBJS)
 
 # Compile source files into object files
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Run the game
