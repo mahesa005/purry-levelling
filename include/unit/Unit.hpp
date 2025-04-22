@@ -23,6 +23,7 @@ protected:
 
 public:
     Unit( // user defined constructor
+        std::string& name,
         int health,
         int level,
         int max_health,
