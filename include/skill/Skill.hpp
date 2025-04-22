@@ -22,9 +22,11 @@ private:
 public:
     Skill(); // Default constructor
     Skill(string name, int manaCost, int masteryCost, int Damage, double effectChance, Effect *effect);
-    ~Skill();                             // Default constructor
-    Skill(const Skill &other);            // Copy constructor
-    Skill &operator=(const Skill &other); // Copy assignment operator
+    ~Skill();                                  // Default constructor
+    Skill(const Skill &other);                 // Copy constructor
+    Skill &operator=(const Skill &other);      // Copy assignment operator
+    bool operator==(const Skill &other) const; // Equality operator
+    string getName() const;
     void displaySkill();
 };
 

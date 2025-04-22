@@ -33,13 +33,25 @@ Skill &Skill::operator=(const Skill &other)
 
 void Skill::displaySkill()
 {
+    std::cout << "=====================================" << std::endl;
     std::cout << "Skill Name: " << name << std::endl;
     std::cout << "Mana Cost: " << manaCost << std::endl;
     std::cout << "Mastery Cost: " << masteryCost << std::endl;
     std::cout << "Damage: " << Damage << std::endl;
     std::cout << "Effect Chance: " << effectChance * 100.0 << "%" << std::endl;
+    std::cout << "=====================================" << std::endl;
     if (effect != nullptr)
     {
         effect->displayEffect();
     }
+}
+
+bool Skill::operator==(const Skill &other) const
+{
+    return name == other.name && manaCost == other.manaCost && masteryCost == other.masteryCost && Damage == other.Damage && effectChance == other.effectChance;
+}
+
+string Skill::getName() const
+{
+    return name;
 }
