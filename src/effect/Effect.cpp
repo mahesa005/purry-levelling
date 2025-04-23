@@ -1,0 +1,25 @@
+#include "../include/effect/Effect.hpp"
+
+Effect::Effect() : name(""), description(""), duration(0), remainingDuration(0) {}
+Effect::Effect(string name, string description, int duration) : name(name), description(description), duration(duration), remainingDuration(0) {}
+Effect::~Effect() {}
+Effect::Effect(const Effect &other) : name(other.name), description(other.description), duration(other.duration), remainingDuration(other.remainingDuration) {}
+Effect &Effect::operator=(const Effect &other)
+{
+    if (this != &other)
+    {
+        name = other.name;
+        description = other.description;
+        duration = other.duration;
+        remainingDuration = other.remainingDuration;
+    }
+    return *this;
+}
+
+void Effect::displayEffect()
+{
+    cout << "Effect Name: " << name << endl;
+    cout << "Description: " << description << endl;
+    cout << "Duration: " << duration << endl;
+    cout << "Remaining Duration: " << remainingDuration << endl;
+}
