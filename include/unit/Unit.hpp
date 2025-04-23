@@ -38,7 +38,10 @@ public:
         int mana_rgn,
         int atk_damage,
         const std::vector<Skill>& skills,
-        const std::vector<Effect>& active_effects
+        const std::vector<Effect>& active_effects,
+        int strength,
+        int agility,
+        int intelligence
     );
 
     Unit(const Unit& other); //copy constructor
