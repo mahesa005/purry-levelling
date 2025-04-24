@@ -4,6 +4,9 @@
 #include <vector>
 #include <map>
 
+class Skill;   // forward
+class Effect;  // forward
+
 class Unit { // Basic class for all living entities in the purry levelling game
 protected:
 // Attributes of a unit
@@ -16,8 +19,8 @@ protected:
     int maxMana;
     int manaRgn;
     int atkDamage;
-    vector<Skill> skills; // skills that a unit has (can be > 1)
-    vector<Effect> activeEffects; // effects that are active on a unit
+    std::vector<Skill> skills; // skills that a unit has (can be > 1)
+    std::vector<Effect> activeEffects; // effects that are active on a unit
 
     // stats
     int strength;
@@ -35,8 +38,8 @@ public:
         int max_mana,
         int mana_rgn,
         int atk_damage,
-        const vector<Skill>& skills,
-        const vector<Effect>& active_effects,
+        const std::vector<Skill>& skills,
+        const std::vector<Effect>& active_effects,
         int strength,
         int agility,
         int intelligence
@@ -57,6 +60,9 @@ public:
     int getHealthRgn() const;
     void setHealthRgn(int healthRgn);
 
+    int getMaxHealth() const;
+    void setMaxHealth(int maxHealth);
+
     int getCurrMana() const;
     void setCurrMana(int mana);
 
@@ -69,13 +75,13 @@ public:
     int getAtkDmg() const;
     void setAtkDmg(int atkDamage);
 
-    const vector<Skill>& getSkills() const;
+    const std::vector<Skill>& getSkills() const;
     const Skill& getSkill(Skill& skill) const;
 
     void addSkill(Skill& skill);
     void removeSkill(Skill& skill);
 
-    const vector<Effect>& getActiveEffects() const;
+    const std::vector<Effect>& getActiveEffects() const;
     const Effect& getEffect(Effect& effect);
 
     void addActiveEffect(Effect& effect);
@@ -102,9 +108,9 @@ public:
     void setAgility(int agilityVal);
     void setIntelligence(int intelligenceVal);
 
-    int getStrength();
-    int getAgility();
-    int getIntelligence();
+    int getStrength() const;
+    int getAgility() const;
+    int getIntelligence() const;
 };
 
 #endif

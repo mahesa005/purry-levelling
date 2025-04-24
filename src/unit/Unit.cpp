@@ -20,22 +20,21 @@ Unit::Unit( // user defined constructor
     int agility,
     int intelligence
     ) : 
-    maxHealth(max_health), 
-    healthRgn(health_rgn), 
-    currMana(curr_mana), 
-    maxMana(max_mana), 
-    manaRgn(mana_rgn), 
+    name(name),
+    health(health),
+    level(level),
+    maxHealth(max_health),
+    healthRgn(health_rgn),
+    currMana(curr_mana),
+    maxMana(max_mana),
+    manaRgn(mana_rgn),
     atkDamage(atk_damage),
-    activeEffects(active_effects) 
-    {
-        this->name = name;
-        this->health = health;
-        this->level = level;
-        this->skills = skills;
-        this->strength = strength;
-        this->agility = agility;
-        this-> intelligence;
-    }
+    skills(skills),
+    activeEffects(activeEffects),
+    strength(strength),
+    agility(agility),
+    intelligence(intelligence)
+    {}
 
 Unit::Unit(const Unit& other) //copy constructor
     : 
@@ -72,6 +71,14 @@ int Unit::getHealth() const {
     
 void Unit::setHealth(int health) {
     this->health = health;
+}
+
+int Unit::getMaxHealth() const{
+    return maxHealth;
+}
+
+void Unit::setMaxHealth(int maxHealth) {
+    this->maxHealth = maxHealth;
 }
 
 int Unit::getHealthRgn() const {
@@ -197,7 +204,7 @@ void Unit::takeDamage(int damage) {
 }
 
 void Unit::heal() {
-    health = std::min(health + manaRgn, maxHealth);
+    health = std::min(health + healthRgn, maxHealth);
 }
 
 void Unit::restoreMana() {
@@ -214,13 +221,13 @@ void Unit::setIntelligence(int intelligenceVal) {
     intelligence = intelligenceVal;
 }
 
-int Unit::getStrength() {
+int Unit::getStrength() const {
     return strength;
 }
 
-int Unit::getAgility() {
+int Unit::getAgility() const{
     return agility;
 }
-int Unit::getIntelligence() {
+int Unit::getIntelligence() const{
     return intelligence;
 }
