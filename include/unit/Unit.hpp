@@ -11,6 +11,7 @@ protected:
 // Attributes of a unit
     std::string name; 
     int health;
+    int level;
     int maxHealth;
     int healthRgn;
     int currMana;
@@ -23,6 +24,7 @@ protected:
 public:
     Unit( // user defined constructor
         int health,
+        int level,
         int max_health,
         int health_rgn,
         int curr_mana,
@@ -79,6 +81,13 @@ public:
     void addActiveEffect(Effect effect);
 
     void removeActiveEffect(Effect effect);
+
+    // functions for level attribute
+    void setLevel(int level);
+
+    int getLevel();
+
+    void addLevel();
 
     // Take damage function
     void takeDamage(int damage);
