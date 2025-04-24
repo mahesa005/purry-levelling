@@ -16,6 +16,11 @@ Effect &Effect::operator=(const Effect &other)
     return *this;
 }
 
+bool Effect::operator==(const Effect &other) const
+{
+    return (name == other.name && description == other.description && duration == other.duration && remainingDuration == other.remainingDuration);
+}
+
 void Effect::displayEffect()
 {
     cout << "Effect Name: " << name << endl;
