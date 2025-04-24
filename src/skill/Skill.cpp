@@ -13,7 +13,7 @@ Skill::~Skill()
 
 Skill::Skill(const Skill &other)
     : name(other.name), manaCost(other.manaCost), masteryCost(other.masteryCost), Damage(other.Damage), effectChance(other.effectChance),
-      effect(other.effect ? new Effect(*other.effect) : nullptr) {}
+      effect(other.effect ? other.effect : nullptr) {}
 
 Skill &Skill::operator=(const Skill &other)
 {
@@ -25,8 +25,14 @@ Skill &Skill::operator=(const Skill &other)
         Damage = other.Damage;
         effectChance = other.effectChance;
 
-        delete effect;
-        effect = (other.effect ? new Effect(*other.effect) : nullptr);
+        if (effect != nullptr)
+        {
+            effect = other.effect;
+        }
+        else
+        {
+            effect = nullptr;
+        }
     }
     return *this;
 }
