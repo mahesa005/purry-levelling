@@ -3,8 +3,6 @@
 #include <string>
 #include <vector>
 #include <map>
-#include "../skill/Skill.hpp"
-#include "../effect/Effect.hpp"
 
 class Unit { // Basic class for all living entities in the purry levelling game
 protected:
@@ -18,8 +16,8 @@ protected:
     int maxMana;
     int manaRgn;
     int atkDamage;
-    std::vector<Skill> skills; // skills that a unit has (can be > 1)
-    std::vector<Effect> activeEffects; // effects that are active on a unit
+    vector<Skill> skills; // skills that a unit has (can be > 1)
+    vector<Effect> activeEffects; // effects that are active on a unit
 
     // stats
     int strength;
@@ -37,8 +35,8 @@ public:
         int max_mana,
         int mana_rgn,
         int atk_damage,
-        const std::vector<Skill>& skills,
-        const std::vector<Effect>& active_effects,
+        const vector<Skill>& skills,
+        const vector<Effect>& active_effects,
         int strength,
         int agility,
         int intelligence
@@ -71,22 +69,22 @@ public:
     int getAtkDmg() const;
     void setAtkDmg(int atkDamage);
 
-    const std::vector<Skill>& getSkills() const;
-    const Skill& getSkill(std::string& skillName) const;
+    const vector<Skill>& getSkills() const;
+    const Skill& getSkill(Skill& skill) const;
 
-    void addSkill(Skill skill);
-    void removeSkill(Skill skill);
+    void addSkill(Skill& skill);
+    void removeSkill(Skill& skill);
 
-    const std::vector<Effect>& getActiveEffects() const;
-    const Effect& getEffect(std::string& effectName);
+    const vector<Effect>& getActiveEffects() const;
+    const Effect& getEffect(Effect& effect);
 
-    void addActiveEffect(Effect effect);
-    void removeActiveEffect(Effect effect);
+    void addActiveEffect(Effect& effect);
+    void removeActiveEffect(Effect& effect);
 
     // functions for level attribute
     void setLevel(int level);
     int getLevel();
-    void addLevel();
+    void addLevel(int addedLevel);
 
     // Take damage function
     void takeDamage(int damage);
@@ -101,7 +99,7 @@ public:
 
     // Functions for stats
     void setStrength(int strengthVal);
-    void setAgility(int AgilityVal);
+    void setAgility(int agilityVal);
     void setIntelligence(int intelligenceVal);
 
     int getStrength();

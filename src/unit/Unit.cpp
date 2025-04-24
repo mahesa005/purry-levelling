@@ -1,4 +1,8 @@
 #include "../../include/unit/Unit.hpp"
+#include "../../include/skill/Skill.hpp"
+#include "../../include/effect/Effect.hpp"
+
+
 
 Unit::Unit( // user defined constructor
     std::string& name,
@@ -114,47 +118,109 @@ const std::vector<Skill>& Unit::getSkills() const {
     return skills;
 }
 
-const Skill& Unit::getSkill(string& skillName) const {
-    if (skills.empty()) return &Skill;
+const Skill& Unit::getSkill(Skill& skill) const {
+    if (skills.empty()) {
+        throw std::out_of_range("no skills");
+    }
     bool found = false;
-    for (int i = 0; i < skills.end && found == false; i++) {
-        if (skills[i].name == skillName) {
+    for (int i = 0; i < skills.size() && !found; i++) {
+        if (skills[i] == skill) {
+            found = true;
             return skills[i];
         }
     }
-    return skills;
+    throw std::out_of_range("Skill not found");
 }
 
-void addSkill(Skill skill);
+void Unit::addSkill(Skill& skill) {
+    skills.push_back(skill);    
+}
 
-void removeSkill(Skill skill);
+void Unit::removeSkill(Skill& skill) {
+    bool found = false;
+    for (int i = 0; i < skills.size() && !found; i++) {
+        if (skills[i] == skill) {
+            found = true;
+            skills.erase(skills.begin() + i);
+        }
+    }
+}
 
-const std::vector<Effect>& getActiveEffects() const;
+const std::vector<Effect>& Unit::getActiveEffects() const {
+    return activeEffects;
+}
 
-const Effect& getEffect(std::string& effectName);
+const Effect& Unit::getEffect(Effect& effect) {
+    if (activeEffects.empty()) {
+        throw std::out_of_range("no effect");
+    }
+    bool found = false;
+    for (int i = 0; i < activeEffects.size() && !found; i++) {
+        if (activeEffects[i] == effect) {
+            found = true;
+            return activeEffects[i];
+        }
+    }
+    throw std::out_of_range("Effect not found");
+}
 
-void addActiveEffect(Effect effect);
+void Unit::addActiveEffect(Effect& effect) {
+    activeEffects.push_back(effect);
+}
 
-void removeActiveEffect(Effect effect);
+void Unit::removeActiveEffect(Effect& effect) {
+    bool found = false;
+    for (int i = 0; i < activeEffects.size() && !found; i++) {
+        if (activeEffects[i] == effect) {
+            found = true;
+            activeEffects.erase(activeEffects.begin() + i);
+        }
+    }
+}
 
-    // functions for level attribute
-void setLevel(int level);
+// functions for level attribute
+void Unit::setLevel(int level) {
+    this->level = level;
+}
 
-int getLevel();
+int Unit::getLevel() {
+    return level;
+}
 
-void addLevel();
+void Unit::addLevel(int addedLevel) {
+    level += addedLevel;
+}
 
-    // Take damage function
-void takeDamage(int damage);
+// Take damage function
+void Unit::takeDamage(int damage) {
+    health = std::max(health - damage, 0);
+}
 
-void heal();
+void Unit::heal() {
+    health = std::min(health + manaRgn, maxHealth);
+}
 
-void restoreMana();
+void Unit::restoreMana() {
+    currMana = std::min(currMana + manaRgn, maxMana);
+}
 
-void setStrength(int strengthVal);
-void setAgility(int AgilityVal);
-void setIntelligence(int intelligenceVal);
+void Unit::setStrength(int strengthVal) {
+    strength = strengthVal;
+}
+void Unit::setAgility(int agilityVal) {
+    agility = agilityVal;
+}
+void Unit::setIntelligence(int intelligenceVal) {
+    intelligence = intelligenceVal;
+}
 
-int getStrength();
-int getAgility();
-int getIntelligence();
+int Unit::getStrength() {
+    return strength;
+}
+
+int Unit::getAgility() {
+    return agility;
+}
+int Unit::getIntelligence() {
+    return intelligence;
+}
