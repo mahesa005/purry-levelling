@@ -22,14 +22,22 @@ Mob::Mob( // user defined constructor
     int atk_damage,
     const std::vector<Skill>& skills,
     const std::vector<Effect>& active_effects,
+    int strength,
+    int agility,
+    int intelligence,
     int ExpDrop
-) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects)
+) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects, strength, agility, intelligence)
 {
     this->ExpDrop=ExpDrop;
 }
 
 Mob::~Mob(){}
 
+void Mob::rageEffect(Mob& mob) {
+    mob.strength = mob.strength * 1.5;
+    mob.agility = mob.agility * 1.5;
+    mob.intelligence = mob.intelligence * 1.5;
+}
 
 Slime::Slime(
     std::string name,
@@ -43,8 +51,11 @@ Slime::Slime(
     int atk_damage,
     const std::vector<Skill>& skills,
     const std::vector<Effect>& active_effects,
+    int strength,
+    int agility,
+    int intelligence,
     int ExpDrop
-    ) : Mob ("Slime", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,ExpDrop)
+    ) : Mob ("Slime", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects, strength, agility, intelligence, ExpDrop)
 {
     Skill Heal("Heal", 20 , 0 , 0 , 1, nullptr);
     Skill Acidic_Corrosion("Acidic Corrosion", 20 , 0 , 30 , 1, nullptr); 
@@ -54,13 +65,6 @@ Slime::Slime(
 }
 Slime::~Slime(){}
 
-void Slime::attack(Unit& target) {
-    if (target.getHealth() > atkDamage) {
-        target.takeDamage(atkDamage);
-    } else {
-        target.takeDamage(target.getHealth()); // Mengurangi health hingga 0
-    }
-}
 
 Goblin::Goblin(
     std::string name,
@@ -74,8 +78,11 @@ Goblin::Goblin(
     int atk_damage,
     const std::vector<Skill>& skills,
     const std::vector<Effect>& active_effects,
+    int strength,
+    int agility,
+    int intelligence,
     int ExpDrop
-    ) : Mob ("Goblin", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,ExpDrop)
+    ) : Mob ("Goblin", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects, strength, agility, intelligence,ExpDrop)
 {
     Skill Heal("Heal", 20 , 0 , 0 , 1, nullptr);
     Skill Sneaky_Stab("Sneaky Stab", 20 , 0 , 30 , 1, nullptr);
@@ -86,9 +93,7 @@ Goblin::Goblin(
 
 Goblin::~Goblin(){}
 
-void Goblin::attack(Unit& target) {
-    
-}
+
 
 Skeleton::Skeleton(
     std::string name,
@@ -102,8 +107,11 @@ Skeleton::Skeleton(
     int atk_damage,
     const std::vector<Skill>& skills,
     const std::vector<Effect>& active_effects,
+    int strength,
+    int agility,
+    int intelligence,
     int ExpDrop
-    ) : Mob ("Skeleton", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,ExpDrop)
+    ) : Mob ("Skeleton", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,strength, agility, intelligence,ExpDrop)
 {
     Skill Heal("Heal", 20 , 0 , 0 , 1, nullptr);
     Skill Bone_Shard("Bone Shard", 20 , 0 , 30 , 1, nullptr);
@@ -114,9 +122,6 @@ Skeleton::Skeleton(
 
 Skeleton::~Skeleton(){}
 
-void Skeleton::attack(Unit& target) {
-    
-}
 
 Orc::Orc(
     std::string name,
@@ -130,8 +135,11 @@ Orc::Orc(
     int atk_damage,
     const std::vector<Skill>& skills,
     const std::vector<Effect>& active_effects,
+    int strength,
+    int agility,
+    int intelligence,
     int ExpDrop
-    ) : Mob ("Orc", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,ExpDrop)
+    ) : Mob ("Orc", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,strength, agility, intelligence,ExpDrop)
 {
     Skill Heal("Heal", 20 , 0 , 0 , 1, nullptr);
     Skill Brutal_Strike("Brutal Strike", 20 , 0 , 30 , 1, nullptr); 
@@ -140,7 +148,3 @@ Orc::Orc(
 }
 
 Orc::~Orc(){}
-
-void Orc::attack(Unit& target) {
-    
-}

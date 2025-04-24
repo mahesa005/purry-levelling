@@ -25,13 +25,16 @@ class Mob : public Unit {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effec22ts,
+            const std::vector<Effect>& active_effects,
+            int strength,
+            int agility,
+            int intelligence,
             int ExpDrop
+
         );
         Mob(const Mob& other);
         virtual ~Mob();
-
-        virtual void attack(Unit& target) = 0;
+        void rageEffect(Mob& mob);
 
 };
 
@@ -55,11 +58,12 @@ class Slime : public Mob {
             int atk_damage,
             const std::vector<Skill>& skills,
             const std::vector<Effect>& active_effects,
+            int strength,
+            int agility,
+            int intelligence,
             int ExpDrop
         );
         ~Slime();
-
-        void attack(Unit& target) override;
 
 };
 
@@ -81,11 +85,12 @@ class Goblin : public Mob {
             int atk_damage,
             const std::vector<Skill>& skills,
             const std::vector<Effect>& active_effects,
+            int strength,
+            int agility,
+            int intelligence,
             int ExpDrop
         );
         ~Goblin();
-
-        void attack(Unit& target) override;
 };
 
 class Skeleton : public Mob {
@@ -106,11 +111,13 @@ class Skeleton : public Mob {
             int atk_damage,
             const std::vector<Skill>& skills,
             const std::vector<Effect>& active_effects,
+            int strength,
+            int agility,
+            int intelligence,
             int ExpDrop
         );
         ~Skeleton();
 
-        void attack(Unit& target) override;
 };
 
 class Orc : public Mob {
@@ -132,11 +139,12 @@ class Orc : public Mob {
             int atk_damage,
             const std::vector<Skill>& skills,
             const std::vector<Effect>& active_effects,
+            int strength,
+            int agility,
+            int intelligence,
             int ExpDrop
         );
         ~Orc();
-
-        void attack(Unit& target) override;
     };
 
 #endif

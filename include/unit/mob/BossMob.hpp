@@ -8,7 +8,6 @@
 
 class BossMob : public Mob {
     protected :
-        bool rageUsed;
 
     public :
         BossMob();
@@ -23,15 +22,19 @@ class BossMob : public Mob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effec22ts,
-            int ExpDrop,
-            bool rageUsed
+            const std::vector<Effect>& active_effects,
+            int strength,
+            int agility,
+            int intelligence,
+            int ExpDrop
         );
         virtual ~BossMob();
 
-        virtual void attack(Unit& target) = 0;
         bool isRageActive();
         void activeRage();
+        void rageEffect(BossMob& bossMob, Mob& mob){
+            
+        }
 
 };
 
@@ -54,13 +57,13 @@ class Ogre : public BossMob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effec22ts,
-            int ExpDrop,
-            bool rageUsed
+            const std::vector<Effect>& active_effects,
+            int strength,
+            int agility,
+            int intelligence,
+            int ExpDrop
         );
         ~Ogre();
-
-        void attack(Unit& target) override;
 
 
 };
@@ -82,13 +85,13 @@ class DarkKnight : public BossMob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effec22ts,
-            int ExpDrop,
-            bool rageUsed
+            const std::vector<Effect>& active_effects,
+            int strength,
+            int agility,
+            int intelligence,
+            int ExpDrop
         );
         ~DarkKnight();
-
-        void attack(Unit& target) override;
 
 
 };
@@ -110,13 +113,13 @@ class DemonLord : public BossMob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effec22ts,
-            int ExpDrop,
-            bool rageUsed
+            const std::vector<Effect>& active_effects,
+            int strength,
+            int agility,
+            int intelligence,
+            int ExpDrop
         );
         ~DemonLord();
-
-        void attack(Unit& target) override;
 
 };
 
@@ -137,13 +140,13 @@ class Lich : public BossMob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effec22ts,
-            int ExpDrop,
-            bool rageUsed
+            const std::vector<Effect>& active_effects,
+            int strength,
+            int agility,
+            int intelligence,
+            int ExpDrop
         );
         ~Lich();
-
-        void attack(Unit& target) override;
 
 };
 
