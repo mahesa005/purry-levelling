@@ -23,10 +23,56 @@ public:
     ~Effect();
     Effect(const Effect &other);
     Effect &operator=(const Effect &other);
+    bool operator==(const Effect &other) const; // Compare two effects for equality
 
-    void apply(Unit unit);  // Apply the effect to the target
-    void remove(Unit unit); // Remove the effect from the target
-    void displayEffect();   // Display the effect details
+    virtual void apply(Unit &target) = 0;  // Apply the effect to the target
+    virtual void remove(Unit &target) = 0; // Remove the effect from the target
+    void displayEffect();                  // Display the effect details
+};
+
+class healByStrength : public Effect // menambahkan nyawa berdasarkan strength punya fighter
+{
+
+public:
+    healByStrength();
+    ~healByStrength();
+
+    void apply(Unit &target) override;
+
+    void remove(Unit &target) override;
+};
+
+class magicDamagebyIntelligence : public Effect // menambahkan magic damage berdasarkan intelligence punya mage
+{
+public:
+    magicDamagebyIntelligence();
+    ~magicDamagebyIntelligence();
+
+    void apply(Unit &target) override;
+
+    void remove(Unit &target) override;
+};
+
+class lifeStealbyIntelligence : public Effect // menambahkan nyawa berdasarkan intelligence punya necromancer
+{
+public:
+    lifeStealbyIntelligence();
+    ~lifeStealbyIntelligence();
+
+    void apply(Unit &target) override;
+
+    void remove(Unit &target) override;
+};
+
+class increaseMultiplier : public Effect // menambahkan multiplier damage berdasarkan level
+{
+public:
+    increaseMultiplier();
+    ~increaseMultiplier();
+
+    void apply(Unit &target) override;
+
+    void remove(Unit &target) override;
 };
 
 #endif
