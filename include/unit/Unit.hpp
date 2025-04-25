@@ -93,7 +93,7 @@ public:
     void addLevel(int addedLevel);
 
     // Take damage function
-    void takeDamage(int damage);
+    virtual void takeDamage(int damage);
 
     // Pure virtual attack function
     virtual void attack(Unit& target) = 0;
