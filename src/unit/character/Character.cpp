@@ -37,4 +37,47 @@ Character::Character(
 exp(exp), mastery(mastery), gold(gold)
 {}
 
-Character::
+Character::~Character(){};
+
+int Character::getCharacterExp() const {
+    return exp;
+}
+int Character::getCharacterMastery() const {
+    return mastery;
+}
+int Character::getCharacterGold() const {
+    return gold;
+}
+
+void Character::setCharacterExp(int expAmount) {
+    exp = expAmount;
+}
+void Character::setCharacterMastery(int masteryAmount) {
+    mastery = masteryAmount;
+}
+void Character::setCharacterGold(int goldAmount) {
+    gold = goldAmount;
+}
+
+void Character::addCharacterExp(int expAmount) {
+    exp += expAmount;
+}
+void Character::addCharacterMastery(int masteryAmount) {
+    mastery += masteryAmount;
+}
+void Character::addCharacterGold(int goldAmount) {
+    gold += goldAmount;
+}
+
+void Character::removeCharacterMastery(int masteryAmount) {
+    mastery -= masteryAmount;
+    if (mastery < 0) {
+        mastery = 0;
+    }
+}
+void Character::removeCharacterGold(int goldAmount) {
+    gold -= goldAmount;
+    if (gold < 0) {
+        gold = 0;
+    }
+}
