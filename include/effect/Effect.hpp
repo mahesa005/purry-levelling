@@ -11,16 +11,17 @@ using namespace std;
 class Effect
 {
 
-private:
+protected:
     string name;
     string description;
+    bool buff;
     int duration;
     int remainingDuration;
 
 public:
     Effect();
     Effect(string name, string description, int duration);
-    ~Effect();
+    virtual ~Effect();
     Effect(const Effect &other);
     Effect &operator=(const Effect &other);
     bool operator==(const Effect &other) const; // Compare two effects for equality
@@ -30,15 +31,14 @@ public:
     void displayEffect();                  // Display the effect details
 };
 
+/*characters effect*/
 class healByStrength : public Effect // menambahkan nyawa berdasarkan strength punya fighter
 {
-
 public:
     healByStrength();
     ~healByStrength();
 
     void apply(Unit &target) override;
-
     void remove(Unit &target) override;
 };
 
@@ -49,7 +49,6 @@ public:
     ~magicDamagebyIntelligence();
 
     void apply(Unit &target) override;
-
     void remove(Unit &target) override;
 };
 
@@ -58,13 +57,11 @@ class lifeStealbyIntelligence : public Effect // menambahkan nyawa berdasarkan i
 public:
     lifeStealbyIntelligence();
     ~lifeStealbyIntelligence();
-
     void apply(Unit &target) override;
-
     void remove(Unit &target) override;
 };
 
-class increaseMultiplier : public Effect // menambahkan multiplier damage berdasarkan level
+class increaseMultiplier : public Effect // menambahkan multiplier damage berdasarkan level punya berseker
 {
 public:
     increaseMultiplier();
@@ -72,6 +69,98 @@ public:
 
     void apply(Unit &target) override;
 
+    void remove(Unit &target) override;
+};
+
+/*Mobs effect*/
+class rage : public Effect // seluruh stat dari Mob akan menjadi 1.5x lipat punya boss mob
+{
+public:
+    rage();
+    ~rage();
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class acidicCorosion : public Effect // Slime menyemburkan cairan asam pekat ke target
+{
+public:
+    acidicCorosion();
+    ~acidicCorosion();
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class sneakyStab : public Effect // memberikan damage 2x dari attack biasa. punya goblin
+{
+public:
+    sneakyStab();
+    ~sneakyStab();
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class boneShard : public Effect //  pemain menerima damage fisik sedikit lebih besar dari serangan berikutnya.
+{
+public:
+    boneShard();
+    ~boneShard();
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class brutalStrike : public Effect //  Orc mengayunkan senjatanya dengan sekuat tenaga ke arah pemain. Serangan ini memberikan damage fisik yang signifikan (1.5x attack biasa) dalam satu pukulan kuat dan berpeluang 0.5 untuk memberikan stun selama 1 turn sehingga Orc akan menjalankan turn kembali.
+{
+public:
+    brutalStrike();
+    ~brutalStrike();
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class pulverize : public Effect // memiliki peluang tinggi (0.9 effect chance) untuk menyebabkan efek stun selama 1 turn.
+{
+public:
+    pulverize();
+    ~pulverize();
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class soulSiphon : public Effect // memberikan damage 2x dari attack biasa. punya vampire
+{
+public:
+    soulSiphon();
+    ~soulSiphon();
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class infernalCurse : public Effect // mengurangi attack power dan defense power pemain untuk durasi yang cukup lama (5 turn), membuatnya lebih rentan. Apabila musuh masih terkena effect dari skill ini, menggunakan skill yang sama hanya akan memperbarui durasi effect (kembali menjadi 5 turn)
+{
+public:
+    infernalCurse();
+    ~infernalCurse();
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class witheringTouch : public Effect // Serangan ini memberikan damage sihir gelap secara terus-menerus (menggunakan INT) selama 4 turn dan juga mengurangi mana pemain.
+
+{
+public:
+    witheringTouch();
+    ~witheringTouch();
+
+    void apply(Unit &target) override;
     void remove(Unit &target) override;
 };
 
