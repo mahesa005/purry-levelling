@@ -96,7 +96,7 @@ public:
     virtual void takeDamage(int damage);
 
     // Pure virtual attack function
-    virtual void attack(Unit& target) = 0;
+    virtual void attack(Unit& target);
 
     // Heal and restore-mana
     void heal();

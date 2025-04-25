@@ -231,3 +231,7 @@ int Unit::getAgility() const{
 int Unit::getIntelligence() const{
     return intelligence;
 }
+
+void Unit::attack(Unit& target) {
+    target.takeDamage(atkDamage);
+}
