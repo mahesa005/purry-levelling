@@ -5,7 +5,7 @@
 
 class Character : public Unit {
 
-private:
+protected:
     // atributes
     int exp;
     int mastery;
