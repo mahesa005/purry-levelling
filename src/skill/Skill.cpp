@@ -1,4 +1,4 @@
-#include "../include/skill/Skill.hpp"
+#include "../../include/skill/Skill.hpp"
 
 Skill::Skill()
     : name(""), manaCost(0), masteryCost(0), Damage(0), effectChance(0.0), effect(nullptr) {}
