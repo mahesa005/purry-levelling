@@ -66,6 +66,7 @@ void Fighter::takeDamage(int damage) {
 }
 
 void Fighter:: levelUp() {
+    level += 1;
     maxHealth += 200;
     healthRgn += 10;
     maxMana += 50;
