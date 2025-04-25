@@ -76,5 +76,8 @@ void Fighter:: levelUp() {
     intelligence += 2;
     agility += 2;
     mastery += 3;
+    if (level % 5 == 0) {
+        blockChance += 0.03; // Increase block chance by 3% every 5 levels
+    }
 }
 

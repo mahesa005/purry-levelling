@@ -57,5 +57,10 @@ void Mage::levelUp() {
     agility += 2;
     intelligence += 6; // Intelligence gets the most increase
     mastery += 3;
-
+    if (level % 5 == 0) {
+        extraMana += 4;
+    }
+    else {
+        extraMana += 2;   
+    }
 }
