@@ -88,7 +88,7 @@ public:
    double getSellPrice() const;
 
    virtual void display() const = 0;
-   virtual void useItem(std::string itemID;) = 0;
+   virtual void useItem() = 0;
    virtual double getScaledStat() const = 0;
 };
 
