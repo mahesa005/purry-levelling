@@ -1,3 +1,12 @@
+#ifndef ITEM_HPP
+#define ITEM_HPP
+
+#include <iostream>
+#include <vector>
+#include <memory>
+#include <string_view>
+#include "../include/effect/Effect.hpp"
+
 /*Implemen Item :
 
 1.weapon
@@ -5,9 +14,15 @@
 3.potion
 4.pendant
 */
+enum class ItemType
+{
+   Weapon,
+   Armor,
+   Potion,
+   Pendant
+};
 
 /*item Rarity:
-
 1.Common (E)
 2. Uncommon (D)
 3. Rare (C)
@@ -15,35 +30,76 @@
 5. Legendary (A)
 6. Mythic (S)
 */
-/*
-#<Item ID> <Item Name> <Item Type> <Rarity> <Base Atk> <Effect 1> <Effect 2> <Effect 3>
-EXC Excalibur Weapon S 500 Critical_Strike -
-DRA Dragon_Armor Armor A 200 Damage_Reduction Reflect -
-MNP Mana_Potion Potion C 0 Mana_Regeneration -
-PHP Phoenix_Pendant Pendant B 0 Health_Regeneration -
-Keterangan: ItemID adalah campuran huruf atau angka yang panjangnya tiga huruf.
-*/
-#include <iostream>
+
+enum class Rarity
+{
+   Common,    // E
+   Uncommon,  // D
+   Rare,      // C
+   Epic,      // B
+   Legendary, // A
+   Mythic     // S
+};
+
+enum class EffectType
+{
+   Offensive,
+   Defensive,
+   Utility
+};
+
+// convert enum ke string_view
+std::string_view toString(ItemType type) noexcept;
+std::string_view toString(Rarity rarity) noexcept;
+std::string_view toString(EffectType effects) noexcept;
 
 class Item
 {
-private:
-   int base_attack;
-   std::string itemID;
+protected:
+   int baseAttack;
+   std::string itemID; //
    std::string itemName;
    std::string itemType;
    std::string rarity;
+   int damage;
+   int defense;
+   // vector effect
+   std::vector<std::unique_ptr<Effect>> effects;
 
 public:
-   Item();
-   Item(const std::string &itemID, const std::string &itemName, const std::string &itemType, const std::string &rarity, double baseAttack);
-   ~Item();
+   // construct Item
+   // #<Item ID> <Item Name> <Item Type> <Rarity> <Base Atk> <Effect 1> <Effect 2> <Effect 3>
+   // EXC Excalibur Weapon S 500 Critical_Strike -
+   // DRA Dragon_Armor Armor A 200 Damage_Reduction Reflect -
+   // MNP Mana_Potion Potion C 0 Mana_Regeneration -
+   // PHP Phoenix_Pendant Pendant B 0 Health_Regeneration -
+   Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseAttack);
+   virtual ~Item() = default;
 
-   std::string getItemID() const;
-   std::string getItemName() const;
-   std::string getType() const;
-   std::string getRarity() const;
-   void useItem();
+   std::string getItemID() const { return itemID; }
+   std::string getItemName() const { return itemName; }
+   std::string getType() const { return itemType; }
+   std::string getRarity() const { return rarity; }
+   int getBaseAttack() const noexcept { return baseAttack; }
+   int getDamage() const;
+   int getDefense() const noexcept;
+   const std::vector<std::unique_ptr<Effect>> &getEffects() const { return effects; }
    double getBuyPrice() const;
    double getSellPrice() const;
+
+   virtual void display() const = 0;
+   virtual void useItem(std::string itemID;) = 0;
+   virtual double getScaledStat() const = 0;
 };
+
+#endif
+
+// Damage
+// Level factor = 1 + (AttackerLevel - TargetLevel) * 0.05
+
+// Damage = [(BaseDamage + WeaponDamage) * (1 + BuffMultiplier
+//+ EffectMultiplier)] * CriticalMultiplier * RageMultiplier * LevelFactor%
+
+// FinalDamage = Damage * (1 - TargetDamageReduction)
+
+// BaseDamge = %ability * attack
