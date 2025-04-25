@@ -89,7 +89,6 @@ public:
 
    virtual void display() const = 0;
    virtual void useItem() = 0;
-   virtual double getScaledStat() const = 0;
 };
 
 #endif
@@ -102,4 +101,4 @@ public:
 
 // FinalDamage = Damage * (1 - TargetDamageReduction)
 
-// BaseDamge = %ability * attack
+// BaseDamge = %ability * attackvirtual double getScaledStat() const = 0;
