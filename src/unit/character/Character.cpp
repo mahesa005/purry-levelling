@@ -100,3 +100,8 @@ void Character::attack(Unit& target) {
     std::cout << name << " attacks " << target.getName() << std::endl;
     target.takeDamage(atkDamage);
 }
+
+void Character::resetHealthMana() {
+    health = maxHealth;
+    currMana = maxMana;
+}

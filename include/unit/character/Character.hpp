@@ -61,6 +61,9 @@ public:
     // virtual attack method
     virtual void attack(Unit& target) override;
 
+    // reset health and mana to their max values relative to each max_ attr
+    virtual void resetHealthMana();
+
 };
 
 #endif
