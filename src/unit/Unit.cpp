@@ -204,6 +204,11 @@ void Unit::takeDamage(int damage) {
 }
 
 void Unit::heal() {
+    if (currMana > maxMana * 0.2) {
+        currMana -= maxMana * 0.2;
+    } else {
+        currMana = 0;
+    }
     health = std::min(health + healthRgn, maxHealth);
 }
 
@@ -230,8 +235,4 @@ int Unit::getAgility() const{
 }
 int Unit::getIntelligence() const{
     return intelligence;
-}
-
-void Unit::attack(Unit& target) {
-    target.takeDamage(atkDamage);
 }

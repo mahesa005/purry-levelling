@@ -1,7 +1,8 @@
-#include "../../../include/unit/character/Character.hpp"
+#include "../../include/unit/character/Character.hpp"
+#include "../../include/skill/Skill.hpp"
 
 Character::Character(
-        std::string& name,
+        std::string name,
         int health,
         int level,
         int max_health,
@@ -37,7 +38,7 @@ Character::Character(
 exp(exp), mastery(mastery), gold(gold)
 {}
 
-Character::~Character(){};
+Character::~Character() {};
 
 int Character::getCharacterExp() const {
     return exp;
@@ -80,4 +81,22 @@ void Character::removeCharacterGold(int goldAmount) {
     if (gold < 0) {
         gold = 0;
     }
+}
+
+void Character::useSkill(const Skill* skill, Unit& target) {
+    if (currMana < skill->getManaCost()) {
+        std::cout << "Not enough mana to use " << skill->getName() << std::endl;
+        return;
+    }
+    currMana -= skill->getManaCost();
+    std::cout << name << " uses " << skill->getName() << " on " << target.getName() << std::endl;
+    if (skill->getEffect() != nullptr) {
+        skill->getEffect()->apply(target);
+        target.takeDamage(skill->getDamage());
+    }
+}
+
+void Character::attack(Unit& target) {
+    std::cout << name << " attacks " << target.getName() << std::endl;
+    target.takeDamage(atkDamage);
 }
