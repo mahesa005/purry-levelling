@@ -56,7 +56,7 @@ public:
     virtual void levelUp() = 0;
 
     // useSkill method (unique implementation for every character type)
-    virtual void useSkill(const Skill*) = 0;
+    virtual void useSkill(const Skill*, Unit target) = 0;
 };
 
 #endif
