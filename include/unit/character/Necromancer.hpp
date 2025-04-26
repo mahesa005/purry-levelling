@@ -4,15 +4,6 @@
 #include "Character.hpp"
 #include "Minion.hpp"
 
-/*
-Need to implement:
-attack -> summon anak buah, next turn anak buah memberikan damage berdasarkan intelligence
-useSkill -> lifesteal nyawa musuh berdasarkan intelligence
-levelUp -> menambahkan semua stat, namun intelligence paling besar
-reset -> reset summon, setelah pertarungan selesai
-
-*/
-
 class Necromancer : public Character {
 private:
     float summonChance; // Necromancer specific attributes

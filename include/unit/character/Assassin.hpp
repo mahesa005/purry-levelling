@@ -1,16 +1,6 @@
 #ifndef ASSASSIN_HPP
 #define ASSASSIN_HPP
 
-/*
-Have to implement:
-- attack -> tambahan critical
-- takeDamage -> miss chance berdasarkan agility
-- levelUp -> menambahkan semua stat, namun agility paling besar
-
-
-*/
-
-
 #include "Character.hpp"
 
 class Assassin : public Character {

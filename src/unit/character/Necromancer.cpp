@@ -2,8 +2,9 @@
 #include <vector>
 #include <string>
 #include <random>
-#include <algorithm>    
+#include <algorithm>
 
+#include "../../../include/Rng.hpp" 
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"
 #include "../../../include/effect/Effect.hpp"
@@ -78,11 +79,7 @@ void Necromancer::reset() { // reset summon
 
 void Necromancer::attack(Unit& target) {
     if (!summon) {
-        static std::random_device rd;
-        static std::mt19937       gen(rd());
-        static std::uniform_real_distribution<float> dist(0.0f, 1.0f);
-
-        float chance = dist(gen);
+        float chance = randomFloat01(); // rng [0.0, 1.0)
         if (chance < summonChance) {
             summon = true; // Summon a minion
             summonMinion(intelligence, summonDuration, atkDamage);

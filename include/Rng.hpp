@@ -1,0 +1,13 @@
+#ifndef RNG_HPP
+#define RNG_HPP
+
+#include <random>
+
+inline float randomFloat01() {
+    static std::random_device rd; // Random device for seeding
+    static std::mt19937 gen(rd()); // Mersenne Twister generator
+    static std::uniform_real_distribution<float> dist(0.0f, 1.0f); // Uniform distribution [0.0, 1.0)
+    return dist(gen); // Generate and return a random float in the range [0.0, 1.0)
+}
+#endif
+
