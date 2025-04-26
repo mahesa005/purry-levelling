@@ -33,7 +33,8 @@ Unit::Unit( // user defined constructor
     activeEffects(activeEffects),
     strength(strength),
     agility(agility),
-    intelligence(intelligence)
+    intelligence(intelligence),
+    isStunned(false) 
     {}
 
 Unit::Unit(const Unit& other) //copy constructor
@@ -51,7 +52,8 @@ Unit::Unit(const Unit& other) //copy constructor
     activeEffects(other.activeEffects), 
     strength(other.strength),
     agility(other.agility),
-    intelligence(other.intelligence)
+    intelligence(other.intelligence),
+    isStunned(other.isStunned)
     {}
 
 Unit::~Unit() {}
@@ -204,6 +206,11 @@ void Unit::takeDamage(int damage) {
 }
 
 void Unit::heal() {
+    if (currMana > maxMana * 0.2) {
+        currMana -= maxMana * 0.2;
+    } else {
+        currMana = 0;
+    }
     health = std::min(health + healthRgn, maxHealth);
 }
 
@@ -230,4 +237,11 @@ int Unit::getAgility() const{
 }
 int Unit::getIntelligence() const{
     return intelligence;
+}
+
+void Unit::setStunned(bool stunned) {
+    isStunned = stunned;
+}
+bool Unit::getStunned() const {
+    return isStunned;
 }

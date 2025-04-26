@@ -5,7 +5,7 @@
 
 class Character : public Unit {
 
-private:
+protected:
     // atributes
     int exp;
     int mastery;
@@ -14,7 +14,7 @@ private:
 public:
     // Constructors
     Character(
-        std::string& name,
+        std::string name,
         int health,
         int level,
         int max_health,
@@ -51,12 +51,19 @@ public:
 
     void removeCharacterMastery(int masteryAmount);
     void removeCharacterGold(int goldAmount);
-
+ 
     // level up method (unique implementation for every character type)
     virtual void levelUp() = 0;
 
     // useSkill method (unique implementation for every character type)
-    virtual void useSkill(const Skill*) = 0;
+    void useSkill(const Skill*, Unit& target);
+
+    // virtual attack method
+    virtual void attack(Unit& target) override;
+
+    // reset health and mana to their max values relative to each max_ attr
+    virtual void resetHealthMana();
+
 };
 
 #endif

@@ -27,6 +27,9 @@ protected:
     int agility;
     int intelligence;
 
+    // state
+    bool isStunned;
+
 public:
     Unit( // user defined constructor
         std::string& name,
@@ -96,7 +99,7 @@ public:
     virtual void takeDamage(int damage);
 
     // Pure virtual attack function
-    virtual void attack(Unit& target) = 0;
+    virtual void attack(Unit& target);
 
     // Heal and restore-mana
     void heal();
@@ -111,6 +114,10 @@ public:
     int getStrength() const;
     int getAgility() const;
     int getIntelligence() const;
+
+    // set and get isStunned
+    void setStunned(bool stunned);
+    bool getStunned() const;
 };
 
 #endif
