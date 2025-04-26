@@ -38,7 +38,17 @@ Berserker::Berserker(std::string name)
         0                // gold
         )
     {
-        rageMultiplier = currentRageMultiplier = 1.1;         // Rage multiplier for berserker attacks
+        rageMultiplier = currentRageMultiplier = 1.1;
+        skills.push_back(
+            Skill(
+                "Berserker Rage",
+                50,
+                0,
+                0,
+                1.0,
+                new increaseMultiplier()  // ← fixed
+            )
+        );
     }
 
 Berserker::~Berserker() {}
