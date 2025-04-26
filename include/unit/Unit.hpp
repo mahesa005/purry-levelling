@@ -27,6 +27,9 @@ protected:
     int agility;
     int intelligence;
 
+    // state
+    bool isStunned;
+
 public:
     Unit( // user defined constructor
         std::string& name,
@@ -112,7 +115,9 @@ public:
     int getAgility() const;
     int getIntelligence() const;
 
-    // Pure virtual useSkill function
+    // set and get isStunned
+    void setStunned(bool stunned);
+    bool getStunned() const;
 };
 
 #endif
