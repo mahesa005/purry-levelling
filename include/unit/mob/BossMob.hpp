@@ -3,8 +3,8 @@
 #include "Mob.hpp"
 #include <string>
 #include <vector>
-#include "skill/Skill.hpp"
-#include "effect/Effect.hpp"
+#include "../../skill/Skill.hpp"
+#include "../../effect/Effect.hpp"
 
 class BossMob : public Mob {
     protected :
@@ -22,23 +22,17 @@ class BossMob : public Mob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effects,
+            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
-            int ExpDrop
+            int ExpDrop,
+            int effectProbability
         );
         virtual ~BossMob();
 
-        bool isRageActive();
-        void activeRage();
-        void rageEffect(BossMob& bossMob, Mob& mob){
-            
-        }
-
 };
 
-// ======================= BOSS MOBS =======================
 
 class Ogre : public BossMob {
     protected :
@@ -47,7 +41,6 @@ class Ogre : public BossMob {
     public :
         Ogre();
         Ogre( // user defined constructor
-            std::string name,
             int health,
             int level,
             int max_health,
@@ -57,12 +50,14 @@ class Ogre : public BossMob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effects,
+            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
-            int ExpDrop
+            int ExpDrop,
+            int effectProbability
         );
+        Ogre(int level);
         ~Ogre();
 
 
@@ -75,7 +70,6 @@ class DarkKnight : public BossMob {
     public :
         DarkKnight();
         DarkKnight( // user defined constructor
-            std::string name,
             int health,
             int level,
             int max_health,
@@ -85,12 +79,14 @@ class DarkKnight : public BossMob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effects,
+            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
-            int ExpDrop
+            int ExpDrop,
+            int effectProbability
         );
+        DarkKnight(int level);
         ~DarkKnight();
 
 
@@ -103,7 +99,6 @@ class DemonLord : public BossMob {
     public :
         DemonLord();
         DemonLord( // user defined constructor
-            std::string name,
             int health,
             int level,
             int max_health,
@@ -113,12 +108,14 @@ class DemonLord : public BossMob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effects,
+            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
-            int ExpDrop
+            int ExpDrop,
+            int effectProbability
         );
+        DemonLord(int level);
         ~DemonLord();
 
 };
@@ -130,7 +127,6 @@ class Lich : public BossMob {
     public :
         Lich();
         Lich( // user defined constructor
-            std::string name,
             int health,
             int level,
             int max_health,
@@ -140,12 +136,14 @@ class Lich : public BossMob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effects,
+            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
-            int ExpDrop
+            int ExpDrop,
+            int effectProbability
         );
+        Lich(int level);
         ~Lich();
 
 };

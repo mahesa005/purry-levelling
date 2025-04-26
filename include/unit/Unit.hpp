@@ -20,7 +20,7 @@ protected:
     int manaRgn;
     int atkDamage;
     std::vector<Skill> skills; // skills that a unit has (can be > 1)
-    std::vector<Effect> activeEffects; // effects that are active on a unit
+    std::vector<Effect*> activeEffects; // effects that are active on a unit
 
     // stats
     int strength;
@@ -39,7 +39,7 @@ public:
         int mana_rgn,
         int atk_damage,
         const std::vector<Skill>& skills,
-        const std::vector<Effect>& active_effects,
+        const std::vector<Effect*> active_effects,
         int strength,
         int agility,
         int intelligence
@@ -81,11 +81,11 @@ public:
     void addSkill(Skill& skill);
     void removeSkill(Skill& skill);
 
-    const std::vector<Effect>& getActiveEffects() const;
-    const Effect& getEffect(Effect& effect);
+    const std::vector<Effect*> getActiveEffects() const;
+    const Effect* getEffect(Effect* effect);
 
-    void addActiveEffect(Effect& effect);
-    void removeActiveEffect(Effect& effect);
+    void addActiveEffect(Effect* effect);
+    void removeActiveEffect(Effect* effect);
 
     // functions for level attribute
     void setLevel(int level);
@@ -93,10 +93,10 @@ public:
     void addLevel(int addedLevel);
 
     // Take damage function
-    void takeDamage(int damage);
+    virtual void takeDamage(int damage);
 
     // Pure virtual attack function
-    virtual void attack(Unit& target) = 0;
+    virtual void attack(Unit& target);
 
     // Heal and restore-mana
     void heal();

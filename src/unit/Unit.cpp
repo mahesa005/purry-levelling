@@ -15,7 +15,7 @@ Unit::Unit( // user defined constructor
     int mana_rgn,
     int atk_damage,
     const std::vector<Skill>& skills,
-    const std::vector<Effect>& active_effects,
+    const std::vector<Effect*> active_effects,
     int strength,
     int agility,
     int intelligence
@@ -94,7 +94,7 @@ int Unit::getCurrMana() const {
 }
 
 void Unit::setCurrMana(int mana) {
-    this->currMana = currMana;
+    this->currMana = mana;
 }
 
 int Unit::getMaxMana() const {
@@ -153,11 +153,11 @@ void Unit::removeSkill(Skill& skill) {
     }
 }
 
-const std::vector<Effect>& Unit::getActiveEffects() const {
+const std::vector<Effect*> Unit::getActiveEffects() const {
     return activeEffects;
 }
 
-const Effect& Unit::getEffect(Effect& effect) {
+const Effect* Unit::getEffect(Effect* effect) {
     if (activeEffects.empty()) {
         throw std::out_of_range("no effect");
     }
@@ -171,11 +171,11 @@ const Effect& Unit::getEffect(Effect& effect) {
     throw std::out_of_range("Effect not found");
 }
 
-void Unit::addActiveEffect(Effect& effect) {
+void Unit::addActiveEffect(Effect* effect) {
     activeEffects.push_back(effect);
 }
 
-void Unit::removeActiveEffect(Effect& effect) {
+void Unit::removeActiveEffect(Effect* effect) {
     bool found = false;
     for (int i = 0; i < activeEffects.size() && !found; i++) {
         if (activeEffects[i] == effect) {
@@ -230,4 +230,8 @@ int Unit::getAgility() const{
 }
 int Unit::getIntelligence() const{
     return intelligence;
+}
+
+void Unit::attack(Unit& target) {
+    target.takeDamage(atkDamage);
 }

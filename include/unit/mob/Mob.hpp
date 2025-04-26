@@ -1,8 +1,8 @@
 #ifndef MOB_HPP
 #define MOB_HPP
 #include "../Unit.hpp"
-#include "../skill/Skill.hpp"
-#include "../effect/Effect.hpp"
+#include "../../skill/Skill.hpp"
+#include "../../effect/Effect.hpp"
 #include <vector>
 #include <string>
 #include <map>
@@ -10,6 +10,7 @@
 class Mob : public Unit {
     protected:
         int ExpDrop;
+        float effectProbability;
 
     public:
         Mob();
@@ -25,29 +26,28 @@ class Mob : public Unit {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effects,
+            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
-            int ExpDrop
-
+            int ExpDrop,
+            float effectProbability
         );
         Mob(const Mob& other);
         virtual ~Mob();
+
         void rageEffect(Mob& mob);
+        void useSkill(const Skill* skill, Unit& target) ;
+        void turn(Unit& target);
 
 };
 
-// ======================= BASIC MOBS =======================
 
 class Slime : public Mob {
     private:
-        double acidicDamageMultiplier;
-
     public:
         Slime();
         Slime( // user defined constructor
-            std::string name,
             int health,
             int level,
             int max_health,
@@ -57,24 +57,24 @@ class Slime : public Mob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effects,
+            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
-            int ExpDrop
+            int ExpDrop,
+            float effectProbability
         );
+        Slime(int level);
         ~Slime();
 
 };
 
 class Goblin : public Mob {
     private:
-        double criticalMultiplier;
 
     public:
         Goblin();
         Goblin( // user defined constructor
-            std::string name,
             int health,
             int level,
             int max_health,
@@ -84,23 +84,23 @@ class Goblin : public Mob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effects,
+            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
-            int ExpDrop
+            int ExpDrop,
+            float effectProbability
         );
+        Goblin(int level);
         ~Goblin();
 };
 
 class Skeleton : public Mob {
     private:
-        double brittleMultiplier;
 
     public:
         Skeleton();
         Skeleton( // user defined constructor
-            std::string name,
             int health,
             int level,
             int max_health,
@@ -110,25 +110,24 @@ class Skeleton : public Mob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effects,
+            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
-            int ExpDrop
+            int ExpDrop,
+            float effectProbability
         );
+        Skeleton(int level);
         ~Skeleton();
 
 };
 
 class Orc : public Mob {
     private:
-        double brutalMultiplier;
-        double stunChance;
 
     public:
         Orc();
         Orc( // user defined constructor
-            std::string name,
             int health,
             int level,
             int max_health,
@@ -138,12 +137,14 @@ class Orc : public Mob {
             int mana_rgn,
             int atk_damage,
             const std::vector<Skill>& skills,
-            const std::vector<Effect>& active_effects,
+            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
-            int ExpDrop
+            int ExpDrop,
+            float effectProbability
         );
+        Orc(int level);
         ~Orc();
     };
 
