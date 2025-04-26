@@ -30,7 +30,9 @@ public:
     // summon minion
     void summonMinion(int intelligence, int duration, int atkDamage);
 
-    void reset();
+    void resetSummon();
+
+    void reset() override;
 
 
 };
