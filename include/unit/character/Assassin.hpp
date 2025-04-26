@@ -16,7 +16,7 @@ Have to implement:
 class Assassin : public Character {
 
 private:
-     int criticalChance; // Assassin specific attributes
+     float criticalChance; // Assassin specific attributes
      int criticalMultiplier; // Assassin specific attributes
 
 public:

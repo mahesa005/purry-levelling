@@ -21,7 +21,7 @@ Have to implement:
 class Fighter : public Character {
 
 private:
-    int blockChance; // Fighter specific attributes
+    float blockChance; // Fighter specific attributes
 
 public:
     // constructors
