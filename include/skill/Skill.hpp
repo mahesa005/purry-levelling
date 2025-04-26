@@ -27,6 +27,16 @@ public:
     Skill &operator=(const Skill &other);      // Copy assignment operator
     bool operator==(const Skill &other) const; // Equality operator
     string getName() const;
+    int getManaCost() const;
+    void setManaCost(int manaCost);
+    int getMasteryCost() const;
+    void setMasteryCost(int masteryCost);
+    int getDamage() const;
+    void setDamage(int Damage);
+    double getEffectChance() const;
+    void setEffectChance(double effectChance);
+    Effect *getEffect() const;
+    void *setEffect(Effect *effect);
     void displaySkill();
 };
 
