@@ -122,6 +122,15 @@ increaseMultiplier::increaseMultiplier() : Effect("Increase Multiplier", "Increa
 increaseMultiplier::~increaseMultiplier() {}
 void increaseMultiplier::apply(Unit &target, Unit &source)
 {
+    if (Berserker *berserkerTarget = dynamic_cast<Berserker *>(&target))
+    {
+        berserkerTarget->setRageMultiplier(berserkerTarget->getRageMultiplier() + 0.5);
+        cout << "[Effect] " << name << " applied: +" << berserkerTarget->getRageMultiplier() << " Rage Multiplier to " << target.getName() << endl;
+    }
+    else
+    {
+        cout << "[Effect] " << name << " could not be applied: Target is not a Berserker." << endl;
+    }
 }
 void increaseMultiplier::remove(Unit &target, Unit &source)
 {
@@ -169,6 +178,8 @@ brutalStrike::brutalStrike() : Effect("Brutal Strike Stun", " damage fisik yang 
 brutalStrike::~brutalStrike() {}
 void brutalStrike::apply(Unit &target, Unit &source)
 {
+    target.setStunned(true);
+    cout << "[Effect] " << name << " applied: Stunned " << target.getName() << endl;
 }
 void brutalStrike::remove(Unit &target, Unit &source)
 {
@@ -180,6 +191,8 @@ pulverize::pulverize() : Effect("Pulverize", "memberikan damage fisik yang sanga
 pulverize::~pulverize() {}
 void pulverize::apply(Unit &target, Unit &source)
 {
+    target.setStunned(true);
+    cout << "[Effect] " << name << " applied: Stunned " << target.getName() << endl;
 }
 void pulverize::remove(Unit &target, Unit &source)
 {

@@ -5,6 +5,7 @@
 #include <string>
 
 #include "../unit/Unit.hpp"
+#include "../unit/character/Berserker.hpp"
 
 using namespace std;
 
