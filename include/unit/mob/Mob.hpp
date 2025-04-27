@@ -45,6 +45,7 @@ class Mob : public Unit {
         void rageEffect(Mob& mob);
         void useSkill(const Skill* skill, Unit& target) ;
         void turn(Unit& target);
+        void levelUp(int level);
 
 };
 

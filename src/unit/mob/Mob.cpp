@@ -1,4 +1,5 @@
 #include "../../../include/unit/mob/Mob.hpp" // Adjusted the path based on the actual location of Mob.hpp
+#include "../../../include/Rng.hpp" 
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
@@ -49,6 +50,51 @@ void Mob::rageEffect(Mob& mob) {
     mob.intelligence = mob.intelligence * 1.5;
 }
 
+void Mob::levelUp(int newLevel) {
+    if (newLevel > 100) {
+        std::cout << name << " cannot level up beyond level 100!" << std::endl;
+        return; // Prevent leveling up if level exceeds 100
+    }
+
+    // Set new level
+    level = newLevel;
+
+    int levelFactor = level; 
+
+    health = 100 + (10 * levelFactor); 
+    maxHealth = 100 + (15 * levelFactor); 
+
+    // Increase health regeneration rate
+    healthRgn = 100 + (2 * levelFactor);  
+
+    // Increase mana and max mana (mana increases with level)
+    currMana = 100 + (5 * levelFactor); 
+    maxMana = 100 + (7 * levelFactor); 
+
+    // Increase mana regeneration rate
+    manaRgn = 100 + (1 * levelFactor);
+
+    // Increase attack damage (attack damage increases with level)
+    atkDamage = 100 + (4 * levelFactor);
+
+    // Increase strength, agility, and intelligence
+    strength = 100 + (2 * levelFactor); 
+    agility = 100 + (2 * levelFactor); 
+    intelligence = 100 + (2 * levelFactor);
+
+    ExpDrop = 100 + (10 * levelFactor); 
+
+    std::cout << name << " leveled up to level " << level << "!" << std::endl;
+    std::cout << "Health: " << health << " / " << maxHealth << std::endl;
+    std::cout << "Mana: " << currMana << " / " << maxMana << std::endl;
+    std::cout << "Attack Damage: " << atkDamage << std::endl;
+    std::cout << "Strength: " << strength << ", Agility: " << agility << ", Intelligence: " << intelligence << std::endl;
+    std::cout << "Experience Drop Rate: " << ExpDrop << std::endl;
+}
+
+
+
+
 // void Mob::useSkill(const Skill* skill, Unit& target) {
 //     if (currMana < skill->getManaCost()) {
 //         std::cout << "Not enough mana to use " << skill->getName() << std::endl;
@@ -63,10 +109,8 @@ void Mob::rageEffect(Mob& mob) {
 // }
 
 void Mob::turn(Unit& target) {
-    // Random number generator to choose between action based on probability
-    std::srand(std::time(nullptr)); // initialize random seed
     // Generate a random float between 0 and 1
-    float randomValue = static_cast<float>(std::rand()) / static_cast<float>(RAND_MAX);
+    float randomValue = randomFloat01();
 
     if (randomValue < 0.05) {
         std::cout << name << " decides to heal itself!" << std::endl;
@@ -165,11 +209,9 @@ Goblin::Goblin(int level){
     effectProbability=0.2;
     Skill Sneaky_Stab("Sneaky Stab", 20 , 0 , 30 , 1, nullptr);
     this->skills.push_back(Sneaky_Stab);
-
 }
 
 Goblin::~Goblin(){}
-
 
 
 Skeleton::Skeleton(

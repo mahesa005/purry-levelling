@@ -101,7 +101,7 @@ void Character::attack(Unit& target) {
     target.takeDamage(atkDamage);
 }
 
-void Character::resetHealthMana() {
+void Character::reset() {
     health = maxHealth;
     currMana = maxMana;
 }

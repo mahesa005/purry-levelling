@@ -3,6 +3,7 @@
 #include <string>
 #include <random>
 
+#include "../../../include/Rng.hpp" 
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"
 #include "../../../include/effect/Effect.hpp"
@@ -51,12 +52,7 @@ int Fighter::getBlockChance() {
 }
 
 void Fighter::takeDamage(int damage) {
-    // static engine + distribution so you only seed once
-    static std::random_device rd;
-    static std::mt19937       gen(rd());
-    static std::uniform_real_distribution<float> dist(0.0f, 1.0f);
-
-    float roll = dist(gen);                 // [0.0, 1.0)
+    float roll = randomFloat01();                 // [0.0, 1.0)
     if (roll < blockChance) {               // blockChance range = 0.0–1.0
         std::cout << getName() << " blocked the attack! ("
                   << roll << " < " << blockChance << ")\n";
