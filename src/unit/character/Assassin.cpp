@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include <random>
+#include "../../../include/Rng.hpp" 
 
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"
@@ -52,12 +52,7 @@ int Assassin::getCriticalMultiplier() {
 }
 
 void Assassin::takeDamage(int damage) {
-    // static engine + distribution so you only seed once
-    static std::random_device rd;
-    static std::mt19937       gen(rd());
-    static std::uniform_real_distribution<float> dist(0.0f, 1.0f);
-
-    float roll = dist(gen) * 100;                 // [0.0, 1.0)
+    float roll = randomFloat01() * 100; // rng [0.0, 1.0)
     if (roll < agility * 0.1) {
         damage = 0;
     }// miss chance based on agility            
@@ -65,12 +60,8 @@ void Assassin::takeDamage(int damage) {
 }
 
 void Assassin::attack(Unit& target) {
-    // static engine + distribution so you only seed once
-    static std::random_device rd;
-    static std::mt19937       gen(rd());
-    static std::uniform_real_distribution<float> dist(0.0f, 1.0f);
 
-    float roll = dist(gen);                 // [0.0, 1.0)
+    float roll = randomFloat01();                 // rng [0.0, 1.0)
     if (roll < criticalChance) {            // criticalChance range = 0.0–1.0
         target.takeDamage(atkDamage * criticalMultiplier); // Critical hit
     } else {

@@ -2,8 +2,9 @@
 #include <vector>
 #include <string>
 #include <random>
-#include <algorithm>    
+#include <algorithm>
 
+#include "../../../include/Rng.hpp" 
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"
 #include "../../../include/effect/Effect.hpp"
@@ -65,7 +66,7 @@ void Necromancer::summonMinion(int intelligence, int duration, int atkDamage) {
     std::cout << getName() << " summons a minion!\n";
 }
 
-void Necromancer::reset() { // reset summon
+void Necromancer::resetSummon() { // reset summon
     // Reset the summon state
     summon = false;
     for (auto& minion : minions) {
@@ -78,11 +79,7 @@ void Necromancer::reset() { // reset summon
 
 void Necromancer::attack(Unit& target) {
     if (!summon) {
-        static std::random_device rd;
-        static std::mt19937       gen(rd());
-        static std::uniform_real_distribution<float> dist(0.0f, 1.0f);
-
-        float chance = dist(gen);
+        float chance = randomFloat01(); // rng [0.0, 1.0)
         if (chance < summonChance) {
             summon = true; // Summon a minion
             summonMinion(intelligence, summonDuration, atkDamage);
@@ -103,13 +100,13 @@ void Necromancer::attack(Unit& target) {
                 m->attack(target);
                 m->setTurnsLeft(m->getTurnsLeft() - 1);
             }
-           // If *any* minion has expired, blow them all away via reset()
+           // If *any* minion has expired, blow them all away via resetSummon()
             bool anyExpired = std::any_of(
                 minions.begin(), minions.end(),
                 [](Minion* m){ return m->getTurnsLeft() <= 0; }
             );
             if (anyExpired) {
-                reset();       // deletes every Minion* and clears the vector
+                resetSummon();       // deletes every Minion* and clears the vector
             }
             //reset summon state
             if (minions.empty()) {
@@ -136,3 +133,14 @@ void Necromancer::levelUp() {
     }
 }
 
+void Necromancer::reset() {
+    // Reset the summon state
+    summon = false;
+    for (auto& minion : minions) {
+        delete minion; // Clean up the minion
+    }
+    minions.clear(); // Clear the vector of minions
+
+    health = maxHealth; // Reset health to max
+    currMana = maxMana; // Reset mana to max
+}
