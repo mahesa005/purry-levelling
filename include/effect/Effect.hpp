@@ -24,7 +24,15 @@ public:
     virtual ~Effect();
     Effect(const Effect &other);
     Effect &operator=(const Effect &other);
-    bool operator==(const Effect &other) const; // Compare two effects for equality
+    bool operator==(const Effect &other) const;       // Compare two effects for equality
+    string getName() const;                           // Get the name of the effect
+    string getDescription() const;                    // Get the description of the effect
+    int getDuration() const;                          // Get the duration of the effect
+    int getRemainingDuration() const;                 // Get the remaining duration of the effect
+    void setDuration(int duration);                   // Set the duration of the effect
+    void setRemainingDuration(int remainingDuration); // Set the remaining duration of the effect
+    void setName(string name);                        // Set the name of the effect
+    void setDescription(string description);          // Set the description of the effect
 
     virtual void apply(Unit &target, Unit &source) = 0;  // Apply the effect to the target
     virtual void remove(Unit &target, Unit &source) = 0; // Remove the effect from the target
