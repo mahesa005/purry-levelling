@@ -111,6 +111,8 @@ public:
     int getStrength() const;
     int getAgility() const;
     int getIntelligence() const;
+
+    // Pure virtual useSkill function
 };
 
 #endif

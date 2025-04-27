@@ -36,6 +36,12 @@ class Mob : public Unit {
         Mob(const Mob& other);
         virtual ~Mob();
 
+        int getMobExpDrop();
+        int getMobEffectProbability();
+
+        void setMobExpDrop(int ExpDrop);
+        void setMobEffectProbability(int effectProbability);
+
         void rageEffect(Mob& mob);
         void useSkill(const Skill* skill, Unit& target) ;
         void turn(Unit& target);

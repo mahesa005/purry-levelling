@@ -1,0 +1,66 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <random>
+
+#include "../../../include/unit/character/Character.hpp"
+#include "../../../include/skill/Skill.hpp"
+#include "../../../include/effect/Effect.hpp"
+#include "../../../include/unit/character/Mage.hpp"
+
+Mage::Mage(std::string name)
+: Character(
+    name, 2000,1,2000,60,
+    1500,1500,120,
+    180,
+    {}, {},
+    10,20,100,
+    0,0,0
+  )
+{
+  extraMana = 0.1f;
+  skills.push_back(
+      Skill(
+          "Fireball",
+          50,
+          0,
+          0,
+          1.0,
+          new magicDamagebyIntelligence()  // ← fixed
+      )
+  );
+}
+
+Mage::~Mage() {}
+
+void Mage::setExtraMana(int mana) {
+    extraMana = mana;
+}
+
+int Mage::getExtraMana() {
+    return extraMana;
+}
+
+void Mage::attack(Unit& target) {
+    target.takeDamage(atkDamage); 
+    currMana = std::min(currMana + extraMana, maxMana);     
+}
+
+void Mage::levelUp() {
+    level += 1;
+    maxHealth += 100;
+    healthRgn += 5;
+    maxMana += 150;
+    manaRgn += 15;
+    atkDamage += 10;
+    strength += 1;
+    agility += 2;
+    intelligence += 6; // Intelligence gets the most increase
+    mastery += 3;
+    if (level % 5 == 0) {
+        extraMana += 4;
+    }
+    else {
+        extraMana += 2;   
+    }
+}

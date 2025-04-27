@@ -29,6 +29,20 @@ Mob::Mob( // user defined constructor
 
 Mob::~Mob(){}
 
+int Mob::getMobExpDrop(){
+    return ExpDrop;
+}
+int Mob::getMobEffectProbability(){
+    return effectProbability;
+}
+
+void Mob::setMobExpDrop(int ExpDrop){
+    this->ExpDrop=ExpDrop;
+}
+void Mob::setMobEffectProbability(int effectProbability){
+    this->effectProbability=effectProbability;
+}
+
 void Mob::rageEffect(Mob& mob) {
     mob.strength = mob.strength * 1.5;
     mob.agility = mob.agility * 1.5;
