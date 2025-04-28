@@ -4,9 +4,10 @@
 // #include <string>
 #include <iostream>
 #include <string>
-#include "../effect/Effect.hpp"
 
 using namespace std;
+
+class Effect; // Forward declaration
 
 class Skill
 {
