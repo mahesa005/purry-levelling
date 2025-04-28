@@ -5,6 +5,7 @@
 #include <string>
 #include <unordered_map>
 #include "../item/item.hpp"
+#include "../unit/Unit.hpp"
 
 class Equipment
 {
@@ -13,10 +14,11 @@ private:
 
 public:
    Equipment();
+   ~Equipment();
    void equipItem(std::unique_ptr<Item> item, Unit &unit);
    void unequipItem(const std::string &slot, Unit &unit);
+   std::unique_ptr<Item> getItem(const std::string& slot);
    void display() const;
-   std::unique_ptr<Item> getItem(const std::string &slot) const;
 };
 
 #endif

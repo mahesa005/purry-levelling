@@ -35,20 +35,14 @@ private:
 
 public:
    Inventory();
+   ~Inventory() = default;
    bool addItem(std::unique_ptr<Item> item, size_t row, size_t col);
+   void removeItem(size_t row, size_t col, int count);
    Inventory &operator+(std::unique_ptr<Item> item);
-   std::unique_ptr<Item> removeItem(size_t row, size_t col, int count = 1);
    void equipItem(const std::string &itemID);
    void displayGrid() const;
    void displayEquipped() const;
-
-   Item *getEquippedWeapon() const noexcept { return equippedWeapon ? equippedWeapon->get() : nullptr; }
-   Item *getEquippedHeadArmor() const noexcept { return equippedHeadArmor ? equippedHeadArmor->get() : nullptr; }
-   Item *getEquippedBodyArmor() const noexcept { return equippedBodyArmor ? equippedBodyArmor->get() : nullptr; }
-   Item *getEquippedLegArmor() const noexcept { return equippedLegArmor ? equippedLegArmor->get() : nullptr; }
-   Item *getEquippedPendant() const noexcept { return equippedPendant ? equippedPendant->get() : nullptr; }
-   void loadGridFromData(const std::vector<std::tuple<size_t, size_t, std::string, int>> &gridData);
-   void loadEquipmentFromData(const std::unordered_map<std::string, std::string> &equipmentData);
+   
    // operator overloading+
    // Exception dan Exception Handling
    // Validasi penggunaan Item pada Inventory.

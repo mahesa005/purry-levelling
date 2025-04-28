@@ -5,10 +5,13 @@
 
 class Weapon : public Item
 {
+protected:
+   int damageBonus;
+
 public:
-   Weapon(std::string itemID, std::string itemName, std::string rarity, int base_attack);
+   Weapon(std::string itemID, std::string itemName, std::string rarity, int damageBonus, const std::vector<std::string> &effectNames);
    void display() const override;
-   void useItem() override;
+   void useItem(Unit &unit) override;
    double getScaledStat() const override;
 };
 

@@ -1,6 +1,12 @@
 #include "../../include/item/Item.hpp"
+#include "../../include/item/Armor.hpp"
+#include "../../include/item/Weapon.hpp"
+#include "../../include/item/Potion.hpp"
+#include "../../include/item/Pendant.hpp"
+#include "../include/effect/Effect.hpp"
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <algorithm>
 
 std::string_view toString(ItemType type) noexcept
@@ -16,7 +22,6 @@ std::string_view toString(ItemType type) noexcept
    case ItemType::Pendant:
       return "Pendant";
    }
-   return "Unknown";
 }
 
 std::string_view toString(Rarity rarity) noexcept
@@ -36,27 +41,16 @@ std::string_view toString(Rarity rarity) noexcept
    case Rarity::Mythic:
       return "S";
    }
-   return "Unknown";
 }
 
-Item::Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseAttack) : itemID(std::move(itemID)),
-                                                                                                                    itemName(std::move(itemName)),
-                                                                                                                    itemType(std::move(itemType)),
-                                                                                                                    rarity(std::move(rarity)),
-                                                                                                                    baseAttack(baseAttack),
-                                                                                                                    damage(damage),
-                                                                                                                    defense(defense)
+Item::Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseAttack, bool isConsumable) : itemID(std::move(itemID)),
+                                                                                                                                       itemName(std::move(itemName)),
+                                                                                                                                       itemType(std::move(itemType)),
+                                                                                                                                       rarity(std::move(rarity)),
+                                                                                                                                       baseAttack(baseAttack),
+                                                                                                                                       damage(damage),
+                                                                                                                                       defense(defense), isConsumable(isConsumable)
 {
-   // Validasi itemID
-   if (itemID.length() != 3 || !std::all_of(itemID.begin(), itemID.end(), [](char c)
-                                            { return c >= 'A' && c <= 'Z'; }))
-   {
-      throw std::invalid_argument("ItemID Tidak Valid");
-   }
-   if (rarity != "E" && rarity != "D" && rarity != "C" && rarity != "B" && rarity != "A" && rarity != "S")
-   {
-      throw std::invalid_argument("Rarity " + rarity + " tidak valid");
-   }
 }
 
 double Item::getBuyPrice() const
@@ -91,4 +85,36 @@ int Item::getDefense() const noexcept
    return defense;
 }
 
-
+std::unique_ptr<Item> Item::createItem(const std::string &itemID, const std::string &itemName,
+                                       const std::string &itemType, const std::string &rarity,
+                                       const std::string &armorType, int statValue,
+                                       const std::vector<std::string> &effectNames)
+{
+   if (itemID.length() != 3 || !std::all_of(itemID.begin(), itemID.end(), [](char c)
+                                            { return c >= 'A' && c <= 'Z'; }))
+   {
+      throw std::invalid_argument("ItemID harus 3 huruf besar (A-Z)!");
+   }
+   std::unique_ptr<Item> item;
+   if (itemType == "Weapon")
+   {
+      item = std::make_unique<Weapon>(itemID, itemName, itemType, rarity, statValue, effectNames);
+   }
+   else if (itemType == "Armor")
+   {
+      item = std::make_unique<Armor>(itemID, itemName, itemType, rarity, armorType, statValue);
+   }
+   else if (itemType == "Potion")
+   {
+      item = std::make_unique<Potion>(itemID, itemName, itemType, rarity, statValue, effectNames);
+   }
+   else if (itemType == "Pendant")
+   {
+      item = std::make_unique<Pendant>(itemID, itemName, itemType, rarity, statValue, effectNames);
+   }
+   else
+   {
+      throw std::invalid_argument("Tipe item tidak valid: " + itemType);
+   }
+   return item;
+}

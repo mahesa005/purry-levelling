@@ -15,12 +15,12 @@ class Armor : public Item
 {
 protected:
    std::string armorType;
-   int ArmorDefence;
+   int ArmorDefense;
 
 public:
    Armor(std::string itemID, std::string itemName, std::string rarity, std::string armorType, int ArmorDefence);
    void display() const override;
-   void useItem() override;
+   void useItem(Unit &unit) override;
    double getScaledStat() const override;
 };
 
