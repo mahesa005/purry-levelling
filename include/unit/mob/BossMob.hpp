@@ -3,8 +3,6 @@
 #include "Mob.hpp"
 #include <string>
 #include <vector>
-#include "../../skill/Skill.hpp"
-#include "../../effect/Effect.hpp"
 
 class BossMob : public Mob {
     public :

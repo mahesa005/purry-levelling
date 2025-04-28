@@ -20,11 +20,13 @@ Mob::Mob( // user defined constructor
     int agility,
     int intelligence,
     int ExpDrop,
-    float skillProbability
+    float skillProbability,
+    float dropProbability
 ) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage, strength, agility, intelligence)
 {
     this->ExpDrop=ExpDrop;
     this->skillProbability=skillProbability;
+    this->dropProbability=dropProbability;
     levelUp(level);
 }
 
@@ -33,15 +35,22 @@ Mob::~Mob(){}
 int Mob::getMobExpDrop(){
     return ExpDrop;
 }
-int Mob::getMobskillProbability(){
+float Mob::getMobskillProbability(){
     return skillProbability;
+}
+
+float Mob::getMobdropProbability(){
+    return dropProbability;
 }
 
 void Mob::setMobExpDrop(int ExpDrop){
     this->ExpDrop=ExpDrop;
 }
-void Mob::setMobskillProbability(int skillProbability){
+void Mob::setMobskillProbability(float skillProbability){
     this->skillProbability=skillProbability;
+}
+void Mob::setMobdropProbability(float dropProbability){
+    this->dropProbability=dropProbability;
 }
 
 void Mob::displayMob() const {

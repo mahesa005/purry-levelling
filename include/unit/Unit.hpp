@@ -7,8 +7,8 @@
 
 class Unit { // Basic class for all living entities in the purry levelling game
 protected:
-// Attributes of a unit
-    std::string name; 
+    // Attributes of a unit
+    std::string name;
     int health;
     int level;
     int maxHealth;
@@ -44,14 +44,14 @@ public:
             int agility,
             int intelligence);
 
-    Unit(const Unit& other); //copy constructor
+    Unit(const Unit &other); // copy constructor
 
     virtual ~Unit();
 
     // set & getter functions for unit's attributes
-    void setName(const std::string& name);
+    void setName(const std::string &name);
 
-    const std::string& getName() const;
+    const std::string &getName() const;
 
     int getHealth() const;
     void setHealth(int health);
@@ -74,17 +74,17 @@ public:
     int getAtkDmg() const;
     void setAtkDmg(int atkDamage);
 
-    const std::vector<Skill>& getSkills() const;
-    const Skill& getSkill(Skill& skill) const;
+    const std::vector<Skill> &getSkills() const;
+    const Skill &getSkill(Skill &skill) const;
 
-    void addSkill(Skill& skill);
-    void removeSkill(Skill& skill);
+    void addSkill(Skill &skill);
+    void removeSkill(Skill &skill);
 
-    const std::vector<Effect*> getActiveEffects() const;
-    const Effect* getEffect(Effect* effect);
+    const std::vector<Effect *> getActiveEffects() const;
+    const Effect *getEffect(Effect *effect);
 
-    void addActiveEffect(Effect* effect);
-    void removeActiveEffect(Effect* effect);
+    void addActiveEffect(Effect *effect);
+    void removeActiveEffect(Effect *effect);
 
     // functions for level attribute
     void setLevel(int level);

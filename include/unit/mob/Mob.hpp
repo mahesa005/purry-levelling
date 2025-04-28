@@ -3,6 +3,7 @@
 #include "../Unit.hpp"
 #include "../../skill/Skill.hpp"
 #include "../../effect/Effect.hpp"
+#include "../../item/Item.hpp"
 #include <vector>
 #include <string>
 #include <map>
@@ -11,6 +12,8 @@ class Mob : public Unit {
     protected:
         int ExpDrop;
         float skillProbability;
+        float dropProbability;
+        Item* itemDrop;
 
     public:
 
@@ -28,15 +31,18 @@ class Mob : public Unit {
             int agility,
             int intelligence,
             int ExpDrop,
-            float skillProbability
+            float skillProbability,
+            float dropProbability
         );
         virtual ~Mob();
 
         int getMobExpDrop();
-        int getMobskillProbability();
+        float getMobskillProbability();
+        float getMobdropProbability();
 
         void setMobExpDrop(int ExpDrop);
-        void setMobskillProbability(int skillProbability);
+        void setMobskillProbability(float skillProbability);
+        void setMobdropProbability(float dropProbability);
         
         void displayMob() const;
 
