@@ -253,3 +253,11 @@ void Unit::setDefense(int defense) {
 int Unit::getDefense() const {
     return defense;
 }
+
+void Unit::attack(Unit& target) {
+    int dmg = getAtkDmg();
+    std::cout << getName() << " hits " 
+              << target.getName() 
+              << " for " << dmg << " dmg\n";
+    target.takeDamage(dmg);
+}
