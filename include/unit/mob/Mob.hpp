@@ -10,7 +10,7 @@
 class Mob : public Unit {
     protected:
         int ExpDrop;
-        float effectProbability;
+        float skillProbability;
 
     public:
         Mob();
@@ -31,16 +31,16 @@ class Mob : public Unit {
             int agility,
             int intelligence,
             int ExpDrop,
-            float effectProbability
+            float skillProbability
         );
         Mob(const Mob& other);
         virtual ~Mob();
 
         int getMobExpDrop();
-        int getMobEffectProbability();
+        int getMobskillProbability();
 
         void setMobExpDrop(int ExpDrop);
-        void setMobEffectProbability(int effectProbability);
+        void setMobskillProbability(int skillProbability);
         
         void displayMob() const;
 
@@ -53,7 +53,6 @@ class Mob : public Unit {
 
 
 class Slime : public Mob {
-    private:
     public:
         Slime(int level);
         ~Slime();
@@ -61,16 +60,12 @@ class Slime : public Mob {
 };
 
 class Goblin : public Mob {
-    private:
-
     public:
         Goblin(int level);
         ~Goblin();
 };
 
 class Skeleton : public Mob {
-    private:
-
     public:
         Skeleton(int level);
         ~Skeleton();
@@ -78,8 +73,6 @@ class Skeleton : public Mob {
 };
 
 class Orc : public Mob {
-    private:
-
     public:
         Orc(int level);
         ~Orc();

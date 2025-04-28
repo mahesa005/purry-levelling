@@ -7,8 +7,6 @@
 #include "../../effect/Effect.hpp"
 
 class BossMob : public Mob {
-    protected :
-
     public :
         BossMob();
         BossMob( // user defined constructor
@@ -27,7 +25,7 @@ class BossMob : public Mob {
             int agility,
             int intelligence,
             int ExpDrop,
-            int effectProbability
+            int skillProbability
         );
         virtual ~BossMob();
 
@@ -35,9 +33,6 @@ class BossMob : public Mob {
 
 
 class Ogre : public BossMob {
-    protected :
-
-
     public :
         Ogre();
         Ogre(int level);
@@ -47,9 +42,6 @@ class Ogre : public BossMob {
 };
 
 class DarkKnight : public BossMob {
-    protected :
-
-
     public :
         DarkKnight();
         DarkKnight(int level);
@@ -59,9 +51,6 @@ class DarkKnight : public BossMob {
 };
 
 class DemonLord : public BossMob {
-    protected :
-        
-
     public :
         DemonLord();
         DemonLord(int level);
@@ -70,9 +59,6 @@ class DemonLord : public BossMob {
 };
 
 class Lich : public BossMob {
-    protected :
-
-
     public :
         Lich();
         Lich(int level);

@@ -21,12 +21,11 @@ Mob::Mob( // user defined constructor
     int agility,
     int intelligence,
     int ExpDrop,
-    float effectProbability
+    float skillProbability
 ) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects, strength, agility, intelligence)
 {
     this->ExpDrop=ExpDrop;
-    this->effectProbability=effectProbability;
-
+    this->skillProbability=skillProbability;
     levelUp(level);
 }
 
@@ -35,15 +34,15 @@ Mob::~Mob(){}
 int Mob::getMobExpDrop(){
     return ExpDrop;
 }
-int Mob::getMobEffectProbability(){
-    return effectProbability;
+int Mob::getMobskillProbability(){
+    return skillProbability;
 }
 
 void Mob::setMobExpDrop(int ExpDrop){
     this->ExpDrop=ExpDrop;
 }
-void Mob::setMobEffectProbability(int effectProbability){
-    this->effectProbability=effectProbability;
+void Mob::setMobskillProbability(int skillProbability){
+    this->skillProbability=skillProbability;
 }
 
 void Mob::displayMob() const {
@@ -69,10 +68,17 @@ void Mob::displayMob() const {
     std::cout << std::endl;
 }
 
-void Mob::rageEffect(Mob& mob) {
-    mob.strength = mob.strength * 1.5;
-    mob.agility = mob.agility * 1.5;
-    mob.intelligence = mob.intelligence * 1.5;
+void Mob::rageEffect() {
+    health = health * 1.5;
+    maxHealth = maxHealth * 1.5;
+    healthRgn = healthRgn * 1.5;
+    currMana = currMana * 1.5;
+    maxMana = maxMana * 1.5;
+    manaRgn = manaRgn * 1.5;
+    atkDamage = atkDamage * 1.5;
+    strength = strength * 1.5;
+    agility = agility * 1.5;
+    intelligence = intelligence * 1.5;
 }
 
 void Mob::useSkill(const Skill* skill, Unit& target) {
@@ -80,12 +86,22 @@ void Mob::useSkill(const Skill* skill, Unit& target) {
         std::cout << "Not enough mana to use " << skill->getName() << std::endl;
         return;
     }
+
     currMana -= skill->getManaCost();
     std::cout << name << " uses " << skill->getName() << " on " << target.getName() << std::endl;
+
     if (skill->getEffect() != nullptr) {
-        skill->getEffect()->apply(target,*this);
-        target.takeDamage(skill->getDamage());
+        // Generate random value between 0 and 1
+        float randomValue = randomFloat01();
+
+        if (randomValue < skill->getEffectChance()) {
+            std::cout << "Effect " << skill->getEffect()->getName() << " is applied!" << std::endl;
+            skill->getEffect()->apply(target, *this);
+        } else {
+            std::cout << "Effect " << skill->getEffect()->getName() << " failed to apply!" << std::endl;
+        }
     }
+    target.takeDamage(skill->getDamage());
 }
 
 void Mob::turn(Unit& target) {
@@ -96,7 +112,7 @@ void Mob::turn(Unit& target) {
         std::cout << name << " decides to heal itself!" << std::endl;
         heal();
     } 
-    else if (randomValue < effectProbability) {
+    else if (randomValue < skillProbability) {
         std::cout << name << " decides to use skill " << skills[0].getName() << "!" << std::endl;
         useSkill(&skills[0], target); 
     }
@@ -148,20 +164,26 @@ void Mob::levelUp(int newLevel) {
     std::cout << "Experience Drop Rate: " << ExpDrop << std::endl;
 }
 
+
+// ==============================================================================================================================
+
 Slime::Slime(int level){
-    name ="Slime";
-    health=0;
-    this->level=level;
-    maxHealth =0;
-    healthRgn=0;
-    currMana=0;
-    maxMana=0;
-    manaRgn=0;
-    atkDamage=0;
-    strength=0;
-    agility=0;
-    intelligence=0;
-    effectProbability=0.2;
+    name = "Slime";
+    this->level = level;
+
+    // Focus on Agility and Mana with increased attack
+    health = 600;          // Low health
+    maxHealth = 600;       // Max health equal to base health
+    healthRgn = 20;        // Low health regeneration
+    currMana = 300;        // Moderate mana
+    maxMana = 350;         // Moderate max mana
+    manaRgn = 30;          // Moderate mana regeneration
+    atkDamage = 120;       // Increased attack damage
+    strength = 50;         // Very low strength
+    agility = 200;         // High agility
+    intelligence = 40;     // Low intelligence
+
+    skillProbability=0.2;
     Effect* acidicCorrosionEffect = new acidicCorosion();
     Skill Acidic_Corrosion("Acidic Corrosion", 20 , 0 , 30 , 1, acidicCorrosionEffect); 
     this->skills.push_back(Acidic_Corrosion);
@@ -173,19 +195,22 @@ Slime::~Slime(){}
 
 
 Goblin::Goblin(int level){
-    name ="Goblin";
-    health=0;
-    this->level=level;
-    maxHealth =0;
-    healthRgn=0;
-    currMana=0;
-    maxMana=0;
-    manaRgn=0;
-    atkDamage=0;
-    strength=0;
-    agility=0;
-    intelligence=0;
-    effectProbability=0.2;
+    name = "Goblin";
+    this->level = level;
+
+    // Focus on Strength with increased attack damage
+    health = 800;          // Low health
+    maxHealth = 800;       // Max health equal to base health
+    healthRgn = 25;        // Low health regeneration
+    currMana = 150;        // Low mana
+    maxMana = 200;         // Low max mana
+    manaRgn = 15;          // Very low mana regeneration
+    atkDamage = 250;       // Increased attack damage (due to strength focus)
+    strength = 200;        // High strength for physical damage
+    agility = 80;          // Low agility
+    intelligence = 50;     // Low intelligence
+
+    skillProbability=0.2;
     Effect* sneakyStabEffect = new sneakyStab();
     Skill Sneaky_Stab("Sneaky Stab", 20 , 0 , 30 , 1, sneakyStabEffect);
     this->skills.push_back(Sneaky_Stab);
@@ -195,19 +220,22 @@ Goblin::Goblin(int level){
 Goblin::~Goblin(){}
 
 Skeleton::Skeleton(int level){
-    name ="Skeleton";
-    health=0;
-    this->level=level;
-    maxHealth =0;
-    healthRgn=0;
-    currMana=0;
-    maxMana=0;
-    manaRgn=0;
-    atkDamage=0;
-    strength=0;
-    agility=0;
-    intelligence=0;
-    effectProbability=0.25;
+    name = "Skeleton";
+    this->level = level;
+
+    // Focus on Intelligence with increased attack damage
+    health = 500;          // Low health for Skeleton
+    maxHealth = 500;       // Max health equal to base health
+    healthRgn = 10;        // Very low health regeneration
+    currMana = 250;        // Moderate mana for skill usage
+    maxMana = 300;         // High max mana for skills
+    manaRgn = 20;          // Moderate mana regeneration
+    atkDamage = 130;       // Increased attack damage
+    strength = 40;         // Very low strength
+    agility = 80;          // Low agility
+    intelligence = 200;    // High intelligence for skill power
+
+    skillProbability=0.25;
     Effect* boneShardEffect = new boneShard();
     Skill Bone_Shard("Bone Shard", 20 , 0 , 30 , 1, boneShardEffect);
     this->skills.push_back(Bone_Shard);
@@ -220,19 +248,22 @@ Skeleton::~Skeleton(){}
 
 
 Orc::Orc(int level){
-    name ="Orc";
-    health=0;
-    this->level=level;
-    maxHealth =0;
-    healthRgn=0;
-    currMana=0;
-    maxMana=0;
-    manaRgn=0;
-    atkDamage=0;
-    strength=0;
-    agility=0;
-    intelligence=0;
-    effectProbability=0.15;
+    name = "Orc";
+    this->level = level;
+
+    // Focus on Health with increased attack damage
+    health = 1200;          // High health for Orc
+    maxHealth = 1200;       // Max health equals base health
+    healthRgn = 35;         // Moderate health regeneration
+    currMana = 100;         // Very low mana
+    maxMana = 150;          // Very low max mana
+    manaRgn = 10;           // Very low mana regeneration
+    atkDamage = 200;        // Increased attack damage (balanced)
+    strength = 120;         // Low strength
+    agility = 50;           // Very low agility
+    intelligence = 40;      // Very low intelligence
+
+    skillProbability=0.15;
     Effect* brutalStrikeEffect = new brutalStrike();
     Skill Brutal_Strike("Brutal Strike", 20 , 0 , 30 , 1, brutalStrikeEffect); 
     this->skills.push_back(Brutal_Strike);
