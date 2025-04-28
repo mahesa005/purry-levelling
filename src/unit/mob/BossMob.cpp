@@ -11,14 +11,12 @@ BossMob::BossMob( // user defined constructor
     int max_mana,
     int mana_rgn,
     int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*>& active_effects,
     int strength,
     int agility,
     int intelligence,
     int ExpDrop,
-    int skillProbability
-): Mob(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,strength, agility, intelligence,ExpDrop,skillProbability)
+    float skillProbability
+): Mob(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,strength, agility, intelligence,ExpDrop,skillProbability)
 {}
 
 BossMob::~BossMob(){}
@@ -35,8 +33,6 @@ Ogre::Ogre(int level)
         350,                // max_mana
         15,                 // mana_rgn
         350,                // atk_damage
-        {},                 // skills (empty for now, will add below)
-        {},                 // active_effects
         450,                // strength
         150,                // agility
         50,                 // intelligence
@@ -69,8 +65,6 @@ DarkKnight::DarkKnight(int level)
         450,                // max_mana
         25,                 // mana_rgn
         220,                // atk_damage
-        {},                 // skills (empty for now, will add below)
-        {},                 // active_effects
         300,                // strength
         120,                // agility
         90,                 // intelligence
@@ -105,8 +99,6 @@ DemonLord::DemonLord(int level)
         500,                // max_mana
         30,                 // mana_rgn
         250,                // atk_damage
-        {},                 // skills (empty for now, will add below)
-        {},                 // active_effects
         400,                // strength
         150,                // agility
         120,                // intelligence
@@ -140,8 +132,6 @@ Lich::Lich(int level)
         1000,               // max_mana
         50,                 // mana_rgn
         200,                // atk_damage
-        {},                 // skills (empty for now, will add below)
-        {},                 // active_effects
         80,                 // strength
         90,                 // agility
         250,                // intelligence

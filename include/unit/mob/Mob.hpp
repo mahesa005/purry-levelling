@@ -24,8 +24,6 @@ class Mob : public Unit {
             int max_mana,
             int mana_rgn,
             int atk_damage,
-            const std::vector<Skill>& skills,
-            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,

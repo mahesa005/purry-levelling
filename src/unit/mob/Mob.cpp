@@ -5,6 +5,7 @@
 #include <ctime>
 
 
+
 Mob::Mob( // user defined constructor
     std::string name,
     int health,
@@ -15,14 +16,12 @@ Mob::Mob( // user defined constructor
     int max_mana,
     int mana_rgn,
     int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*>& active_effects,
     int strength,
     int agility,
     int intelligence,
     int ExpDrop,
     float skillProbability
-) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects, strength, agility, intelligence)
+) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage, strength, agility, intelligence)
 {
     this->ExpDrop=ExpDrop;
     this->skillProbability=skillProbability;
@@ -133,28 +132,27 @@ void Mob::levelUp(int newLevel) {
 
     int levelFactor = level; 
 
-    health = 100 + (10 * levelFactor); 
-    maxHealth = 100 + (15 * levelFactor); 
-
+    maxHealth = maxHealth + (10 * levelFactor); 
+    health = maxHealth; 
     // Increase health regeneration rate
-    healthRgn = 100 + (2 * levelFactor);  
+    healthRgn = healthRgn + (2 * levelFactor);  
 
     // Increase mana and max mana (mana increases with level)
-    currMana = 100 + (5 * levelFactor); 
-    maxMana = 100 + (7 * levelFactor); 
+    maxMana = maxMana + (7 * levelFactor); 
+    currMana= maxMana;
 
     // Increase mana regeneration rate
-    manaRgn = 100 + (1 * levelFactor);
+    manaRgn = manaRgn + (1 * levelFactor);
 
     // Increase attack damage (attack damage increases with level)
-    atkDamage = 100 + (4 * levelFactor);
+    atkDamage = atkDamage + (4 * levelFactor);
 
     // Increase strength, agility, and intelligence
-    strength = 100 + (2 * levelFactor); 
-    agility = 100 + (2 * levelFactor); 
-    intelligence = 100 + (2 * levelFactor);
+    strength = strength + (2 * levelFactor); 
+    agility = agility + (2 * levelFactor); 
+    intelligence = intelligence + (2 * levelFactor);
 
-    ExpDrop = 100 + (10 * levelFactor); 
+    ExpDrop = ExpDrop + (10 * levelFactor); 
 
     for (size_t i = 0; i < skills.size(); i++) {
         skills[i].setDamage(skills[i].getDamage() + (5 * levelFactor)); // Increase skill damage
@@ -163,7 +161,7 @@ void Mob::levelUp(int newLevel) {
 }
 
 
-// ==============================================================================================================================
+// // ==============================================================================================================================
 
 Slime::Slime(int level) 
     : Mob(
@@ -176,8 +174,6 @@ Slime::Slime(int level)
         350,                // max_mana
         30,                 // mana_rgn
         120,                // atk_damage
-        {},                 // skills (empty for now, will add below)
-        {},                 // active_effects
         50,                 // strength
         200,                // agility
         40,                 // intelligence
@@ -211,8 +207,6 @@ Goblin::Goblin(int level)
         200,                // max_mana
         15,                 // mana_rgn
         200,                // atk_damage
-        {},                 // skills (empty for now, will add below)
-        {},                 // active_effects
         200,                // strength
         80,                 // agility
         50,                 // intelligence
@@ -245,8 +239,6 @@ Skeleton::Skeleton(int level)
         300,                // max_mana
         20,                 // mana_rgn
         130,                // atk_damage
-        {},                 // skills (empty for now, will add below)
-        {},                 // active_effects
         40,                 // strength
         80,                 // agility
         200,                // intelligence
@@ -279,8 +271,6 @@ Orc::Orc(int level)
         150,                // max_mana
         10,                 // mana_rgn
         170,                // atk_damage
-        {},                 // skills (empty for now, will add below)
-        {},                 // active_effects
         120,                // strength
         50,                 // agility
         40,                 // intelligence
