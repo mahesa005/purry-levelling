@@ -34,7 +34,8 @@ Unit::Unit( // user defined constructor
     strength(strength),
     agility(agility),
     intelligence(intelligence),
-    isStunned(false) 
+    isStunned(false), 
+    defense(0)
     {}
 
 Unit::Unit(const Unit& other) //copy constructor
@@ -53,7 +54,8 @@ Unit::Unit(const Unit& other) //copy constructor
     strength(other.strength),
     agility(other.agility),
     intelligence(other.intelligence),
-    isStunned(other.isStunned)
+    isStunned(other.isStunned),
+    defense(other.defense)
     {}
 
 Unit::~Unit() {}
@@ -244,4 +246,10 @@ void Unit::setStunned(bool stunned) {
 }
 bool Unit::getStunned() const {
     return isStunned;
+}
+void Unit::setDefense(int defense) {
+    this->defense = defense;
+}
+int Unit::getDefense() const {
+    return defense;
 }

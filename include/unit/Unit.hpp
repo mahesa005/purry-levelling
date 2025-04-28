@@ -21,6 +21,7 @@ protected:
     int atkDamage;
     std::vector<Skill> skills; // skills that a unit has (can be > 1)
     std::vector<Effect*> activeEffects; // effects that are active on a unit
+    int defense;
 
     // stats
     int strength;
@@ -118,6 +119,10 @@ public:
     // set and get isStunned
     void setStunned(bool stunned);
     bool getStunned() const;
+
+    // set and get defense
+    void setDefense(int defenseVal);
+    int getDefense() const;
 };
 
 #endif
