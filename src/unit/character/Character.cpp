@@ -12,8 +12,6 @@ Character::Character(
         int max_mana,
         int mana_rgn,
         int atk_damage,
-        const std::vector<Skill>& skills,
-        const std::vector<Effect*> active_effects,
         int strength,
         int agility,
         int intelligence,
@@ -30,8 +28,6 @@ Character::Character(
         max_mana,
         mana_rgn,
         atk_damage,
-        skills,
-        active_effects,
         strength,
         agility,
         intelligence
@@ -85,14 +81,23 @@ void Character::removeCharacterGold(int goldAmount) {
 }
 
 void Character::useSkill(const Skill* skill, Unit& target) {
-    if (currMana < skill->getManaCost()) {
+    std::cout << "Using skill: " << skill->getName() << " on " << target.getName() << std::endl;
+
+    if (currMana < skill->getManaCost())
+    {
         std::cout << "Not enough mana to use " << skill->getName() << std::endl;
         return;
     }
+
     currMana -= skill->getManaCost();
     std::cout << name << " uses " << skill->getName() << " on " << target.getName() << std::endl;
-    if (skill->getEffect() != nullptr) {
-        skill->getEffect()->apply(target, *this);
+
+    if (skill->getEffect() != nullptr)
+    {
+        Effect *clonedEffect = skill->getEffect()->clone();
+
+        target.addActiveEffect(clonedEffect);
+        clonedEffect->apply(target, *this);
         target.takeDamage(skill->getDamage());
     }
 }

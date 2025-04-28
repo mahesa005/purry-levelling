@@ -28,8 +28,6 @@ Berserker::Berserker(std::string name)
         250,             // max_mana
         12,              // mana_rgn
         240,             // atk_damage
-        {},              // skills (start empty)
-        {},              // active_effects (start empty)
         90,              // strength
         40,              // agility
         10,              // intelligence

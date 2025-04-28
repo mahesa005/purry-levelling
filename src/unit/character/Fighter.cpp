@@ -20,8 +20,6 @@ Fighter::Fighter(std::string name)
       300,             // max_mana
       15,              // mana_rgn
       260,             // atk_damage
-      {},              // skills (start empty)
-      {},              // active_effects (start empty)
       100,             // strength
       10,              // agility
       30,              // intelligence
