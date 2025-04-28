@@ -14,8 +14,6 @@ Unit::Unit( // user defined constructor
     int max_mana,
     int mana_rgn,
     int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*> active_effects,
     int strength,
     int agility,
     int intelligence
@@ -29,36 +27,49 @@ Unit::Unit( // user defined constructor
     maxMana(max_mana),
     manaRgn(mana_rgn),
     atkDamage(atk_damage),
-    skills(skills),
-    activeEffects(activeEffects),
     strength(strength),
     agility(agility),
     intelligence(intelligence),
     isStunned(false), 
     defense(0)
-    {}
+    {
+    }
 
-Unit::Unit(const Unit& other) //copy constructor
-    : 
-    name(other.name), 
-    health(other.health), 
-    level(other.level), 
-    maxHealth(other.maxHealth),
-    healthRgn(other.healthRgn),
-    currMana(other.currMana),
-    maxMana(other.maxMana),
-    manaRgn(other.manaRgn),
-    atkDamage(other.atkDamage),
-    skills(other.skills),
-    activeEffects(other.activeEffects), 
-    strength(other.strength),
-    agility(other.agility),
-    intelligence(other.intelligence),
-    isStunned(other.isStunned),
-    defense(other.defense)
-    {}
+    Unit::Unit(const Unit &other)
+        : name(other.name),
+          health(other.health),
+          level(other.level),
+          maxHealth(other.maxHealth),
+          healthRgn(other.healthRgn),
+          currMana(other.currMana),
+          maxMana(other.maxMana),
+          manaRgn(other.manaRgn),
+          atkDamage(other.atkDamage),
+          skills(other.skills), // skills aman karena Skill sudah deep copy
+          strength(other.strength),
+          agility(other.agility),
+          intelligence(other.intelligence),
+          isStunned(other.isStunned),
+          defense(other.defense)
+    {
+        // Deep copy activeEffects
+        for (auto effectPtr : other.activeEffects)
+        {
+            if (effectPtr != nullptr)
+            {
+                activeEffects.push_back(effectPtr->clone());
+            }
+        }
+    }
 
-Unit::~Unit() {}
+Unit::~Unit() {
+    for (Effect *effect : activeEffects)
+    {
+        delete effect;
+    }
+    activeEffects.clear();
+}
+
 
     // set & getter functions for unit's attributes
 void Unit::setName(const std::string& name) {
@@ -176,7 +187,7 @@ const Effect* Unit::getEffect(Effect* effect) {
 }
 
 void Unit::addActiveEffect(Effect* effect) {
-    activeEffects.push_back(effect);
+        activeEffects.push_back(effect);
 }
 
 void Unit::removeActiveEffect(Effect* effect) {
@@ -188,6 +199,12 @@ void Unit::removeActiveEffect(Effect* effect) {
         }
     }
 }
+
+void Unit::attack(Unit& target) {
+    std::cout << name << " attacks " << target.getName() << " for " << atkDamage << " damage!" << std::endl;
+    target.takeDamage(atkDamage);
+}
+
 
 // functions for level attribute
 void Unit::setLevel(int level) {
