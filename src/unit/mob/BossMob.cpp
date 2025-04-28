@@ -31,28 +31,6 @@ BossMob::~BossMob(){}
 //     rageUsed = true;
 // }
 
-Ogre::Ogre(
-    int health,
-    int level,
-    int max_health,
-    int health_rgn,
-    int curr_mana,
-    int max_mana,
-    int mana_rgn,
-    int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*>& active_effects,
-    int strength,
-    int agility,
-    int intelligence,
-    int ExpDrop,
-    int effectProbability
-    ) : BossMob ("Ogre", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,strength, agility, intelligence,ExpDrop, 0.3)
-{
-    Skill Pulverize("Pulverize", 20 , 0 , 30 , 1, nullptr); 
-    this->skills.push_back(Pulverize);
-
-}
 
 Ogre::Ogre(int level){
     name ="Ogre";
@@ -68,35 +46,15 @@ Ogre::Ogre(int level){
     agility=0;
     intelligence=0;
     effectProbability=0.3;
-    Skill Pulverize("Pulverize", 20 , 0 , 30 , 1, nullptr); 
+    Effect* pulverizeEffect = new pulverize();
+    Skill Pulverize("Pulverize", 20 , 0 , 30 , 1, pulverizeEffect); 
     this->skills.push_back(Pulverize);
+    levelUp(level);
 
 }
 
 Ogre::~Ogre(){}
 
-DarkKnight::DarkKnight(
-    int health,
-    int level,
-    int max_health,
-    int health_rgn,
-    int curr_mana,
-    int max_mana,
-    int mana_rgn,
-    int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*>& active_effects,
-    int strength,
-    int agility,
-    int intelligence,
-    int ExpDrop,
-    int effectProbability
-    ) : BossMob ("DarkKnight", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,strength, agility, intelligence,ExpDrop, 0.35)
-{
-    Skill Soul_Siphon("Soul Siphon", 20 , 0 , 30 , 1, nullptr); 
-    this->skills.push_back(Soul_Siphon);
-
-}
 
 DarkKnight::DarkKnight(int level){
     name ="DarkKnight";
@@ -112,36 +70,16 @@ DarkKnight::DarkKnight(int level){
     agility=0;
     intelligence=0;
     effectProbability=0.35;
-    Skill Soul_Siphon("Soul Siphon", 20 , 0 , 30 , 1, nullptr); 
+    Effect* soulSiphonEffect = new soulSiphon();
+    Skill Soul_Siphon("Soul Siphon", 20 , 0 , 30 , 1, soulSiphonEffect); 
     this->skills.push_back(Soul_Siphon);
+    levelUp(level);
 
 }
 
 DarkKnight::~DarkKnight(){}
 
 
-
-DemonLord::DemonLord(
-    int health,
-    int level,
-    int max_health,
-    int health_rgn,
-    int curr_mana,
-    int max_mana,
-    int mana_rgn,
-    int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*>& active_effects,
-    int strength,
-    int agility,
-    int intelligence,
-    int ExpDrop,
-    int effectProbability
-    ) : BossMob ("DemonLord", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,strength, agility, intelligence,ExpDrop,0.15)
-{
-    Skill Infernal_Curse("Infernal Curse", 20 , 0 , 30 , 1, nullptr); 
-    this->skills.push_back(Infernal_Curse);
-}
 
 DemonLord::DemonLord(int level){
     name ="DemonLord";
@@ -157,35 +95,15 @@ DemonLord::DemonLord(int level){
     agility=0;
     intelligence=0;
     effectProbability=0.15;
-    Skill Infernal_Curse("Infernal Curse", 20 , 0 , 30 , 1, nullptr); 
+    Effect* infernalCurseEffect = new infernalCurse();
+    Skill Infernal_Curse("Infernal Curse", 20 , 0 , 30 , 1, infernalCurseEffect); 
     this->skills.push_back(Infernal_Curse);
+    levelUp(level);
 
 }
 
 DemonLord::~DemonLord(){}
 
-
-Lich::Lich(
-    int health,
-    int level,
-    int max_health,
-    int health_rgn,
-    int curr_mana,
-    int max_mana,
-    int mana_rgn,
-    int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*>& active_effects,
-    int strength,
-    int agility,
-    int intelligence,
-    int ExpDrop,
-    int effectProbability
-    ) : BossMob ("Lich", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,strength, agility, intelligence,ExpDrop,0.2)
-{
-    Skill Withering_Touch("Withering Touch", 20 , 0 , 30 , 1, nullptr); 
-    this->skills.push_back(Withering_Touch);
-}
 
 Lich::Lich(int level){
     name ="Lich";
@@ -201,8 +119,10 @@ Lich::Lich(int level){
     agility=0;
     intelligence=0;
     effectProbability=0.2;
-    Skill Withering_Touch("Withering Touch", 20 , 0 , 30 , 1, nullptr); 
+    Effect* witheringTouchEffect = new witheringTouch();
+    Skill Withering_Touch("Withering Touch", 20 , 0 , 30 , 1, witheringTouchEffect); 
     this->skills.push_back(Withering_Touch);
+    levelUp(level);
 
 }
 

@@ -26,6 +26,8 @@ Mob::Mob( // user defined constructor
 {
     this->ExpDrop=ExpDrop;
     this->effectProbability=effectProbability;
+
+    levelUp(level);
 }
 
 Mob::~Mob(){}
@@ -44,10 +46,64 @@ void Mob::setMobEffectProbability(int effectProbability){
     this->effectProbability=effectProbability;
 }
 
+void Mob::displayMob() const {
+    std::cout << "Name: " << name << std::endl;
+    std::cout << "Level: " << level << std::endl;
+    std::cout << "Health: " << health << " / " << maxHealth << std::endl;
+    std::cout << "Health Regen: " << healthRgn << std::endl;
+    std::cout << "Mana: " << currMana << " / " << maxMana << std::endl;
+    std::cout << "Mana Regen: " << manaRgn << std::endl;
+    std::cout << "Attack Damage: " << atkDamage << std::endl;
+    std::cout << "Strength: " << strength << std::endl;
+    std::cout << "Agility: " << agility << std::endl;
+    std::cout << "Intelligence: " << intelligence << std::endl;
+    std::cout << "Experience Drop: " << ExpDrop << std::endl;
+
+    std::cout << "Skills: ";
+    for (size_t i = 0; i < skills.size(); i++) {
+        std::cout << skills[i].getName();
+        if (i < skills.size() - 1) {
+            std::cout << ", "; 
+        }
+    }
+    std::cout << std::endl;
+}
+
 void Mob::rageEffect(Mob& mob) {
     mob.strength = mob.strength * 1.5;
     mob.agility = mob.agility * 1.5;
     mob.intelligence = mob.intelligence * 1.5;
+}
+
+void Mob::useSkill(const Skill* skill, Unit& target) {
+    if (currMana < skill->getManaCost()) {
+        std::cout << "Not enough mana to use " << skill->getName() << std::endl;
+        return;
+    }
+    currMana -= skill->getManaCost();
+    std::cout << name << " uses " << skill->getName() << " on " << target.getName() << std::endl;
+    if (skill->getEffect() != nullptr) {
+        skill->getEffect()->apply(target,*this);
+        target.takeDamage(skill->getDamage());
+    }
+}
+
+void Mob::turn(Unit& target) {
+    // Generate a random float between 0 and 1
+    float randomValue = randomFloat01();
+
+    if (randomValue < 0.05) {
+        std::cout << name << " decides to heal itself!" << std::endl;
+        heal();
+    } 
+    else if (randomValue < effectProbability) {
+        std::cout << name << " decides to use skill " << skills[0].getName() << "!" << std::endl;
+        useSkill(&skills[0], target); 
+    }
+    else {
+        std::cout << name << " decides to attack!" << std::endl;
+        attack(target);
+    }
 }
 
 void Mob::levelUp(int newLevel) {
@@ -92,63 +148,6 @@ void Mob::levelUp(int newLevel) {
     std::cout << "Experience Drop Rate: " << ExpDrop << std::endl;
 }
 
-
-
-
-// void Mob::useSkill(const Skill* skill, Unit& target) {
-//     if (currMana < skill->getManaCost()) {
-//         std::cout << "Not enough mana to use " << skill->getName() << std::endl;
-//         return;
-//     }
-//     currMana -= skill->getManaCost();
-//     std::cout << name << " uses " << skill->getName() << " on " << target.getName() << std::endl;
-//     if (skill->getEffect() != nullptr) {
-//         skill->getEffect()->apply(target);
-//         target.takeDamage(skill->getDamage());
-//     }
-// }
-
-void Mob::turn(Unit& target) {
-    // Generate a random float between 0 and 1
-    float randomValue = randomFloat01();
-
-    if (randomValue < 0.05) {
-        std::cout << name << " decides to heal itself!" << std::endl;
-        heal();
-    } 
-    else if (randomValue < effectProbability) {
-        std::cout << name << " decides to use skill " << skills[0].getName() << "!" << std::endl;
-        useSkill(&skills[0], target); 
-    }
-    else {
-        std::cout << name << " decides to attack!" << std::endl;
-        attack(target);
-    }
-}
-
-Slime::Slime(
-    int health,
-    int level,
-    int max_health,
-    int health_rgn,
-    int curr_mana,
-    int max_mana,
-    int mana_rgn,
-    int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*>& active_effects,
-    int strength,
-    int agility,
-    int intelligence,
-    int ExpDrop,
-    float effectProbability
-    ) : Mob ("Slime", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects, strength, agility, intelligence, ExpDrop, 0.2)
-{
-    Skill Acidic_Corrosion("Acidic Corrosion", 20 , 0 , 30 , 1, nullptr); 
-    this->skills.push_back(Acidic_Corrosion);
-
-}
-
 Slime::Slime(int level){
     name ="Slime";
     health=0;
@@ -163,35 +162,15 @@ Slime::Slime(int level){
     agility=0;
     intelligence=0;
     effectProbability=0.2;
-    Skill Acidic_Corrosion("Acidic Corrosion", 20 , 0 , 30 , 1, nullptr); 
+    Effect* acidicCorrosionEffect = new acidicCorosion();
+    Skill Acidic_Corrosion("Acidic Corrosion", 20 , 0 , 30 , 1, acidicCorrosionEffect); 
     this->skills.push_back(Acidic_Corrosion);
+    levelUp(level);
 
 }
 
 Slime::~Slime(){}
 
-Goblin::Goblin(
-    int health,
-    int level,
-    int max_health,
-    int health_rgn,
-    int curr_mana,
-    int max_mana,
-    int mana_rgn,
-    int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*>& active_effects,
-    int strength,
-    int agility,
-    int intelligence,
-    int ExpDrop,
-    float effectProbability
-    ) : Mob ("Goblin", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects, strength, agility, intelligence,ExpDrop,0.2)
-{
-    Skill Sneaky_Stab("Sneaky Stab", 20 , 0 , 30 , 1, nullptr);
-    this->skills.push_back(Sneaky_Stab);
-
-}
 
 Goblin::Goblin(int level){
     name ="Goblin";
@@ -207,35 +186,14 @@ Goblin::Goblin(int level){
     agility=0;
     intelligence=0;
     effectProbability=0.2;
-    Skill Sneaky_Stab("Sneaky Stab", 20 , 0 , 30 , 1, nullptr);
+    Effect* sneakyStabEffect = new sneakyStab();
+    Skill Sneaky_Stab("Sneaky Stab", 20 , 0 , 30 , 1, sneakyStabEffect);
     this->skills.push_back(Sneaky_Stab);
+    levelUp(level);
 }
 
 Goblin::~Goblin(){}
 
-
-Skeleton::Skeleton(
-    int health,
-    int level,
-    int max_health,
-    int health_rgn,
-    int curr_mana,
-    int max_mana,
-    int mana_rgn,
-    int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*>& active_effects,
-    int strength,
-    int agility,
-    int intelligence,
-    int ExpDrop,
-    float effectProbability
-    ) : Mob ("Skeleton", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,strength, agility, intelligence,ExpDrop,0.25)
-{
-    Skill Bone_Shard("Bone Shard", 20 , 0 , 30 , 1, nullptr);
-    this->skills.push_back(Bone_Shard);
-
-}
 Skeleton::Skeleton(int level){
     name ="Skeleton";
     health=0;
@@ -250,34 +208,16 @@ Skeleton::Skeleton(int level){
     agility=0;
     intelligence=0;
     effectProbability=0.25;
-    Skill Bone_Shard("Bone Shard", 20 , 0 , 30 , 1, nullptr);
+    Effect* boneShardEffect = new boneShard();
+    Skill Bone_Shard("Bone Shard", 20 , 0 , 30 , 1, boneShardEffect);
     this->skills.push_back(Bone_Shard);
+    levelUp(level);
 
 }
+
 Skeleton::~Skeleton(){}
 
 
-Orc::Orc(
-    int health,
-    int level,
-    int max_health,
-    int health_rgn,
-    int curr_mana,
-    int max_mana,
-    int mana_rgn,
-    int atk_damage,
-    const std::vector<Skill>& skills,
-    const std::vector<Effect*>& active_effects,
-    int strength,
-    int agility,
-    int intelligence,
-    int ExpDrop,
-    float effectProbability
-    ) : Mob ("Orc", health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,skills,active_effects,strength, agility, intelligence,ExpDrop,0.15)
-{
-    Skill Brutal_Strike("Brutal Strike", 20 , 0 , 30 , 1, nullptr); 
-    this->skills.push_back(Brutal_Strike);
-}
 
 Orc::Orc(int level){
     name ="Orc";
@@ -293,8 +233,10 @@ Orc::Orc(int level){
     agility=0;
     intelligence=0;
     effectProbability=0.15;
-    Skill Brutal_Strike("Brutal Strike", 20 , 0 , 30 , 1, nullptr); 
+    Effect* brutalStrikeEffect = new brutalStrike();
+    Skill Brutal_Strike("Brutal Strike", 20 , 0 , 30 , 1, brutalStrikeEffect); 
     this->skills.push_back(Brutal_Strike);
+    levelUp(level);
 
 }
 

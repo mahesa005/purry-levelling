@@ -41,6 +41,8 @@ class Mob : public Unit {
 
         void setMobExpDrop(int ExpDrop);
         void setMobEffectProbability(int effectProbability);
+        
+        void displayMob() const;
 
         void rageEffect(Mob& mob);
         void useSkill(const Skill* skill, Unit& target) ;
@@ -53,24 +55,6 @@ class Mob : public Unit {
 class Slime : public Mob {
     private:
     public:
-        Slime();
-        Slime( // user defined constructor
-            int health,
-            int level,
-            int max_health,
-            int health_rgn,
-            int curr_mana,
-            int max_mana,
-            int mana_rgn,
-            int atk_damage,
-            const std::vector<Skill>& skills,
-            const std::vector<Effect*>& active_effects,
-            int strength,
-            int agility,
-            int intelligence,
-            int ExpDrop,
-            float effectProbability
-        );
         Slime(int level);
         ~Slime();
 
@@ -80,24 +64,6 @@ class Goblin : public Mob {
     private:
 
     public:
-        Goblin();
-        Goblin( // user defined constructor
-            int health,
-            int level,
-            int max_health,
-            int health_rgn,
-            int curr_mana,
-            int max_mana,
-            int mana_rgn,
-            int atk_damage,
-            const std::vector<Skill>& skills,
-            const std::vector<Effect*>& active_effects,
-            int strength,
-            int agility,
-            int intelligence,
-            int ExpDrop,
-            float effectProbability
-        );
         Goblin(int level);
         ~Goblin();
 };
@@ -106,24 +72,6 @@ class Skeleton : public Mob {
     private:
 
     public:
-        Skeleton();
-        Skeleton( // user defined constructor
-            int health,
-            int level,
-            int max_health,
-            int health_rgn,
-            int curr_mana,
-            int max_mana,
-            int mana_rgn,
-            int atk_damage,
-            const std::vector<Skill>& skills,
-            const std::vector<Effect*>& active_effects,
-            int strength,
-            int agility,
-            int intelligence,
-            int ExpDrop,
-            float effectProbability
-        );
         Skeleton(int level);
         ~Skeleton();
 
@@ -133,24 +81,6 @@ class Orc : public Mob {
     private:
 
     public:
-        Orc();
-        Orc( // user defined constructor
-            int health,
-            int level,
-            int max_health,
-            int health_rgn,
-            int curr_mana,
-            int max_mana,
-            int mana_rgn,
-            int atk_damage,
-            const std::vector<Skill>& skills,
-            const std::vector<Effect*>& active_effects,
-            int strength,
-            int agility,
-            int intelligence,
-            int ExpDrop,
-            float effectProbability
-        );
         Orc(int level);
         ~Orc();
     };
