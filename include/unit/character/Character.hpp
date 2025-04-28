@@ -56,7 +56,7 @@ public:
     virtual void levelUp() = 0;
 
     // useSkill method (unique implementation for every character type)
-    void useSkill(const Skill*, Unit& target);
+    void useSkill(const Skill*, Unit& target) override;
 
     // virtual attack method
     virtual void attack(Unit& target) override;

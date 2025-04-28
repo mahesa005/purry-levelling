@@ -123,6 +123,9 @@ public:
     // set and get defense
     void setDefense(int defenseVal);
     int getDefense() const;
+
+    // pure virtual useSkill function
+    virtual void useSkill(const Skill*, Unit& target) = 0;
 };
 
 #endif
