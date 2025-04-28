@@ -44,6 +44,8 @@ Ogre::Ogre(int level){
     Effect* pulverizeEffect = new pulverize();
     Skill Pulverize("Pulverize", 20 , 0 , 30 , 1, pulverizeEffect); 
     this->skills.push_back(Pulverize);
+
+    std::cout << "BOSSMOB" << name << " LEVEL " << level << " HAS BEEN SPAWNED!" << std::endl;
     levelUp(level);
 
 }
@@ -71,6 +73,8 @@ DarkKnight::DarkKnight(int level){
     Effect* soulSiphonEffect = new soulSiphon();
     Skill Soul_Siphon("Soul Siphon", 20 , 0 , 30 , 1, soulSiphonEffect); 
     this->skills.push_back(Soul_Siphon);
+
+    std::cout << "BOSSMOB" << name << " LEVEL " << level << " HAS BEEN SPAWNED!" << std::endl;
     levelUp(level);
 
 }
@@ -99,6 +103,8 @@ DemonLord::DemonLord(int level){
     Effect* infernalCurseEffect = new infernalCurse();
     Skill Infernal_Curse("Infernal Curse", 20 , 0 , 30 , 1, infernalCurseEffect); 
     this->skills.push_back(Infernal_Curse);
+
+    std::cout << "BOSSMOB" << name << " LEVEL " << level << " HAS BEEN SPAWNED!" << std::endl;
     levelUp(level);
 
 }
@@ -121,11 +127,13 @@ Lich::Lich(int level){
     strength = 80;          // Very low strength
     agility = 90;           // Low agility
     intelligence = 250;     // High intelligence for skill usage
-    
+
     skillProbability=0.2;
     Effect* witheringTouchEffect = new witheringTouch();
     Skill Withering_Touch("Withering Touch", 20 , 0 , 30 , 1, witheringTouchEffect); 
     this->skills.push_back(Withering_Touch);
+
+    std::cout << "BOSSMOB" << name << " LEVEL " << level << " HAS BEEN SPAWNED!" << std::endl;
     levelUp(level);
 
 }

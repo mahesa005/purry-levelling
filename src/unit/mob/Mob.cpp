@@ -187,6 +187,8 @@ Slime::Slime(int level){
     Effect* acidicCorrosionEffect = new acidicCorosion();
     Skill Acidic_Corrosion("Acidic Corrosion", 20 , 0 , 30 , 1, acidicCorrosionEffect); 
     this->skills.push_back(Acidic_Corrosion);
+
+    std::cout << name << " level " << level << " has been spawned!" << std::endl;
     levelUp(level);
 
 }
@@ -214,6 +216,8 @@ Goblin::Goblin(int level){
     Effect* sneakyStabEffect = new sneakyStab();
     Skill Sneaky_Stab("Sneaky Stab", 20 , 0 , 30 , 1, sneakyStabEffect);
     this->skills.push_back(Sneaky_Stab);
+
+    std::cout << name << " level " << level << " has been spawned!" << std::endl;
     levelUp(level);
 }
 
@@ -239,6 +243,9 @@ Skeleton::Skeleton(int level){
     Effect* boneShardEffect = new boneShard();
     Skill Bone_Shard("Bone Shard", 20 , 0 , 30 , 1, boneShardEffect);
     this->skills.push_back(Bone_Shard);
+
+    
+    std::cout << name << " level " << level << " has been spawned!" << std::endl;
     levelUp(level);
 
 }
@@ -267,6 +274,8 @@ Orc::Orc(int level){
     Effect* brutalStrikeEffect = new brutalStrike();
     Skill Brutal_Strike("Brutal Strike", 20 , 0 , 30 , 1, brutalStrikeEffect); 
     this->skills.push_back(Brutal_Strike);
+
+    std::cout << name << " level " << level << " has been spawned!" << std::endl;
     levelUp(level);
 
 }
