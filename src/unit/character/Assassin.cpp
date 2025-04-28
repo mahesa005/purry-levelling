@@ -2,7 +2,6 @@
 #include <vector>
 #include <string>
 #include "../../../include/utils/Rng.hpp" 
-
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"
 #include "../../../include/effect/Effect.hpp"
@@ -37,7 +36,7 @@ void Assassin::setCriticalChance(int chance) {
     criticalChance = chance;
 }
 
-int Assassin::getCriticalChance() {
+float Assassin::getCriticalChance() {
     return criticalChance;
 }
 

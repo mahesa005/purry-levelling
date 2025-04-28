@@ -37,6 +37,7 @@ Berserker::Berserker(std::string name)
         )
     {
         rageMultiplier = currentRageMultiplier = 1.1;
+        Effect* berserkerRageEffect = new increaseMultiplier(); // Create the effect
         skills.push_back(
             Skill(
                 "Berserker Rage",
@@ -44,7 +45,7 @@ Berserker::Berserker(std::string name)
                 0,
                 0,
                 1.0,
-                new increaseMultiplier()  // ← fixed
+                berserkerRageEffect  // ← fixed
             )
         );
     }

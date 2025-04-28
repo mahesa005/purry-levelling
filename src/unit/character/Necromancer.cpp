@@ -34,14 +34,15 @@ Necromancer::Necromancer(std::string name)
     summon = false;            // summon is not active at the start
     summonDuration = 1;        // summon lasts for 1 turn by default
     minions = {};
-
+    
+    Effect* lifeSteal = new lifeStealbyIntelligence(); // Create the effect
     skills.push_back(Skill(   
         "Life Steal",
         50,
         0,
         0,
         1.0,
-        new lifeStealbyIntelligence()
+        lifeSteal 
     )); 
 }
 

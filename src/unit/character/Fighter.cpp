@@ -29,13 +29,14 @@ Fighter::Fighter(std::string name)
     )
 {
     blockChance = 0.1; // 10% chance to block incoming attacks
+    Effect* strengthHeal = new healByStrength(); // Create the effect
     skills.push_back(Skill( // add the skill to the skills vector
         "Second Wind",
         50,
         0,
         0,
         1.0,
-        new healByStrength()
+        strengthHeal
     )); 
 }
 
@@ -45,7 +46,7 @@ void Fighter::setBlockChance(int chance) {
     blockChance = chance;
 }
 
-int Fighter::getBlockChance() {
+float Fighter::getBlockChance() {
     return blockChance;
 }
 
