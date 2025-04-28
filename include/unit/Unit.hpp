@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <map>
+#include "../skill/Skill.hpp"
 
 class Unit { // Basic class for all living entities in the purry levelling game
 protected:
