@@ -10,7 +10,6 @@ using namespace std;
 
 class Effect
 {
-
 protected:
     string name;
     string description;
@@ -24,139 +23,151 @@ public:
     virtual ~Effect();
     Effect(const Effect &other);
     Effect &operator=(const Effect &other);
-    bool operator==(const Effect &other) const;       // Compare two effects for equality
-    string getName() const;                           // Get the name of the effect
-    string getDescription() const;                    // Get the description of the effect
-    int getDuration() const;                          // Get the duration of the effect
-    int getRemainingDuration() const;                 // Get the remaining duration of the effect
-    void setDuration(int duration);                   // Set the duration of the effect
-    void setRemainingDuration(int remainingDuration); // Set the remaining duration of the effect
-    void setName(string name);                        // Set the name of the effect
-    void setDescription(string description);          // Set the description of the effect
+    bool operator==(const Effect &other) const;
+    virtual Effect *clone() const = 0; // Pure virtual clone
+    string getName() const;
+    string getDescription() const;
+    int getDuration() const;
+    int getRemainingDuration() const;
+    void setDuration(int duration);
+    void setRemainingDuration(int remainingDuration);
+    void setName(string name);
+    void setDescription(string description);
 
-    virtual void apply(Unit &target, Unit &source) = 0;  // Apply the effect to the target
-    virtual void remove(Unit &target, Unit &source) = 0; // Remove the effect from the target
-    void displayEffect();                                // Display the effect details
+    virtual void apply(Unit &target, Unit &source) = 0;
+    virtual void remove(Unit &target, Unit &source) = 0;
+    void displayEffect();
 };
 
-/*characters effect*/
-class healByStrength : public Effect // menambahkan nyawa berdasarkan strength punya fighter
+/* characters effect */
+class healByStrength : public Effect
 {
 public:
     healByStrength();
     ~healByStrength();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;
 };
 
-class magicDamagebyIntelligence : public Effect // menambahkan magic damage berdasarkan intelligence punya mage
+class magicDamagebyIntelligence : public Effect
 {
 public:
     magicDamagebyIntelligence();
     ~magicDamagebyIntelligence();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;
 };
 
-class lifeStealbyIntelligence : public Effect // menambahkan nyawa berdasarkan intelligence punya necromancer
+class lifeStealbyIntelligence : public Effect
 {
 public:
     lifeStealbyIntelligence();
     ~lifeStealbyIntelligence();
+    Effect *clone() const override;
+
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;
 };
 
-class increaseMultiplier : public Effect // menambahkan multiplier damage berdasarkan level punya berseker
+class increaseMultiplier : public Effect
 {
 public:
     increaseMultiplier();
     ~increaseMultiplier();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-
     void remove(Unit &target, Unit &source) override;
 };
 
-/*Mobs effect*/
-class acidicCorosion : public Effect // Slime menyemburkan cairan asam pekat ke target
+/* mobs effect */
+class acidicCorosion : public Effect
 {
 public:
     acidicCorosion();
     ~acidicCorosion();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;
 };
 
-class sneakyStab : public Effect // memberikan damage 2x dari attack biasa. punya goblin
+class sneakyStab : public Effect
 {
 public:
     sneakyStab();
     ~sneakyStab();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;
 };
 
-class boneShard : public Effect //  pemain menerima damage fisik sedikit lebih besar dari serangan berikutnya.
+class boneShard : public Effect
 {
 public:
     boneShard();
     ~boneShard();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;
 };
 
-class brutalStrike : public Effect //  Orc mengayunkan senjatanya dengan sekuat tenaga ke arah pemain. Serangan ini memberikan damage fisik yang signifikan (1.5x attack biasa) dalam satu pukulan kuat dan berpeluang 0.5 untuk memberikan stun selama 1 turn sehingga Orc akan menjalankan turn kembali.
+class brutalStrike : public Effect
 {
 public:
     brutalStrike();
     ~brutalStrike();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;
 };
 
-class pulverize : public Effect // memiliki peluang tinggi (0.9 effect chance) untuk menyebabkan efek stun selama 1 turn.
+class pulverize : public Effect
 {
 public:
     pulverize();
     ~pulverize();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;
 };
 
-class soulSiphon : public Effect // memberikan damage 2x dari attack biasa. punya vampire
+class soulSiphon : public Effect
 {
 public:
     soulSiphon();
     ~soulSiphon();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;
 };
 
-class infernalCurse : public Effect // mengurangi attack power dan defense power pemain untuk durasi yang cukup lama (5 turn), membuatnya lebih rentan. Apabila musuh masih terkena effect dari skill ini, menggunakan skill yang sama hanya akan memperbarui durasi effect (kembali menjadi 5 turn)
+class infernalCurse : public Effect
 {
 public:
     infernalCurse();
     ~infernalCurse();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;
 };
 
-class witheringTouch : public Effect // Serangan ini memberikan damage sihir gelap secara terus-menerus (menggunakan INT) selama 4 turn dan juga mengurangi mana pemain.
-
+class witheringTouch : public Effect
 {
 public:
     witheringTouch();
     ~witheringTouch();
+    Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
     void remove(Unit &target, Unit &source) override;

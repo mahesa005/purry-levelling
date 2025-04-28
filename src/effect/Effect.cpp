@@ -139,7 +139,7 @@ void acidicCorosion::apply(Unit &target, Unit &source)
 {
     if (remainingDuration == this->duration)
     {
-        target.addActiveEffect(this);
+        //target.addActiveEffect(this);
     }
     target.setHealth(target.getHealth() - source.getAtkDmg());
     cout << "[Effect] " << name << " applied: -" << source.getAtkDmg() << " HP to " << target.getName() << endl;
@@ -156,11 +156,16 @@ void sneakyStab::apply(Unit &target, Unit &source)
 {
     if (remainingDuration == this->duration)
     {
-        target.addActiveEffect(this);
+        //target.addActiveEffect(this);
     }
     target.setHealth(target.getHealth() - (source.getAtkDmg() * 2));
     cout << "[Effect] " << name << " applied: -" << source.getAtkDmg() * 2 << " HP to " << target.getName() << endl;
     remainingDuration -= 1;
+}
+
+void sneakyStab::remove(Unit &target, Unit &source)
+{
+    cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
 boneShard::boneShard() : Effect("Bone Shard", "Bone shard attack", 2)
@@ -171,7 +176,7 @@ void boneShard::apply(Unit &target, Unit &source)
 {
     if (remainingDuration == this->duration)
     {
-        target.addActiveEffect(this);
+        //target.addActiveEffect(this);
     }
     else if (remainingDuration == 1)
     {
@@ -217,7 +222,7 @@ void soulSiphon::apply(Unit &target, Unit &source)
     if (remainingDuration == this->duration)
     {
 
-        target.addActiveEffect(this);
+        //target.addActiveEffect(this);
     }
     target.takeDamage(100);
     source.setHealth(std::min(source.getHealth() + 30, source.getMaxHealth()));
@@ -232,6 +237,7 @@ void soulSiphon::remove(Unit &target, Unit &source)
 }
 
 infernalCurse::infernalCurse() : Effect("Infernal Curse", "Infernal curse attack", 5) {}
+infernalCurse::~infernalCurse() {}
 void infernalCurse::apply(Unit &target, Unit &source)
 {
     if (remainingDuration == this->duration)
@@ -239,7 +245,7 @@ void infernalCurse::apply(Unit &target, Unit &source)
         target.setAtkDmg(std::max(0, target.getAtkDmg() - 200));
         cout << "[Effect] " << name << " applied: -" << 200 << " ATK to " << target.getName() << endl;
         remainingDuration -= 1;
-        target.addActiveEffect(this);
+        //target.addActiveEffect(this);
     }
     else
     {
@@ -248,7 +254,7 @@ void infernalCurse::apply(Unit &target, Unit &source)
     }
 }
 
-void infernalCurse::remove(Unit &target, Unit &source)
+void infernalCurse::remove(Unit &target, Unit &source) 
 {
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
@@ -262,7 +268,7 @@ void witheringTouch::apply(Unit &target, Unit &source)
 {
     if (remainingDuration == this->duration)
     {
-        target.addActiveEffect(this);
+        //target.addActiveEffect(this);
     }
     target.setCurrMana(std::max(0, target.getCurrMana() - 20));
     target.takeDamage(150);
@@ -274,4 +280,65 @@ void witheringTouch::apply(Unit &target, Unit &source)
 void witheringTouch::remove(Unit &target, Unit &source)
 {
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
+}
+
+
+Effect *healByStrength::clone() const
+{
+    return new healByStrength(*this);
+}
+
+Effect *magicDamagebyIntelligence::clone() const
+{
+    return new magicDamagebyIntelligence(*this);
+}
+
+Effect *lifeStealbyIntelligence::clone() const
+{
+    return new lifeStealbyIntelligence(*this);
+}
+
+Effect *increaseMultiplier::clone() const
+{
+    return new increaseMultiplier(*this);
+}
+
+Effect *acidicCorosion::clone() const
+{
+    return new acidicCorosion(*this);
+}
+
+Effect *sneakyStab::clone() const
+{
+    return new sneakyStab(*this);
+}
+
+Effect *boneShard::clone() const
+{
+    return new boneShard(*this);
+}
+
+Effect *brutalStrike::clone() const
+{
+    return new brutalStrike(*this);
+}
+
+Effect *pulverize::clone() const
+{
+    return new pulverize(*this);
+}
+
+Effect *soulSiphon::clone() const
+{
+    return new soulSiphon(*this);
+}
+
+Effect *infernalCurse::clone() const
+{
+    return new infernalCurse(*this);
+}
+
+Effect *witheringTouch::clone() const
+{
+    return new witheringTouch(*this);
 }
