@@ -1,7 +1,7 @@
 #ifndef ARMOR_HPP
 #define ARMOR_HPP
 
-#include "../../include/item/Item.hpp"
+#include "Item.hpp"
 
 enum class ArmorType
 {
@@ -20,6 +20,7 @@ public:
    Armor(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &effects);
    void display() const override;
    void useItem(Unit &unit) override;
+   string getArmorType() const;
    double getScaledStat() const override;
 };
 

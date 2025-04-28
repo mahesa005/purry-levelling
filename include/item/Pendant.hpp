@@ -1,7 +1,7 @@
 #ifndef PENDANT_HPP
 #define PENDANT_HPP
 
-#include "item.hpp"
+#include "Item.hpp"
 
 class Pendant : public Item
 {

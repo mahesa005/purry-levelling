@@ -22,6 +22,22 @@ Armor::Armor(std::string itemID, std::string itemName, std::string rarity, doubl
    initializeEffects(inputEffects);
 }
 
+string Armor::getArmorType() const
+{
+   if (armorType == "Head")
+   {
+      return "Head";
+   }
+   else if (armorType == "Body")
+   {
+      return "Body";
+   }
+   else if (armorType == "Leg")
+   {
+      return "Leg";
+   }
+}
+
 double Armor::getScaledStat() const
 {
    double multiplier = 1.0;
