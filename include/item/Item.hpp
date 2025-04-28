@@ -87,15 +87,15 @@ public:
    std::string getRarity() const { return rarity; }
    bool getIsConsumable() const noexcept { return isConsumable; }
    int getBaseAttack() const noexcept { return baseAttack; }
-   int getDamage() const;
-   int getDefense() const noexcept;
+   // int getDamage() const;
+   // int getDefense() const noexcept;
    const std::vector<std::unique_ptr<Effect *>> &getEffects() const { return effects; }
    double getBuyPrice() const;
    double getSellPrice() const;
 
    virtual void initializeEffects(const std::vector<std::string> &inputEffects);
-   virtual void applyEffects(Unit &unit) const;
-   virtual void removeEffects(Unit &unit) const;
+   // virtual void applyEffects(Unit &unit) const;
+   // virtual void removeEffects(Unit &unit) const;
 
    virtual void display() const = 0;
    virtual void useItem(Unit &unit) = 0;

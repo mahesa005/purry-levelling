@@ -1,4 +1,4 @@
-#include "../include/skill/SkillPath.hpp"
+#include "../../include/skill/SkillPath.hpp"
 #include <iostream>
 #include <string>
 #include <algorithm>

@@ -1,4 +1,4 @@
-#include "../include/skill/Skill.hpp"
+#include "../../include/skill/Skill.hpp"
 
 Skill::Skill()
     : name(""), manaCost(0), masteryCost(0), Damage(0), effectChance(0.0), effect(nullptr) {}
@@ -35,6 +35,57 @@ Skill &Skill::operator=(const Skill &other)
         }
     }
     return *this;
+}
+
+int Skill::getManaCost() const
+{
+    return manaCost;
+}
+
+void Skill::setManaCost(int manaCost)
+{
+    this->manaCost = manaCost;
+}
+
+int Skill::getMasteryCost() const
+{
+    return masteryCost;
+}
+
+void Skill::setMasteryCost(int masteryCost)
+{
+    this->masteryCost = masteryCost;
+}
+
+int Skill::getDamage() const
+{
+    return Damage;
+}
+
+void Skill::setDamage(int Damage)
+{
+    this->Damage = Damage;
+}
+
+double Skill::getEffectChance() const
+{
+    return effectChance;
+}
+
+void Skill::setEffectChance(double effectChance)
+{
+    this->effectChance = effectChance;
+}
+
+Effect *Skill::getEffect() const
+{
+    return effect;
+}
+
+void *Skill::setEffect(Effect *effect)
+{
+    this->effect = effect;
+    return nullptr;
 }
 
 void Skill::displaySkill()

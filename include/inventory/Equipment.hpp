@@ -16,8 +16,12 @@ public:
    Equipment();
    ~Equipment();
    void equipItem(std::unique_ptr<Item> item, Unit &unit);
+   void addDamage();
+   void removeDamage();
+   void addDefense();
+   void removeDefense();
    void unequipItem(const std::string &slot, Unit &unit);
-   std::unique_ptr<Item> getItem(const std::string& slot);
+   std::unique_ptr<Item> getItem(const std::string &slot);
    void display() const;
 };
 

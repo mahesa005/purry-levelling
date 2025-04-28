@@ -48,8 +48,9 @@ Item::Item(std::string itemID, std::string itemName, std::string itemType, std::
                                                                                                                                        itemType(std::move(itemType)),
                                                                                                                                        rarity(std::move(rarity)),
                                                                                                                                        baseAttack(baseAttack),
-                                                                                                                                       damage(damage),
-                                                                                                                                       defense(defense), isConsumable(isConsumable)
+                                                                                                                                       // damage(damage),
+                                                                                                                                       // defense(defense)
+                                                                                                                                       isConsumable(isConsumable)
 {
 }
 
@@ -76,25 +77,20 @@ double Item::getSellPrice() const
    return getBuyPrice() * 0.7;
 }
 
-int Item::getDamage() const
-{
-   return damage;
-}
-int Item::getDefense() const noexcept
-{
-   return defense;
-}
+// int Item::getDamage() const
+// {
+//    return damage;
+// }
+// int Item::getDefense() const noexcept
+// {
+//    return defense;
+// }
 
 std::unique_ptr<Item> Item::createItem(const std::string &itemID, const std::string &itemName,
                                        const std::string &itemType, const std::string &rarity,
                                        const std::string &armorType, int statValue,
                                        const std::vector<std::string> &effectNames)
 {
-   if (itemID.length() != 3 || !std::all_of(itemID.begin(), itemID.end(), [](char c)
-                                            { return c >= 'A' && c <= 'Z'; }))
-   {
-      throw std::invalid_argument("ItemID harus 3 huruf besar (A-Z)!");
-   }
    std::unique_ptr<Item> item;
    if (itemType == "Weapon")
    {
