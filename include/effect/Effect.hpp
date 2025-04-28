@@ -4,8 +4,7 @@
 #include <iostream>
 #include <string>
 
-#include "../unit/Unit.hpp"
-#include "../unit/character/Berserker.hpp"
+class Unit;
 
 using namespace std;
 
