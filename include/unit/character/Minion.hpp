@@ -1,5 +1,6 @@
 #pragma once
 #include "../Unit.hpp"
+#include "../../skill/Skill.hpp"
 
 class Minion : public Unit {
 protected:
