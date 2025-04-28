@@ -14,45 +14,38 @@ std::string_view toString(ArmorType armorType) noexcept
       return "Leg";
    }
 }
-Armor::Armor(std::string itemID, std::string itemName, std::string rarity, std::string armorType, int ArmorDefence)
-    : Item(std::move(itemID), std::move(itemName), std::move(rarity), false), armorType(std::move(armorType)), ArmorDefense(ArmorDefense)
-{
-   if (armorType != "Head" && armorType != "Body" && armorType != "Leg")
-   {
-      throw std::invalid_argument("Tipe armor tidak valid: " + armorType);
-   }
-   initializeEffects({"healByStrength"});
-}
 
-void Armor::display() const
+Armor::Armor(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &inputEffects)
+    : Item(itemID, itemName, "Armor", rarity, baseStat, false)
 {
-   std::cout << "Armor: " << itemName << " (ID: " << itemID << ")\n"
-             << "Rarity: " << rarity << "\n"
-             << "Type: " << armorType << "\n"
-             << "Defense: " << ArmorDefense << "\n"
-             << "Buy Price: " << getBuyPrice() << "\n"
-             << "Sell Price: " << getSellPrice() << "\n"
-             << "Effects:\n";
-   if (effects.empty())
-   {
-      std::cout << "  None\n";
-   }
-   else
-   {
-      for (const auto &effect : effects)
-      {
-         std::cout << "  - " << effects->getName() << " (Duration: " << effects->getRemainingDuration() << ")\n";
-      }
-   }
-   std::cout << "----------------------------\n";
-}
-
-void Armor::useItem(Unit &unit)
-{
-   std::cout << "Armor " << itemName << " harus di-equip untuk digunakan!\n";
+   defense = static_cast<int>(baseStat);
+   initializeEffects(inputEffects);
 }
 
 double Armor::getScaledStat() const
 {
-   return static_cast<double>(ArmorDefense);
+   double multiplier = 1.0;
+   if (rarity == "S")
+      multiplier = 6.0;
+   else if (rarity == "A")
+      multiplier = 3.0;
+   else if (rarity == "B")
+      multiplier = 2.0;
+   else if (rarity == "C")
+      multiplier = 1.5;
+   else if (rarity == "D")
+      multiplier = 1.2;
+   else if (rarity == "E")
+      multiplier = 1.0;
+   return baseStat * multiplier;
+}
+
+void Armor::display() const
+{
+   std::cout << "Armor: " << itemName << " (Defense: " << getScaledStat() << ")" << std::endl;
+}
+
+void Armor::useItem(Unit &unit)
+{
+   unit.setDefense(unit.getDefense() + static_cast<int>(getScaledStat()));
 }

@@ -1,5 +1,12 @@
 #include "../../include/item/Weapon.hpp"
 
+Weapon::Weapon(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &inputEffects)
+    : Item(itemID, itemName, "Weapon", rarity, baseStat, false)
+{
+   damage = static_cast<int>(baseStat);
+   initializeEffects(inputEffects);
+}
+
 double Weapon::getScaledStat() const
 {
    double multiplier = 1.0;
@@ -15,5 +22,15 @@ double Weapon::getScaledStat() const
       multiplier = 1.2;
    else if (rarity == "E")
       multiplier = 1.0;
-   return baseAttack * multiplier;
+   return baseStat * multiplier;
+}
+
+void Weapon::useItem(Unit &unit)
+{
+   unit.setAtkDmg(unit.getAtkDmg() + static_cast<int>(getScaledStat()));
+}
+
+void Weapon::display() const
+{
+   std::cout << "Weapon: " << itemName << " (Damage: " << getScaledStat() << ")" << std::endl;
 }

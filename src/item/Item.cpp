@@ -43,14 +43,27 @@ std::string_view toString(Rarity rarity) noexcept
    }
 }
 
-Item::Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseAttack, bool isConsumable) : itemID(std::move(itemID)),
-                                                                                                                                       itemName(std::move(itemName)),
-                                                                                                                                       itemType(std::move(itemType)),
-                                                                                                                                       rarity(std::move(rarity)),
-                                                                                                                                       baseAttack(baseAttack),
-                                                                                                                                       // damage(damage),
-                                                                                                                                       // defense(defense)
-                                                                                                                                       isConsumable(isConsumable)
+std::string_view toString(EffectType effect) noexcept
+{
+   switch (effect)
+   {
+   case EffectType::Offensive:
+      return "Offensive";
+   case EffectType::Defensive:
+      return "Defensive";
+   case EffectType::Utility:
+      return "Utility";
+   default:
+      return "Unknown";
+   }
+}
+
+Item::Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseStat, bool isConsumable) : itemID(std::move(itemID)),
+                                                                                                                                     itemName(std::move(itemName)),
+                                                                                                                                     itemType(std::move(itemType)),
+                                                                                                                                     rarity(std::move(rarity)),
+                                                                                                                                     baseStat(baseStat),
+                                                                                                                                     isConsumable(isConsumable)
 {
 }
 
@@ -77,40 +90,22 @@ double Item::getSellPrice() const
    return getBuyPrice() * 0.7;
 }
 
-// int Item::getDamage() const
-// {
-//    return damage;
-// }
-// int Item::getDefense() const noexcept
-// {
-//    return defense;
-// }
-
-std::unique_ptr<Item> Item::createItem(const std::string &itemID, const std::string &itemName,
-                                       const std::string &itemType, const std::string &rarity,
-                                       const std::string &armorType, int statValue,
-                                       const std::vector<std::string> &effectNames)
+int Item::getDamage() const
 {
-   std::unique_ptr<Item> item;
-   if (itemType == "Weapon")
+   return damage;
+}
+int Item::getDefense() const noexcept
+{
+   return defense;
+}
+
+void Item::initializeEffects(const std::vector<std::string> &inputEffects)
+{
+   for (const auto &effName : inputEffects)
    {
-      item = std::make_unique<Weapon>(itemID, itemName, itemType, rarity, statValue, effectNames);
+      if (effName != "-")
+      {
+         effects.push_back(std::make_unique<Effect>(effName, "Description", 1)); // Dummy constructor, nanti sesuaikan
+      }
    }
-   else if (itemType == "Armor")
-   {
-      item = std::make_unique<Armor>(itemID, itemName, itemType, rarity, armorType, statValue);
-   }
-   else if (itemType == "Potion")
-   {
-      item = std::make_unique<Potion>(itemID, itemName, itemType, rarity, statValue, effectNames);
-   }
-   else if (itemType == "Pendant")
-   {
-      item = std::make_unique<Pendant>(itemID, itemName, itemType, rarity, statValue, effectNames);
-   }
-   else
-   {
-      throw std::invalid_argument("Tipe item tidak valid: " + itemType);
-   }
-   return item;
 }

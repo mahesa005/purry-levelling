@@ -59,16 +59,16 @@ std::string_view toString(EffectType effects) noexcept;
 class Item
 {
 protected:
-   std::string itemID; //
+   std::string itemID;
    std::string itemName;
    std::string itemType;
    std::string rarity;
-   double baseAttack;
+   double baseStat;
    bool isConsumable;
    int damage;
    int defense;
    // vector effect
-   std::vector<std::unique_ptr<Effect *>> effects;
+   std::vector<std::unique_ptr<Effect>> effects;
 
 public:
    // construct Item
@@ -77,8 +77,8 @@ public:
    // DRA Dragon_Armor Armor A 200 Damage_Reduction Reflect -
    // MNP Mana_Potion Potion C 0 Mana_Regeneration -
    // PHP Phoenix_Pendant Pendant B 0 Health_Regeneration -
-   Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseAttack, bool isConsumable);
-   virtual ~Item();
+   Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseStat, bool isConsumable);
+   virtual ~Item() = default;
 
    // Inisialisasi efek berdasarkan rarity
    std::string getItemID() const { return itemID; }
@@ -86,12 +86,13 @@ public:
    std::string getType() const { return itemType; }
    std::string getRarity() const { return rarity; }
    bool getIsConsumable() const noexcept { return isConsumable; }
-   int getBaseAttack() const noexcept { return baseAttack; }
-   // int getDamage() const;
-   // int getDefense() const noexcept;
-   const std::vector<std::unique_ptr<Effect *>> &getEffects() const { return effects; }
+   int getBaseStat() const noexcept { return baseStat; }
+   int getDamage() const;
+   int getDefense() const;
    double getBuyPrice() const;
    double getSellPrice() const;
+
+   const std::vector<std::unique_ptr<Effect>> &getEffects() const { return effects; }
 
    virtual void initializeEffects(const std::vector<std::string> &inputEffects);
    // virtual void applyEffects(Unit &unit) const;
@@ -100,13 +101,12 @@ public:
    virtual void display() const = 0;
    virtual void useItem(Unit &unit) = 0;
    virtual double getScaledStat() const = 0;
-
-   // Buat item berdasarkan tipe
-   static std::unique_ptr<Item> createItem(const std::string &itemID, const std::string &itemName,
-                                           const std::string &itemType, const std::string &rarity,
-                                           const std::string &armorType, int statValue,
-                                           const std::vector<std::string> &effectNames);
 };
+//    // Buat item berdasarkan tipe
+//    static std::unique_ptr<Item> createItem(const std::string &itemID, const std::string &itemName,
+//                                            const std::string &itemType, const std::string &rarity, int statValue,
+//                                            const std::vector<std::string> &effectNames);
+// };
 
 #endif
 
@@ -114,8 +114,8 @@ public:
 // Level factor = 1 + (AttackerLevel - TargetLevel) * 0.05
 
 // Damage = [(BaseDamage + WeaponDamage) * (1 + BuffMultiplier
-//+ EffectMultiplier)] * CriticalMultiplier * RageMultiplier * LevelFactor%
+// + EffectMultiplier)] * CriticalMultiplier * RageMultiplier * LevelFactor%
 
 // FinalDamage = Damage * (1 - TargetDamageReduction)
 
-// BaseDamge = %ability * attackvirtual double getScaledStat() const = 0;
+// BaseDamge = %ability * attackvirtual double getScaledStat() const = 0

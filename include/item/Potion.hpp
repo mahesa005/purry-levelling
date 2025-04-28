@@ -11,7 +11,7 @@ protected:
    int damageBonus;
 
 public:
-   Potion(std::string itemID, std::string itemName, std::string rarity, int heal, int damageBonus, const std::vector<std::string> &effectNames);
+   Potion(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &effectNames);
    void display() const override;
    void useItem(Unit &unit) override;
    double getScaledStat() const override;

@@ -6,7 +6,7 @@
 class Pendant : public Item
 {
 public:
-   Pendant(std::string itemID, std::string itemName, std::string rarity, int bonusStat, const std::vector<std::string> &effectNames);
+   Pendant(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &effectNames);
    void display() const override;
    void useItem(Unit &unit) override;
    double getScaledStat() const override;

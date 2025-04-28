@@ -3,9 +3,9 @@
 #include <string>
 #include <vector>
 #include <map>
+#include "../skill/Skill.hpp"
 
-class Unit
-{ // Basic class for all living entities in the purry levelling game
+class Unit { // Basic class for all living entities in the purry levelling game
 protected:
     // Attributes of a unit
     std::string name;
@@ -17,8 +17,8 @@ protected:
     int maxMana;
     int manaRgn;
     int atkDamage;
-    std::vector<Skill> skills;           // skills that a unit has (can be > 1)
-    std::vector<Effect *> activeEffects; // effects that are active on a unit
+    std::vector<Skill> skills; // skills that a unit has (can be > 1)
+    std::vector<Effect*> activeEffects; // effects that are active on a unit
     int defense;
 
     // stats
@@ -97,7 +97,7 @@ public:
     virtual void takeDamage(int damage);
 
     // Pure virtual attack function
-    virtual void attack(Unit &target);
+    virtual void attack(Unit& target);
 
     // Heal and restore-mana
     void heal();
@@ -122,7 +122,7 @@ public:
     int getDefense() const;
 
     // pure virtual useSkill function
-    virtual void useSkill(const Skill *, Unit &target) = 0;
+    virtual void useSkill(const Skill*, Unit& target) = 0;
 };
 
 #endif
