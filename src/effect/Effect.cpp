@@ -1,4 +1,5 @@
 #include "../../include/effect/Effect.hpp"
+#include "../../include/unit/character/Berserker.hpp"
 
 Effect::Effect() : name(""), description(""), duration(0), remainingDuration(0) {}
 Effect::Effect(string name, string description, int duration) : name(name), description(description), duration(duration), remainingDuration(duration) {}
@@ -24,11 +25,6 @@ string Effect::getDescription() const
 void Effect::setDescription(string description)
 {
     this->description = description;
-}
-
-int Effect::getDuration() const
-{
-    return duration;
 }
 
 void Effect::setRemainingDuration(int remainingDuration)
@@ -141,8 +137,13 @@ acidicCorosion::acidicCorosion() : Effect("Acidic Corrosion", "Slime sprays conc
 acidicCorosion::~acidicCorosion() {}
 void acidicCorosion::apply(Unit &target, Unit &source)
 {
+    if (remainingDuration == this->duration)
+    {
+        target.addActiveEffect(this);
+    }
     target.setHealth(target.getHealth() - source.getAtkDmg());
     cout << "[Effect] " << name << " applied: -" << source.getAtkDmg() << " HP to " << target.getName() << endl;
+    remainingDuration -= 1;
 }
 void acidicCorosion::remove(Unit &target, Unit &source)
 {
@@ -153,8 +154,13 @@ sneakyStab::sneakyStab() : Effect("Sneaky Stab", "Goblin disappear for a minute,
 sneakyStab::~sneakyStab() {}
 void sneakyStab::apply(Unit &target, Unit &source)
 {
+    if (remainingDuration == this->duration)
+    {
+        target.addActiveEffect(this);
+    }
     target.setHealth(target.getHealth() - (source.getAtkDmg() * 2));
     cout << "[Effect] " << name << " applied: -" << source.getAtkDmg() * 2 << " HP to " << target.getName() << endl;
+    remainingDuration -= 1;
 }
 
 boneShard::boneShard() : Effect("Bone Shard", "Bone shard attack", 2)
@@ -163,11 +169,16 @@ boneShard::boneShard() : Effect("Bone Shard", "Bone shard attack", 2)
 boneShard::~boneShard() {}
 void boneShard::apply(Unit &target, Unit &source)
 {
-    if (remainingDuration == 1)
+    if (remainingDuration == this->duration)
+    {
+        target.addActiveEffect(this);
+    }
+    else if (remainingDuration == 1)
     {
         target.takeDamage(50);
         cout << "[Effect] " << name << " applied: -5 HP to " << target.getName() << endl;
     }
+    remainingDuration -= 1;
 }
 void boneShard::remove(Unit &target, Unit &source)
 {
@@ -203,13 +214,16 @@ soulSiphon::soulSiphon() : Effect("Soul Siphon", "Vampire attack", 2) {}
 soulSiphon::~soulSiphon() {}
 void soulSiphon::apply(Unit &target, Unit &source)
 {
-    if (remainingDuration == 1)
+    if (remainingDuration == this->duration)
     {
-        target.takeDamage(100);
-        source.setHealth(std::min(source.getHealth() + 30, source.getMaxHealth()));
-        cout << "[Effect] " << name << " applied: -100 HP to " << target.getName() << endl;
-        cout << "[Effect] " << name << " applied: +30 HP to " << source.getName() << endl;
+
+        target.addActiveEffect(this);
     }
+    target.takeDamage(100);
+    source.setHealth(std::min(source.getHealth() + 30, source.getMaxHealth()));
+    cout << "[Effect] " << name << " applied: -100 HP to " << target.getName() << endl;
+    cout << "[Effect] " << name << " applied: +30 HP to " << source.getName() << endl;
+    duration -= 1;
 }
 
 void soulSiphon::remove(Unit &target, Unit &source)
@@ -220,10 +234,12 @@ void soulSiphon::remove(Unit &target, Unit &source)
 infernalCurse::infernalCurse() : Effect("Infernal Curse", "Infernal curse attack", 5) {}
 void infernalCurse::apply(Unit &target, Unit &source)
 {
-    if (remainingDuration == 5)
+    if (remainingDuration == this->duration)
     {
         target.setAtkDmg(std::max(0, target.getAtkDmg() - 200));
         cout << "[Effect] " << name << " applied: -" << 200 << " ATK to " << target.getName() << endl;
+        remainingDuration -= 1;
+        target.addActiveEffect(this);
     }
     else
     {
@@ -244,10 +260,15 @@ witheringTouch::witheringTouch() : Effect("Withering Touch", "memberikan damage 
 witheringTouch::~witheringTouch() {}
 void witheringTouch::apply(Unit &target, Unit &source)
 {
+    if (remainingDuration == this->duration)
+    {
+        target.addActiveEffect(this);
+    }
     target.setCurrMana(std::max(0, target.getCurrMana() - 20));
     target.takeDamage(150);
     cout << "[Effect] " << name << " applied: -20 mana to " << target.getName() << endl;
     cout << "[Effect] " << name << " applied: -150 HP to " << target.getName() << endl;
+    remainingDuration -= 1;
 }
 
 void witheringTouch::remove(Unit &target, Unit &source)

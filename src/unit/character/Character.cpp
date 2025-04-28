@@ -1,5 +1,6 @@
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"
+#include "../../../include/effect/Effect.hpp"
 
 Character::Character(
         std::string name,
