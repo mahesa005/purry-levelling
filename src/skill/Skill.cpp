@@ -10,11 +10,26 @@ Skill::Skill(std::string name, int manaCost, int masteryCost, int Damage, double
 
 Skill::~Skill()
 {
+    if (effect != nullptr)
+    {
+        delete effect;
+        effect = nullptr;
+    }
 }
 
 Skill::Skill(const Skill &other)
-    : name(other.name), manaCost(other.manaCost), masteryCost(other.masteryCost), Damage(other.Damage), effectChance(other.effectChance),
-      effect(other.effect ? other.effect : nullptr) {}
+    : name(other.name),
+      manaCost(other.manaCost),
+      masteryCost(other.masteryCost),
+      Damage(other.Damage),
+      effectChance(other.effectChance),
+      effect(nullptr)
+{
+    if (other.effect != nullptr)
+    {
+        effect = other.effect->clone();
+    }
+}
 
 Skill &Skill::operator=(const Skill &other)
 {
@@ -28,12 +43,9 @@ Skill &Skill::operator=(const Skill &other)
 
         if (effect != nullptr)
         {
-            effect = other.effect;
+            delete effect;
         }
-        else
-        {
-            effect = nullptr;
-        }
+        effect = (other.effect != nullptr) ? other.effect->clone() : nullptr;
     }
     return *this;
 }
