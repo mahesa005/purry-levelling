@@ -19,8 +19,6 @@ Assassin::Assassin(std::string name)
       600,             // max_mana
       50,              // mana_rgn
       220,             // atk_damage
-      {},              // skills (start empty)
-      {},              // active_effects (start empty)
       40,              // strength
       90,             // agility
       20,              // intelligence

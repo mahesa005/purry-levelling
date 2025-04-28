@@ -20,8 +20,6 @@ Minion::Minion(int intelligence, int duration, int atkDamage)
       static_cast<int>(               // atk_damage
         atkDamage * (intelligence / 100.0f)
       ),
-      {},                            // skills (start empty)
-      {},                            // active_effects (start empty)
       5,                             // strength
       5,                             // agility
       intelligence                   // intelligence
@@ -53,7 +51,7 @@ void Minion::setTurnsLeft(int turns) {
     turnsLeft = turns;
 }
 
-void useSkill(const Skill* skill, Unit& target) {
+void Minion::useSkill(const Skill* skill, Unit& target) {
     // Minions don't use skills
     std::cout << "Minion cannot use skills.\n" << std::endl;
 }

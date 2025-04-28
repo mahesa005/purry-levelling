@@ -13,11 +13,11 @@ class Shop
 {
 protected:
    std::map<std::string, std::vector<Item *>> stock;
-   std::unordered_map<ItemType, Collection<Item>>;
+   std::unordered_map<ItemType, Collection<Item>> itemCollections;
    std::string itemName;
    std::string rarity;
    double basePrice;
-   int stock;
+   int stockAmount;
 
 public:
    Shop();

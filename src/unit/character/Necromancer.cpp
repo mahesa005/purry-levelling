@@ -22,8 +22,6 @@ Necromancer::Necromancer(std::string name)
       1300,            // max_mana
       100,             // mana_rgn
       200,             // atk_damage
-      {},              // skills (start empty)
-      {},              // active_effects (start empty)
       20,              // strength
       30,              // agility
       90,             // intelligence

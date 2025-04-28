@@ -68,7 +68,7 @@ protected:
    int damage;
    int defense;
    // vector effect
-   std::vector<std::unique_ptr<Effect>> effects;
+   std::vector<Effect *> effects;
 
 public:
    // construct Item
@@ -89,10 +89,10 @@ public:
    int getBaseStat() const noexcept { return baseStat; }
    int getDamage() const;
    int getDefense() const;
-   double getBuyPrice() const;
-   double getSellPrice() const;
+   double getBuyPrice(double basePrice) const;
+   double getSellPrice(double basePrice) const;
 
-   const std::vector<std::unique_ptr<Effect>> &getEffects() const { return effects; }
+   const std::vector<Effect *> &getEffects() const { return effects; }
 
    virtual void initializeEffects(const std::vector<std::string> &inputEffects);
    // virtual void applyEffects(Unit &unit) const;
@@ -102,13 +102,12 @@ public:
    virtual void useItem(Unit &unit) = 0;
    virtual double getScaledStat() const = 0;
 };
+#endif
 //    // Buat item berdasarkan tipe
 //    static std::unique_ptr<Item> createItem(const std::string &itemID, const std::string &itemName,
 //                                            const std::string &itemType, const std::string &rarity, int statValue,
 //                                            const std::vector<std::string> &effectNames);
 // };
-
-#endif
 
 // Damage
 // Level factor = 1 + (AttackerLevel - TargetLevel) * 0.05

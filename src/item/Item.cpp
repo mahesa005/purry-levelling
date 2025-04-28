@@ -67,9 +67,8 @@ Item::Item(std::string itemID, std::string itemName, std::string itemType, std::
 {
 }
 
-double Item::getBuyPrice() const
+double Item::getBuyPrice(double basePrice) const
 {
-   double basePrice;
    if (rarity == "S")
       return basePrice * 50;
    if (rarity == "A")
@@ -85,16 +84,16 @@ double Item::getBuyPrice() const
    return basePrice;
 }
 
-double Item::getSellPrice() const
+double Item::getSellPrice(double basePrice) const
 {
-   return getBuyPrice() * 0.7;
+   return this->getBuyPrice(basePrice) * 0.7;
 }
 
 int Item::getDamage() const
 {
    return damage;
 }
-int Item::getDefense() const noexcept
+int Item::getDefense() const
 {
    return defense;
 }
@@ -105,7 +104,6 @@ void Item::initializeEffects(const std::vector<std::string> &inputEffects)
    {
       if (effName != "-")
       {
-         effects.push_back(std::make_unique<Effect>(effName, "Description", 1)); // Dummy constructor, nanti sesuaikan
       }
    }
 }
