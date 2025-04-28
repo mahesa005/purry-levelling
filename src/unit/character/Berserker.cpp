@@ -11,7 +11,7 @@ levelUp -> menambahkan semua stat, namun strength paling besar
 reset -> reset multiplier, setelah pertarungan selesai
 */
 
-#include "../../../include/Rng.hpp" 
+#include "../../../include/utils/Rng.hpp" 
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"
 #include "../../../include/effect/Effect.hpp"

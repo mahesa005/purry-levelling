@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include "../../../include/Rng.hpp" 
+#include "../../../include/utils/Rng.hpp" 
 
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"

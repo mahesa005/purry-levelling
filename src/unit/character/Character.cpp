@@ -1,5 +1,5 @@
-#include "../../include/unit/character/Character.hpp"
-#include "../../include/skill/Skill.hpp"
+#include "../../../include/unit/character/Character.hpp"
+#include "../../../include/skill/Skill.hpp"
 
 Character::Character(
         std::string name,
@@ -91,7 +91,7 @@ void Character::useSkill(const Skill* skill, Unit& target) {
     currMana -= skill->getManaCost();
     std::cout << name << " uses " << skill->getName() << " on " << target.getName() << std::endl;
     if (skill->getEffect() != nullptr) {
-        skill->getEffect()->apply(target);
+        skill->getEffect()->apply(target, *this);
         target.takeDamage(skill->getDamage());
     }
 }

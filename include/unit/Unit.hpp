@@ -4,9 +4,6 @@
 #include <vector>
 #include <map>
 
-class Skill;   // forward
-class Effect;  // forward
-
 class Unit { // Basic class for all living entities in the purry levelling game
 protected:
 // Attributes of a unit

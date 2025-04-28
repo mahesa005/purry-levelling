@@ -52,3 +52,8 @@ int Minion::getTurnsLeft() const {
 void Minion::setTurnsLeft(int turns) {
     turnsLeft = turns;
 }
+
+void useSkill(const Skill* skill, Unit& target) {
+    // Minions don't use skills
+    std::cout << "Minion cannot use skills.\n" << std::endl;
+}

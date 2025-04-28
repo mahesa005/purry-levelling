@@ -1,3 +1,4 @@
+#pragma once
 #include "../Unit.hpp"
 
 class Minion : public Unit {
@@ -8,6 +9,7 @@ public:
     Minion(int intelligence, int duration, int atkDamage); // accepts parameters that effect summonDuration and attack damage
     ~Minion() override;
     void attack(Unit& target) override;
-    int getTurnsLeft() const { return turnsLeft; } // Getter for turnsLeft
-    void setTurnsLeft(int turns) { turnsLeft = turns; } // Setter for turnsLeft
-};   
+    int getTurnsLeft() const; // Getter for turnsLeft
+    void setTurnsLeft(int turns); // Setter for turnsLeft
+    void useSkill(const Skill* skill, Unit& target) override;
+};

@@ -4,12 +4,12 @@
 #include <random>
 #include <algorithm>
 
-#include "../../../include/Rng.hpp" 
+#include "../../../include/utils/Rng.hpp" 
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"
 #include "../../../include/effect/Effect.hpp"
 #include "../../../include/unit/character/Necromancer.hpp"
-#include "Minion.hpp"
+#include "../../../include/unit/character/Minion.hpp"
 
 Necromancer::Necromancer(std::string name)
   : Character(
