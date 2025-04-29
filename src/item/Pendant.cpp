@@ -36,3 +36,11 @@ void Pendant::useItem(Unit &unit)
       effect->apply(unit, unit);
    }
 }
+
+void Pendant::unuseItem(Unit &unit)
+{
+   for (const auto &effect : effects)
+   {
+      effect->remove(unit, unit);
+   }
+}

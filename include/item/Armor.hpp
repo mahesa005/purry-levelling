@@ -20,6 +20,7 @@ public:
    Armor(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &effects);
    void display() const override;
    void useItem(Unit &unit) override;
+   void unuseItem(Unit &unit) override;
    string getArmorType() const;
    double getScaledStat() const override;
 };

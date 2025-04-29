@@ -36,3 +36,4 @@ void Potion::useItem(Unit &unit)
       effect->apply(unit, unit);
    }
 }
+

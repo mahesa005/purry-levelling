@@ -100,14 +100,10 @@ public:
 
    virtual void display() const = 0;
    virtual void useItem(Unit &unit) = 0;
+   virtual void unuseItem(Unit &unit) = 0;
    virtual double getScaledStat() const = 0;
 };
 #endif
-//    // Buat item berdasarkan tipe
-//    static std::unique_ptr<Item> createItem(const std::string &itemID, const std::string &itemName,
-//                                            const std::string &itemType, const std::string &rarity, int statValue,
-//                                            const std::vector<std::string> &effectNames);
-// };
 
 // Damage
 // Level factor = 1 + (AttackerLevel - TargetLevel) * 0.05

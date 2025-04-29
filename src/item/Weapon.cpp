@@ -28,6 +28,19 @@ double Weapon::getScaledStat() const
 void Weapon::useItem(Unit &unit)
 {
    unit.setAtkDmg(unit.getAtkDmg() + static_cast<int>(getScaledStat()));
+   for (const auto &effect : effects)
+   {
+      effect->apply(unit, unit);
+   }
+}
+
+void Weapon::unuseItem(Unit &unit)
+{
+   unit.setDefense(unit.getDefense() - static_cast<int>(getScaledStat()));
+   for (const auto &effect : effects)
+   {
+      effect->remove(unit, unit);
+   }
 }
 
 void Weapon::display() const

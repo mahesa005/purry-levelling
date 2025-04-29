@@ -64,4 +64,16 @@ void Armor::display() const
 void Armor::useItem(Unit &unit)
 {
    unit.setDefense(unit.getDefense() + static_cast<int>(getScaledStat()));
+   for (const auto &effect : effects)
+   {
+      effect->apply(unit, unit);
+   }
+}
+void Armor::unuseItem(Unit &unit)
+{
+   unit.setDefense(unit.getDefense() - static_cast<int>(getScaledStat()));
+   for (const auto &effect : effects)
+   {
+      effect->remove(unit, unit);
+   }
 }
