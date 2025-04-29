@@ -181,8 +181,16 @@ const Effect* Unit::getEffect(Effect* effect) {
     throw std::out_of_range("Effect not found");
 }
 
-void Unit::addActiveEffect(Effect* effect) {
+void Unit::addActiveEffect(Effect *effect)
+{
+    if (effect != nullptr)
+    {
         activeEffects.push_back(effect);
+    }
+    else
+    {
+        std::cout << "Attempt to add a null effect!" << std::endl;
+    }
 }
 
 void Unit::removeActiveEffect(Effect* effect) {
@@ -265,28 +273,4 @@ void Unit::setDefense(int defense) {
 }
 int Unit::getDefense() const {
     return defense;
-}
-void Unit::displayInfo() const {
-    std::cout << "----------------------------------------" << std::endl;
-    std::cout << "Name: " << name << std::endl;
-    std::cout << "Health: " << health << " / " << maxHealth << std::endl;
-    std::cout << "Level: " << level << std::endl;
-    std::cout << "Health Regen: " << healthRgn << std::endl;
-    std::cout << "Current Mana: " << currMana << " / " << maxMana << std::endl;
-    std::cout << "Mana Regen: " << manaRgn << std::endl;
-    std::cout << "Attack Damage: " << atkDamage << std::endl;
-    std::cout << "Strength: " << strength << std::endl;
-    std::cout << "Agility: " << agility << std::endl;
-    std::cout << "Intelligence: " << intelligence << std::endl;
-    std::cout << "Stunned: " << (isStunned ? "Yes" : "No") << std::endl;
-    std::cout << "Defense: " << defense << std::endl;
-    std::cout << "Skills: " << std::endl;
-    for (const auto& skill : skills) {
-        std::cout << "  - " << skill.getName() << std::endl;
-    }
-    std::cout << "Active Effects: " << std::endl;
-    for (const auto& effect : activeEffects) {
-        std::cout << "  - " << effect->getName() << std::endl;
-    }
-    std::cout << "----------------------------------------" << std::endl;
 }
