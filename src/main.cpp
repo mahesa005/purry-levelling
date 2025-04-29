@@ -30,47 +30,47 @@ using namespace std;
 #include "../include/inventory/Inventory.hpp"
 #include "../include/inventory/Equipment.hpp"
 
-void testShop(Assassin &assassin)
-{
-    // Player gold
-    double playerGold = 10000.0;
+// void testShop(Assassin &assassin)
+// {
+//     // Player gold
+//     double playerGold = 10000.0;
 
-    // Buat Shop instance
-    Shop<int> weaponShop;
+//     // Buat Shop instance
+//     // Shop<int> weaponShop;
 
-    // Manual restock item ke shop
-    weaponShop.restock(); // (kosong, placeholder, jadi kita manual tambah dulu)
+//     // Manual restock item ke shop
+//     weaponShop.restock(); // (kosong, placeholder, jadi kita manual tambah dulu)
 
-    // Tambahkan beberapa item ke stock;
+//     // Tambahkan beberapa item ke stock;
 
-    // Tampilkan stok awal
-    std::cout << "\n=== Shop Stock Awal ===\n";
-    weaponShop.displayStock();
+//     // Tampilkan stok awal
+//     std::cout << "\n=== Shop Stock Awal ===\n";
+//     weaponShop.displayStock();
 
-    // Simulasi pembelian
-    std::cout << "\n=== Membeli Item ===\n";
-    std::unique_ptr<Item> boughtItem = weaponShop.buyItem("Excalibur", playerGold);
+//     // Simulasi pembelian
+//     std::cout << "\n=== Membeli Item ===\n";
+//     std::unique_ptr<Item> boughtItem = weaponShop.buyItem("Excalibur", playerGold);
 
-    if (boughtItem)
-    {
-        std::cout << "Equip item ke assassin...\n";
-        boughtItem->useItem(assassin);
-        std::cout << "Player gold sisa: " << playerGold << "\n";
-    }
+//     if (boughtItem)
+//     {
+//         std::cout << "Equip item ke assassin...\n";
+//         boughtItem->useItem(assassin);
+//         std::cout << "Player gold sisa: " << playerGold << "\n";
+//     }
 
-    // Tampilkan kondisi Assassin setelah beli
-    std::cout << "\nSetelah membeli dan equip:\n";
-    std::cout << assassin.getName() << ": HP=" << assassin.getHealth() << " ATK=" << assassin.getAtkDmg() << " DEF=" << assassin.getDefense() << "\n";
+//     // Tampilkan kondisi Assassin setelah beli
+//     std::cout << "\nSetelah membeli dan equip:\n";
+//     std::cout << assassin.getName() << ": HP=" << assassin.getHealth() << " ATK=" << assassin.getAtkDmg() << " DEF=" << assassin.getDefense() << "\n";
 
-    // Simulasi menjual kembali
-    std::cout << "\n=== Menjual Item ===\n";
-    weaponShop.sellItem(std::move(boughtItem), playerGold);
-    std::cout << "Player gold setelah jual: " << playerGold << "\n";
+//     // Simulasi menjual kembali
+//     std::cout << "\n=== Menjual Item ===\n";
+//     weaponShop.sellItem(std::move(boughtItem), playerGold);
+//     std::cout << "Player gold setelah jual: " << playerGold << "\n";
 
-    // Tampilkan stok setelah beli dan jual
-    std::cout << "\n=== Shop Stock Setelah Transaksi ===\n";
-    weaponShop.displayStock();
-}
+//     // Tampilkan stok setelah beli dan jual
+//     std::cout << "\n=== Shop Stock Setelah Transaksi ===\n";
+//     weaponShop.displayStock();
+// }
 
 int main()
 {
@@ -83,7 +83,6 @@ int main()
 
     // Buat item
     std::vector<std::string> weaponEffects = {"Critical_Strike"};
-    Weapon excalibur("EXC", "Excalibur", "S", 500, weaponEffects);
     Weapon excalibur("EXC", "Excalibur", "S", 500, weaponEffects);
 
     std::vector<std::string> armorEffects = {"Damage_Reduction", "Reflect"};
@@ -109,28 +108,28 @@ int main()
     std::cout << "\nSetelah equip:\n";
     std::cout << assassin.getName() << ": HP=" << assassin.getHealth() << " ATK=" << assassin.getAtkDmg() << " DEF=" << assassin.getDefense() << "\n\n";
 
-    testShop(assassin);
+    // testShop(assassin);
 
-    Inventory inventory; // Creating inventory
-    Equipment equipment; // Creating equipment
+    // Inventory inventory; // Creating inventory
+    // Equipment equipment; // Creating equipment
 
-    std::cout << "\n=== Menambah Item ke Inventory ===\n";
-    inventory.addItem(std::make_unique<Weapon>("EXC", "Excalibur", "S", 5000, weaponEffects), 0, 0);
-    inventory.addItem(std::make_unique<Armor>("DRA", "Dragon Armor", "A", 3000, armorEffects), 0, 1);
-    inventory.addItem(std::make_unique<Potion>("MNP", "Mana Potion", "C", 500, potionEffects), 1, 0);
-    inventory.addItem(std::make_unique<Pendant>("PHP", "Phoenix Pendant", "B", 2000, pendantEffects), 1, 1);
+    // std::cout << "\n=== Menambah Item ke Inventory ===\n";
+    // inventory.addItem(std::make_unique<Weapon>("EXC", "Excalibur", "S", 5000, weaponEffects), 0, 0);
+    // inventory.addItem(std::make_unique<Armor>("DRA", "Dragon Armor", "A", 3000, armorEffects), 0, 1);
+    // inventory.addItem(std::make_unique<Potion>("MNP", "Mana Potion", "C", 500, potionEffects), 1, 0);
+    // inventory.addItem(std::make_unique<Pendant>("PHP", "Phoenix Pendant", "B", 2000, pendantEffects), 1, 1);
 
-    // Display current inventory
-    std::cout << "\n=== Tampilkan Inventory ===\n";
-    inventory.displayGrid();
+    // // Display current inventory
+    // std::cout << "\n=== Tampilkan Inventory ===\n";
+    // inventory.displayGrid();
 
-    // Equip items using the Equipment system
-    std::cout << "\n=== Equip Item ke Equipment ===\n";
-    equipment.equipItem(std::make_unique<Weapon>("EXC", "Excalibur", "S", 5000, weaponEffects), assassin);
-    equipment.equipItem(std::make_unique<Armor>("DRA", "Dragon Armor", "A", 3000, armorEffects), assassin);
-    equipment.equipItem(std::make_unique<Pendant>("PHP", "Phoenix Pendant", "B", 2000, pendantEffects), assassin);
+    // // Equip items using the Equipment system
+    // std::cout << "\n=== Equip Item ke Equipment ===\n";
+    // equipment.equipItem(std::make_unique<Weapon>("EXC", "Excalibur", "S", 5000, weaponEffects), assassin);
+    // equipment.equipItem(std::make_unique<Armor>("DRA", "Dragon Armor", "A", 3000, armorEffects), assassin);
+    // equipment.equipItem(std::make_unique<Pendant>("PHP", "Phoenix Pendant", "B", 2000, pendantEffects), assassin);
 
-    // Display equipped items
-    std::cout << "\n=== Tampilkan Item yang Terpasang ===\n";
-    equipment.display();
+    // // Display equipped items
+    // std::cout << "\n=== Tampilkan Item yang Terpasang ===\n";
+    // equipment.display();
 }
