@@ -8,40 +8,40 @@
 #include "../../include/skill/Skill.hpp"
 #include "../../include/effect/Effect.hpp"
 
+/*
+Run: 
+g++ -o main src/unit/character/Assassin.cpp src/unit/character/Character.cpp src/skill/Skill.cpp src/effect/Effect.cpp src/drivers/Characters.cpp src/unit/Unit.cpp src/unit/character/Berserker.cpp src/unit/character/Fighter.cpp src/unit/character/Mage.cpp src/unit/character/Necromancer.cpp src/unit/character/Minion.cpp
+*/
+
 int main() {
     // Creating an Assassin object
     Assassin assassin("Shadow");
 
     // Print initial stats
-    std::cout << "Assassin " << assassin.getName() << " created with the following stats:" << std::endl;
-    std::cout << "Health: " << assassin.getHealth() << " / " << assassin.getMaxHealth() << std::endl;
-    std::cout << "Mana: " << assassin.getCurrMana() << " / " << assassin.getMaxMana() << std::endl;
-    std::cout << "Attack Damage: " << assassin.getAtkDmg() << std::endl;
-    std::cout << "Critical Chance: " << assassin.getCriticalChance() * 100 << "%" << std::endl;
-    std::cout << "Critical Multiplier: " << assassin.getCriticalMultiplier() << std::endl;
+    assassin.displayInfo();
 
     // Create a target (using another Assassin)
     Assassin target("TargetDummy");
     target.setHealth(2000);          // Set a custom health value for the target
 
+    std::cout << "Initial Exp Capacity: " << assassin.getExpCapacity() << std::endl;
+
     // Leveling up the Assassin and printing new stats
     assassin.levelUp();
-    std::cout << "\nAssassin leveled up!" << std::endl;
-    std::cout << "Level: " << assassin.getLevel() << std::endl;
-    std::cout << "Health: " << assassin.getHealth() << " / " << assassin.getMaxHealth() << std::endl;
-    std::cout << "Mana: " << assassin.getCurrMana() << " / " << assassin.getMaxMana() << std::endl;
-    std::cout << "Critical Chance: " << assassin.getCriticalChance() * 100 << "%" << std::endl;
-    std::cout << "Critical Multiplier: " << assassin.getCriticalMultiplier() << std::endl;
+    assassin.displayInfo();
+
+    // Print expCapacity after leveling up for Assassin
+    std::cout << "New Exp Capacity after level up: " << assassin.getExpCapacity() << std::endl;
+
+    std::cout << "Assassin attacking target..." << std::endl;
+    assassin.attack(target);  // Attack the target
+    std::cout << "After attack, " << target.getName() << " health: " << target.getHealth() << std::endl;
 
     // Now creating a Berserker object
     Berserker berserker("Rage");
 
     // Print initial stats of the Berserker
-    std::cout << "\nBerserker " << berserker.getName() << " created with the following stats:" << std::endl;
-    std::cout << "Health: " << berserker.getHealth() << " / " << berserker.getMaxHealth() << std::endl;
-    std::cout << "Mana: " << berserker.getCurrMana() << " / " << berserker.getMaxMana() << std::endl;
-    std::cout << "Attack Damage: " << berserker.getAtkDmg() << std::endl;
-    std::cout << "Rage Multiplier: " << berserker.getRageMultiplier() << std::endl;
+    berserker.displayInfo();
 
     // Create a target for Berserker (can use same target object)
     Berserker targetBerserker("TargetDummyBerserker");
@@ -51,13 +51,11 @@ int main() {
     berserker.useSkill(&berserker.getSkills().front(), targetBerserker);  // Using the skill
     std::cout << "After attack, " << targetBerserker.getName() << " health: " << targetBerserker.getHealth() << std::endl;
 
+    std::cout << "Initial Exp Capacity: " << berserker.getExpCapacity() << std::endl;
+
     // Leveling up the Berserker and printing new stats
-    berserker.levelUp();
-    std::cout << "\nBerserker leveled up!" << std::endl;
-    std::cout << "Level: " << berserker.getLevel() << std::endl;
-    std::cout << "Health: " << berserker.getHealth() << " / " << berserker.getMaxHealth() << std::endl;
-    std::cout << "Mana: " << berserker.getCurrMana() << " / " << berserker.getMaxMana() << std::endl;
-    std::cout << "Rage Multiplier: " << berserker.getRageMultiplier() << std::endl;
+    berserker.addCharacterExp(1000);
+    berserker.displayInfo();
 
     // Simulate another attack after leveling up
     berserker.useSkill(&berserker.getSkills().front(), targetBerserker);  // Use skill again after leveling up
@@ -69,11 +67,7 @@ int main() {
     Fighter fighter("Warrior");
 
     // Print initial stats of the Fighter
-    std::cout << "\nFighter " << fighter.getName() << " created with the following stats:" << std::endl;
-    std::cout << "Health: " << fighter.getHealth() << " / " << fighter.getMaxHealth() << std::endl;
-    std::cout << "Mana: " << fighter.getCurrMana() << " / " << fighter.getMaxMana() << std::endl;
-    std::cout << "Attack Damage: " << fighter.getAtkDmg() << std::endl;
-    std::cout << "Block Chance: " << fighter.getBlockChance() * 100 << "%" << std::endl;
+    fighter.displayInfo();
 
     // Create a target for Fighter (can use same target object)
     Fighter targetFighter("TargetDummyFighter");
@@ -86,11 +80,7 @@ int main() {
     // Leveling up the Fighter and printing new stats
     fighter.levelUp();
     fighter.reset();
-    std::cout << "\nFighter leveled up!" << std::endl;
-    std::cout << "Level: " << fighter.getLevel() << std::endl;
-    std::cout << "Health: " << fighter.getHealth() << " / " << fighter.getMaxHealth() << std::endl;
-    std::cout << "Mana: " << fighter.getCurrMana() << " / " << fighter.getMaxMana() << std::endl;
-    std::cout << "Block Chance: " << fighter.getBlockChance() * 100 << "%" << std::endl;
+    fighter.displayInfo();
 
     // Simulate another attack after leveling up
     fighter.useSkill(&fighter.getSkills().front(), targetFighter);  // Use skill again after leveling up
@@ -100,11 +90,7 @@ int main() {
     Mage mage("Wizard");
 
     // Print initial stats of the Mage
-    std::cout << "\nMage " << mage.getName() << " created with the following stats:" << std::endl;
-    std::cout << "Health: " << mage.getHealth() << " / " << mage.getMaxHealth() << std::endl;
-    std::cout << "Mana: " << mage.getCurrMana() << " / " << mage.getMaxMana() << std::endl;
-    std::cout << "Attack Damage: " << mage.getAtkDmg() << std::endl;
-    std::cout << "Extra Mana: " << mage.getExtraMana() << std::endl;
+    mage.displayInfo();
 
     // Create a target for Mage (can use same target object)
     Mage targetMage("TargetDummyMage");
@@ -116,11 +102,7 @@ int main() {
 
     // Leveling up the Mage and printing new stats
     mage.levelUp();
-    std::cout << "\nMage leveled up!" << std::endl;
-    std::cout << "Level: " << mage.getLevel() << std::endl;
-    std::cout << "Health: " << mage.getHealth() << " / " << mage.getMaxHealth() << std::endl;
-    std::cout << "Mana: " << mage.getCurrMana() << " / " << mage.getMaxMana() << std::endl;
-    std::cout << "Extra Mana: " << mage.getExtraMana() << std::endl;
+    mage.displayInfo();
 
     // Simulate another attack after leveling up
     mage.useSkill(&mage.getSkills().front(), targetMage);  // Use skill again after leveling up
@@ -130,11 +112,7 @@ int main() {
     Necromancer necromancer("Necro");
 
     // Print initial stats of the Necromancer
-    std::cout << "\nNecromancer " << necromancer.getName() << " created with the following stats:" << std::endl;
-    std::cout << "Health: " << necromancer.getHealth() << " / " << necromancer.getMaxHealth() << std::endl;
-    std::cout << "Mana: " << necromancer.getCurrMana() << " / " << necromancer.getMaxMana() << std::endl;
-    std::cout << "Attack Damage: " << necromancer.getAtkDmg() << std::endl;
-    std::cout << "Summon Chance: " << necromancer.getSummonChance() * 100 << "%" << std::endl;
+    necromancer.displayInfo();
 
     // Create a target for Necromancer (can use same target object)
     Necromancer targetNecromancer("TargetDummyNecro");
@@ -146,11 +124,7 @@ int main() {
 
     // Leveling up the Necromancer and printing new stats
     necromancer.levelUp();
-    std::cout << "\nNecromancer leveled up!" << std::endl;
-    std::cout << "Level: " << necromancer.getLevel() << std::endl;
-    std::cout << "Health: " << necromancer.getHealth() << " / " << necromancer.getMaxHealth() << std::endl;
-    std::cout << "Mana: " << necromancer.getCurrMana() << " / " << necromancer.getMaxMana() << std::endl;
-    std::cout << "Summon Chance: " << necromancer.getSummonChance() * 100 << "%" << std::endl;
+    necromancer.displayInfo();
 
     // Simulate another attack after leveling up
     necromancer.useSkill(&necromancer.getSkills().front(), targetNecromancer);  // Use skill again after leveling up
