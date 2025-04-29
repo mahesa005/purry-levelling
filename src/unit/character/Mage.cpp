@@ -17,15 +17,16 @@ Mage::Mage(std::string name)
     0,0,0
   )
 {
-  extraMana = 0.1f;
-  skills.push_back(
+    extraMana = 0.1f;
+    Effect* magicDamage = new magicDamagebyIntelligence(); // Create the effect
+    skills.push_back(
       Skill(
-          "Fireball",
+          "magicDamage",
           50,
           0,
           0,
           1.0,
-          new magicDamagebyIntelligence()  // ← fixed
+          magicDamage// ← fixed
       )
   );
 }
@@ -62,4 +63,10 @@ void Mage::levelUp() {
     else {
         extraMana += 2;   
     }
+    increaseExpCapacity(); // increase exp cap for every level up
+}
+
+void Mage::displayInfo() const {
+    Character::displayInfo(); // Call the base class displayInfo
+    std::cout << "Extra Mana: " << extraMana << std::endl;  
 }

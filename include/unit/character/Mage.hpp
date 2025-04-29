@@ -25,6 +25,8 @@ public:
     // mageLevelUp
     void levelUp() override;
 
+    // Mage display info
+    void displayInfo() const override;
 };
 
 #endif

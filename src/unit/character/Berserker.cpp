@@ -37,6 +37,7 @@ Berserker::Berserker(std::string name)
         )
     {
         rageMultiplier = currentRageMultiplier = 1.1;
+        Effect* berserkerRageEffect = new increaseMultiplier(); // Create the effect
         skills.push_back(
             Skill(
                 "Berserker Rage",
@@ -44,7 +45,7 @@ Berserker::Berserker(std::string name)
                 0,
                 0,
                 1.0,
-                new increaseMultiplier()  // ← fixed
+                berserkerRageEffect  // ← fixed
             )
         );
     }
@@ -65,6 +66,7 @@ void Berserker::attack(Unit& target) {
 }
 
 void Berserker::levelUp() {
+    level += 1;
     maxHealth += 180;
     healthRgn += 9;
     maxMana += 50;
@@ -74,11 +76,18 @@ void Berserker::levelUp() {
     agility += 3;
     intelligence += 1;
     mastery += 3;
+    increaseExpCapacity(); // increase exp cap for every level up
 }
 
 void Berserker::reset() {
     currentRageMultiplier = rageMultiplier ; // Reset rage multiplier after battle
     health = maxHealth; // Reset health to max
     currMana = maxMana; // Reset mana to max
+}
+
+void Berserker::displayInfo() const {
+    Character::displayInfo(); // Call the base class displayInfo
+    std::cout << "Rage Multiplier: " << rageMultiplier << std::endl;
+    std::cout << "Current Rage Multiplier: " << currentRageMultiplier << std::endl;
 }
 

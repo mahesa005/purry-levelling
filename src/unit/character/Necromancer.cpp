@@ -34,14 +34,15 @@ Necromancer::Necromancer(std::string name)
     summon = false;            // summon is not active at the start
     summonDuration = 1;        // summon lasts for 1 turn by default
     minions = {};
-
+    
+    Effect* lifeSteal = new lifeStealbyIntelligence(); // Create the effect
     skills.push_back(Skill(   
         "Life Steal",
         50,
         0,
         0,
         1.0,
-        new lifeStealbyIntelligence()
+        lifeSteal 
     )); 
 }
 
@@ -117,6 +118,7 @@ void Necromancer::attack(Unit& target) {
     }
 
 void Necromancer::levelUp() {
+    level += 1;
     maxHealth += 110;
     healthRgn += 6;
     maxMana += 130;
@@ -129,6 +131,7 @@ void Necromancer::levelUp() {
     if (level % 5 == 0) {
         summonChance += 0.05; // Increase summon chance by 5% every 5 levels
     }
+    increaseExpCapacity(); // increase exp cap for every level up
 }
 
 void Necromancer::reset() {
@@ -141,4 +144,11 @@ void Necromancer::reset() {
 
     health = maxHealth; // Reset health to max
     currMana = maxMana; // Reset mana to max
+}
+
+void Necromancer::displayInfo() const {
+    Character::displayInfo(); // Call the base class displayInfo
+    std::cout << "Summon Chance: " << summonChance * 100 << "%" << std::endl;
+    std::cout << "Summon Active: " << (summon ? "Yes" : "No") << std::endl;
+    std::cout << "Number of Minions: " << minions.size() << std::endl;
 }

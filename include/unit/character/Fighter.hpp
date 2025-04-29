@@ -3,7 +3,8 @@
 
 #include "Character.hpp"
 
-class Fighter : public Character {
+class Fighter : public Character
+{
 
 private:
     float blockChance; // Fighter specific attributes
@@ -11,12 +12,12 @@ private:
 public:
     // constructors
     Fighter(std::string name);
-    
+
     ~Fighter() final override;
 
     // setter and getter for blockChance
     void setBlockChance(int chance);
-    int getBlockChance();
+    float getBlockChance();
 
     // fighterTakeDamage
     void takeDamage(int damage) override;
@@ -24,7 +25,8 @@ public:
     // fighterLevelUp
     void levelUp() override;
 
+    // Fighter display info
+    void displayInfo() const override;
 };
 
 #endif
-
