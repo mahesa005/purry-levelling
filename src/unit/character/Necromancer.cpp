@@ -44,6 +44,7 @@ Necromancer::Necromancer(std::string name)
         1.0,
         lifeSteal 
     )); 
+    std::cout << "New Necromancer: " << name << " has been born!" << std::endl;
 }
 
 Necromancer::~Necromancer() {}
