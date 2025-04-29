@@ -19,13 +19,11 @@ class BossMob : public Mob {
             int max_mana,
             int mana_rgn,
             int atk_damage,
-            const std::vector<Skill>& skills,
-            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
             int ExpDrop,
-            int skillProbability
+            float skillProbability
         );
         virtual ~BossMob();
 

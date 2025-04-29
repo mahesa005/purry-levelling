@@ -181,8 +181,16 @@ const Effect* Unit::getEffect(Effect* effect) {
     throw std::out_of_range("Effect not found");
 }
 
-void Unit::addActiveEffect(Effect* effect) {
+void Unit::addActiveEffect(Effect *effect)
+{
+    if (effect != nullptr)
+    {
         activeEffects.push_back(effect);
+    }
+    else
+    {
+        std::cout << "Attempt to add a null effect!" << std::endl;
+    }
 }
 
 void Unit::removeActiveEffect(Effect* effect) {

@@ -13,8 +13,7 @@ class Mob : public Unit {
         float skillProbability;
 
     public:
-        Mob();
-        // Constructor hanya untuk atribut tambahan mob
+
         Mob( // user defined constructor
             std::string name,
             int health,
@@ -25,15 +24,12 @@ class Mob : public Unit {
             int max_mana,
             int mana_rgn,
             int atk_damage,
-            const std::vector<Skill>& skills,
-            const std::vector<Effect*>& active_effects,
             int strength,
             int agility,
             int intelligence,
             int ExpDrop,
             float skillProbability
         );
-        Mob(const Mob& other);
         virtual ~Mob();
 
         int getMobExpDrop();
@@ -44,7 +40,7 @@ class Mob : public Unit {
         
         void displayMob() const;
 
-        void rageEffect(Mob& mob);
+        void rageEffect();
         void useSkill(const Skill* skill, Unit& target) ;
         void turn(Unit& target);
         void levelUp(int level);
