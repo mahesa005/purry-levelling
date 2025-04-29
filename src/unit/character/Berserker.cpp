@@ -85,3 +85,9 @@ void Berserker::reset() {
     currMana = maxMana; // Reset mana to max
 }
 
+void Berserker::displayInfo() const {
+    Character::displayInfo(); // Call the base class displayInfo
+    std::cout << "Rage Multiplier: " << rageMultiplier << std::endl;
+    std::cout << "Current Rage Multiplier: " << currentRageMultiplier << std::endl;
+}
+

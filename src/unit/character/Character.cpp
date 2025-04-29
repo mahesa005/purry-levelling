@@ -124,3 +124,11 @@ void Character::reset() {
     health = maxHealth;
     currMana = maxMana;
 }
+
+void Character::displayInfo() const {
+    Unit::displayInfo(); // Call the base class displayInfo
+    std::cout << "Experience: " << exp << " / " << expCapacity << std::endl;
+    std::cout << "Mastery: " << mastery << std::endl;
+    std::cout << "Gold: " << gold << std::endl;
+    std::cout << "----------------------------------------" << std::endl;
+}

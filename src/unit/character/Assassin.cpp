@@ -28,6 +28,9 @@ Assassin::Assassin(std::string name)
     {
     criticalChance = 0.15;         // 20% chance to deal critical damage
     criticalMultiplier = 2.0;     // Critical damage multiplier      // add the skill to the skills vector
+    
+    // quip
+    std::cout << "New Assassin: " << name << " has been born!" << std::endl;
     }
 
 Assassin::~Assassin() {}
@@ -52,16 +55,20 @@ void Assassin::takeDamage(int damage) {
     float roll = randomFloat01() * 100; // rng [0.0, 1.0)
     if (roll < agility * 0.1) {
         damage = 0;
+        std::cout << getName() << " dodged the attack!" << endl;
     }// miss chance based on agility            
     Unit::takeDamage(damage); // Call the base class takeDamage method
 }
 
 void Assassin::attack(Unit& target) {
-
     float roll = randomFloat01();                 // rng [0.0, 1.0)
     if (roll < criticalChance) {            // criticalChance range = 0.0–1.0
         target.takeDamage(atkDamage * criticalMultiplier); // Critical hit
+        std::cout << getName() << " landed a critical hit!" << std::endl;
+        std::cout << "Critical damage: " << atkDamage * criticalMultiplier << std::endl;
     } else {
+        std::cout << getName() << " attacks " << target.getName() << " for " 
+                  << atkDamage << " damage!" << std::endl;
         target.takeDamage(atkDamage); // Normal hit
     }
 }
@@ -82,4 +89,10 @@ void Assassin::levelUp() {
         criticalMultiplier += 0.2; // Increase critical damage multiplier every 5 levels
     }
     increaseExpCapacity(); // increase exp cap for every level up
+}
+
+void Assassin::displayInfo() const {
+    Character::displayInfo(); // Call the base class displayInfo
+    std::cout << "Critical Chance: " << criticalChance * 100 << "%" << std::endl;
+    std::cout << "Critical Multiplier: " << criticalMultiplier << std::endl;
 }

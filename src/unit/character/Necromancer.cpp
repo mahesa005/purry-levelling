@@ -145,3 +145,10 @@ void Necromancer::reset() {
     health = maxHealth; // Reset health to max
     currMana = maxMana; // Reset mana to max
 }
+
+void Necromancer::displayInfo() const {
+    Character::displayInfo(); // Call the base class displayInfo
+    std::cout << "Summon Chance: " << summonChance * 100 << "%" << std::endl;
+    std::cout << "Summon Active: " << (summon ? "Yes" : "No") << std::endl;
+    std::cout << "Number of Minions: " << minions.size() << std::endl;
+}

@@ -29,6 +29,9 @@ public:
 
     // assassinLevelUp  
     void levelUp() override;
+    
+    // display Info for assassin
+    void displayInfo() const override;
 };
 
 #endif

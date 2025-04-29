@@ -66,6 +66,9 @@ public:
     // reset health and mana to their max values relative to each max_ attr
     virtual void reset();
 
+    // display info
+    virtual void displayInfo() const override;
+
 };
 
 #endif

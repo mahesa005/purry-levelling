@@ -24,6 +24,9 @@ public:
     // fighterLevelUp
     void levelUp() override;
 
+    // Fighter display info
+    void displayInfo() const override;
+
 };
 
 #endif

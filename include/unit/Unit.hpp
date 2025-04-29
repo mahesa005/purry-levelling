@@ -121,6 +121,9 @@ public:
 
     // pure virtual useSkill function
     virtual void useSkill(const Skill*, Unit& target) = 0;
+
+    // display stats and attributes
+    void virtual displayInfo() const;
 };
 
 #endif

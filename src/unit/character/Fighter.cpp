@@ -77,3 +77,8 @@ void Fighter:: levelUp() {
     increaseExpCapacity(); // increase exp cap for every level up
 }
 
+void Fighter::displayInfo() const {
+    Character::displayInfo(); // Call the base class displayInfo
+    std::cout << "Block Chance: " << blockChance * 100 << "%" << std::endl;
+}
+

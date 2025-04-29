@@ -65,3 +65,8 @@ void Mage::levelUp() {
     }
     increaseExpCapacity(); // increase exp cap for every level up
 }
+
+void Mage::displayInfo() const {
+    Character::displayInfo(); // Call the base class displayInfo
+    std::cout << "Extra Mana: " << extraMana << std::endl;  
+}
