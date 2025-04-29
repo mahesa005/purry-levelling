@@ -13,7 +13,7 @@ template <typename T>
 class Shop
 {
 protected:
-   std::map<std::string, std::vector<Item *>> stock;
+   std::map<std::string, std::vector<std::unique_ptr<Item>>> stock; // Gunakan unique_ptr untuk kepemilikan aman
    // std::unordered_map<ItemType, Collection<Item>> itemCollections;
    std::string itemName;
    std::string rarity;
@@ -27,7 +27,7 @@ public:
    // Shop Restocking
    void restock();
    void displayStock();
-   void addStock(const std::string &name, Item *item);
+   void addStock(const std::string &name, std::unique_ptr<Item> item);
 
    // Item Rarity and Pricing
 

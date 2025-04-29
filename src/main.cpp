@@ -41,11 +41,7 @@ void testShop(Assassin &assassin)
     // Manual restock item ke shop
     weaponShop.restock(); // (kosong, placeholder, jadi kita manual tambah dulu)
 
-    // Tambahkan beberapa item ke stock
-    weaponShop.addStock("Excalibur", new Weapon("EXC", "Excalibur", "S", 5000, {"Critical_Strike"}));
-    weaponShop.addStock("Dragon Armor", new Armor("DRA", "Dragon Armor", "A", 3000, {"Damage_Reduction", "Reflect"}));
-    weaponShop.addStock("Mana Potion", new Potion("MNP", "Mana Potion", "C", 500, {"Health_Regeneration"}));
-    weaponShop.addStock("Phoenix Pendant", new Pendant("PHP", "Phoenix Pendant", "B", 2000, {"Health_Regeneration"}));
+    // Tambahkan beberapa item ke stock;
 
     // Tampilkan stok awal
     std::cout << "\n=== Shop Stock Awal ===\n";
@@ -87,6 +83,7 @@ int main()
 
     // Buat item
     std::vector<std::string> weaponEffects = {"Critical_Strike"};
+    Weapon excalibur("EXC", "Excalibur", "S", 500, weaponEffects);
     Weapon excalibur("EXC", "Excalibur", "S", 500, weaponEffects);
 
     std::vector<std::string> armorEffects = {"Damage_Reduction", "Reflect"};

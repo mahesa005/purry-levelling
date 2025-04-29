@@ -14,20 +14,19 @@
 #include <tuple>
 #include <unordered_map>
 
+constexpr int ROWS = 4;
+constexpr int COLS = 8;
+constexpr int MAX_STACK = 64;
+
 struct BackpackSlot
 {
    std::unique_ptr<Item> item;
-   int quantity;
-
-   BackpackSlot() : item(nullptr), quantity(0) {}
+   int quantity = 0;
 };
 
 class Inventory
 {
 protected:
-   static const int ROWS = 4;
-   static const int COLS = 8;
-   static const int MAX_STACK = 64;
    BackpackSlot backpack[ROWS][COLS];
 
    std::unique_ptr<Weapon> equippedWeapon;
@@ -45,11 +44,6 @@ protected:
    };
 
    std::array<std::array<ItemSlot, COLS>, ROWS> grid;
-   std::optional<std::unique_ptr<Item>> equippedWeapon;
-   std::optional<std::unique_ptr<Item>> equippedHeadArmor;
-   std::optional<std::unique_ptr<Item>> equippedBodyArmor;
-   std::optional<std::unique_ptr<Item>> equippedLegArmor;
-   std::optional<std::unique_ptr<Item>> equippedPendant;
 
 public:
    Inventory();

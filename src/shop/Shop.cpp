@@ -3,9 +3,9 @@
 #include <sstream>
 
 template <typename T>
-Shop<T>::Shop() : stockAmount(0)
+Shop<T>::Shop()
 {
-   // Inisialisasi apapun yang perlu di sini
+   restock(); // Inisialisasi apapun yang perlu di sini
 }
 
 template <typename T>
@@ -22,57 +22,23 @@ Shop<T>::~Shop()
 }
 
 template <typename T>
-void Shop<T>::addStock(const std::string &name, Item *item)
+void Shop<T>::addStock(const std::string &name, std::unique_ptr<Item> item)
 {
-   stock[name].push_back(item);
+   stock[itemID].push_back(std::move(item));
 }
 
 template <typename T>
 void Shop<T>::restock()
 {
-   std::cout << "Restocking items..." << std::endl;
-   std::ifstream file("items.txt");
-   if (!file)
+   // Kosongkan stok sebelum restock
+   stock.clear();
+
+   // Tambahkan item ke stok
+   for (const auto &stockItem : stockItems)
    {
-      std::cerr << "Error: Cannot open items.txt\n";
-      return;
-   }
-
-   std::string line;
-   while (std::getline(file, line))
-   {
-      std::stringstream ss(line);
-      std::string name, rarity;
-      double price;
-      int amount;
-
-      ss >> name >> rarity >> price >> amount;
-
-      for (int i = 0; i < amount; ++i)
+      std::string itemID = stockItem.itemName.substr(0, 3);
+      for (int i = 0; i < stockItem.stockAmount; ++i)
       {
-         Item *newItem = nullptr;
-
-         if (name.find("Sword") != std::string::npos || name.find("Excalibur") != std::string::npos)
-         {
-            newItem = new Weapon(name.substr(0, 3), name, rarity, price, {"Damage_Boost"});
-         }
-         else if (name.find("Armor") != std::string::npos)
-         {
-            newItem = new Armor(name.substr(0, 3), name, rarity, price, {"Defense_Boost"});
-         }
-         else if (name.find("Potion") != std::string::npos)
-         {
-            newItem = new Potion(name.substr(0, 3), name, rarity, price, {"Health_Regeneration"});
-         }
-         else if (name.find("Pendant") != std::string::npos)
-         {
-            newItem = new Pendant(name.substr(0, 3), name, rarity, price, {"Magic_Enhancement"});
-         }
-
-         if (newItem)
-         {
-            addStock(name, newItem);
-         }
       }
    }
 }
