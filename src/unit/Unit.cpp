@@ -223,11 +223,15 @@ void Unit::addLevel(int addedLevel) {
     level += addedLevel;
 }
 
-// Take damage function
 void Unit::takeDamage(int damage) {
-    int finalDamage = std::max(damage - defense, 0);
-    health = std::max(finalDamage - damage, 0);
-    defense = std::max(defense - damage, 0);
+    // calculate final damage, make sure it's > 0
+    int finalDamage = std::max(damage - defense, 0);  
+    
+    // Decrement HP with finalDamage
+    health = std::max(health - finalDamage, 0); //make sure health isn't negative
+    
+    // armor degradation
+    defense = std::max(defense - damage / 10, 0); 
 }
 
 void Unit::heal() {
@@ -300,5 +304,7 @@ void Unit::displayInfo() const {
 }
 
 int Unit::calculateBaseDamage() {
-    return (atkDamage * ((1 + strength/100) * (1 + agility/100) * (1 + intelligence/100)));
+    double damage = atkDamage * (1 + strength / 100.0) * (1 + agility / 100.0) * (1 + intelligence / 100.0);
+    std::cout << "Base damage calculated: " << damage << std::endl;
+    return static_cast<int>(damage); 
 }
