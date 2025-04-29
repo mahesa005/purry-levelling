@@ -224,6 +224,7 @@ void Unit::addLevel(int addedLevel) {
 
 // Take damage function
 void Unit::takeDamage(int damage) {
+    int finalDamage = std::max(damage - defense, 0);
     health = std::max(health - damage, 0);
 }
 
@@ -272,4 +273,12 @@ void Unit::setDefense(int defense) {
 }
 int Unit::getDefense() const {
     return defense;
+}
+
+void Unit::attack(Unit& target) {
+    int dmg = getAtkDmg();
+    std::cout << getName() << " hits " 
+              << target.getName() 
+              << " for " << dmg << " dmg\n";
+    target.takeDamage(dmg);
 }

@@ -29,13 +29,14 @@ Fighter::Fighter(std::string name)
     )
 {
     blockChance = 0.1; // 10% chance to block incoming attacks
+    Effect* strengthHeal = new healByStrength(); // Create the effect
     skills.push_back(Skill( // add the skill to the skills vector
         "Second Wind",
         50,
         0,
         0,
         1.0,
-        new healByStrength()
+        strengthHeal
     )); 
 }
 
@@ -45,7 +46,7 @@ void Fighter::setBlockChance(int chance) {
     blockChance = chance;
 }
 
-int Fighter::getBlockChance() {
+float Fighter::getBlockChance() {
     return blockChance;
 }
 
@@ -73,5 +74,11 @@ void Fighter:: levelUp() {
     if (level % 5 == 0) {
         blockChance += 0.03; // Increase block chance by 3% every 5 levels
     }
+    increaseExpCapacity(); // increase exp cap for every level up
+}
+
+void Fighter::displayInfo() const {
+    Character::displayInfo(); // Call the base class displayInfo
+    std::cout << "Block Chance: " << blockChance * 100 << "%" << std::endl;
 }
 

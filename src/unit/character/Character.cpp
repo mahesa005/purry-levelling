@@ -32,13 +32,16 @@ Character::Character(
         agility,
         intelligence
 ),
-exp(exp), mastery(mastery), gold(gold)
+exp(0), mastery(mastery), gold(gold), expCapacity(100)
 {}
 
 Character::~Character() {};
 
 int Character::getCharacterExp() const {
     return exp;
+}
+int Character::getExpCapacity() const {
+    return expCapacity;
 }
 int Character::getCharacterMastery() const {
     return mastery;
@@ -50,15 +53,21 @@ int Character::getCharacterGold() const {
 void Character::setCharacterExp(int expAmount) {
     exp = expAmount;
 }
+void Character::setExpCapacity(int expCapacity) {
+    this->expCapacity = expCapacity; // increase exp cap for every level up
+}
 void Character::setCharacterMastery(int masteryAmount) {
     mastery = masteryAmount;
 }
 void Character::setCharacterGold(int goldAmount) {
     gold = goldAmount;
 }
-
 void Character::addCharacterExp(int expAmount) {
     exp += expAmount;
+    while (exp >= expCapacity) {
+        exp -= expCapacity;
+        levelUp();
+    }
 }
 void Character::addCharacterMastery(int masteryAmount) {
     mastery += masteryAmount;
@@ -78,6 +87,10 @@ void Character::removeCharacterGold(int goldAmount) {
     if (gold < 0) {
         gold = 0;
     }
+}
+
+void Character::increaseExpCapacity() {
+    expCapacity = static_cast<int>(expCapacity * (1.05 + (level / 1000.0))); // slow exponential increase for exp cap
 }
 
 void Character::useSkill(const Skill* skill, Unit& target) {
@@ -110,4 +123,11 @@ void Character::attack(Unit& target) {
 void Character::reset() {
     health = maxHealth;
     currMana = maxMana;
+}
+
+void Character::displayInfo() const {
+    Unit::displayInfo(); // Call the base class displayInfo
+    std::cout << "Experience: " << exp << " / " << expCapacity << std::endl;
+    std::cout << "Mastery: " << mastery << std::endl;
+    std::cout << "Gold: " << gold << std::endl;
 }
