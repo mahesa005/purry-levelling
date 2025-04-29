@@ -48,6 +48,8 @@ Berserker::Berserker(std::string name)
                 berserkerRageEffect  // ← fixed
             )
         );
+        // quip
+        std::cout << "New Berserker: " << name << " has been born!" << std::endl;
     }
 
 Berserker::~Berserker() {}
@@ -63,7 +65,12 @@ float Berserker::getRageMultiplier() {
 void Berserker::attack(Unit& target) {
     target.takeDamage(atkDamage);
     rageMultiplier += 0.1; // Increase rage multiplier after each attack
+    std::cout << getName() << " attacks " 
+              << target.getName() << " for " 
+              << atkDamage * currentRageMultiplier << " damage\n";
+    std::cout << "Increased Rage Multiplier: " << rageMultiplier << std::endl;
 }
+
 
 void Berserker::levelUp() {
     level += 1;

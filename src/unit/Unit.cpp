@@ -267,7 +267,6 @@ int Unit::getDefense() const {
     return defense;
 }
 void Unit::displayInfo() const {
-    std::cout << "----------------------------------------" << std::endl;
     std::cout << "Name: " << name << std::endl;
     std::cout << "Health: " << health << " / " << maxHealth << std::endl;
     std::cout << "Level: " << level << std::endl;
@@ -288,5 +287,4 @@ void Unit::displayInfo() const {
     for (const auto& effect : activeEffects) {
         std::cout << "  - " << effect->getName() << std::endl;
     }
-    std::cout << "----------------------------------------" << std::endl;
 }
