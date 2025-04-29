@@ -9,5 +9,14 @@ inline float randomFloat01() {
     static std::uniform_real_distribution<float> dist(0.0f, 1.0f); // Uniform distribution [0.0, 1.0)
     return dist(gen); // Generate and return a random float in the range [0.0, 1.0)
 }
+
+int randomIntInRange(int min, int max)
+{
+    static std::random_device rd;                       // Random device untuk seed
+    static std::mt19937 gen(rd());                      // Mersenne Twister engine
+    std::uniform_int_distribution<> dist(min, max); // Uniform distribution untuk integer [min, max]
+    return dist(gen);
+}
+
 #endif
 
