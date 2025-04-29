@@ -43,11 +43,12 @@ int Mage::getExtraMana() {
 }
 
 void Mage::attack(Unit& target) {
-    target.takeDamage(atkDamage); 
+    int damage = calculateBaseDamage();
+    target.takeDamage(damage); 
     currMana = std::min(currMana + extraMana, maxMana);     
     std::cout << getName() << " attacks " 
               << target.getName() << " for " 
-              << atkDamage << " damage\n";
+              << damage << " damage\n";
     if (currMana != maxMana) {
         std::cout << getName() << " gains " 
                   << extraMana << " mana\n";

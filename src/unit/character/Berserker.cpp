@@ -63,11 +63,12 @@ float Berserker::getRageMultiplier() {
 }
 
 void Berserker::attack(Unit& target) {
-    target.takeDamage(atkDamage);
+    int damage = calculateBaseDamage();
+    target.takeDamage(damage);
     rageMultiplier += 0.1; // Increase rage multiplier after each attack
     std::cout << getName() << " attacks " 
               << target.getName() << " for " 
-              << atkDamage * currentRageMultiplier << " damage\n";
+              << damage * currentRageMultiplier << " damage\n";
     std::cout << "Increased Rage Multiplier: " << rageMultiplier << std::endl;
 }
 

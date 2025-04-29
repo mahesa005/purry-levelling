@@ -78,20 +78,21 @@ void Necromancer::resetSummon() { // reset summon
 
 
 void Necromancer::attack(Unit& target) {
+    int damage = calculateBaseDamage();
     if (!summon) {
         float chance = randomFloat01(); // rng [0.0, 1.0)
         if (chance < summonChance) {
             summon = true; // Summon a minion
-            summonMinion(intelligence, summonDuration, atkDamage);
-            target.takeDamage(atkDamage); // Call the base class attack method
+            summonMinion(intelligence, summonDuration, damage);
+            target.takeDamage(damage); // Call the base class attack method
             std::cout << getName() << " attacks "  // attack as normal
                       << target.getName() << " for " 
-                      << atkDamage << " damage\n";
+                      << damage << " damage\n";
         } else {
             std::cout << getName() << " attacks " 
                       << target.getName() << " for " 
-                      << atkDamage << " damage\n";
-            target.takeDamage(atkDamage); // Call the base class attack method
+                      << damage << " damage\n";
+            target.takeDamage(damage); // Call the base class attack method
         }
     }
     else if (summon) {
@@ -114,7 +115,7 @@ void Necromancer::attack(Unit& target) {
             }            
         std::cout << getName() << " attacks " 
                   << target.getName() << " for " 
-                  << atkDamage << " damage\n";
+                  << damage << " damage\n";
         }   
     }
 
