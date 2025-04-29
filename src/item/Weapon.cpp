@@ -36,11 +36,7 @@ void Weapon::useItem(Unit &unit)
 
 void Weapon::unuseItem(Unit &unit)
 {
-   unit.setDefense(unit.getDefense() - static_cast<int>(getScaledStat()));
-   for (const auto &effect : effects)
-   {
-      effect->remove(unit, unit);
-   }
+   unit.setAtkDmg(unit.getAtkDmg() - static_cast<int>(getScaledStat()));
 }
 
 void Weapon::display() const

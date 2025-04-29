@@ -44,6 +44,7 @@ Necromancer::Necromancer(std::string name)
         1.0,
         lifeSteal 
     )); 
+    std::cout << "New Necromancer: " << name << " has been born!" << std::endl;
 }
 
 Necromancer::~Necromancer() {}
@@ -130,6 +131,9 @@ void Necromancer::levelUp() {
     mastery += 3;
     if (level % 5 == 0) {
         summonChance += 0.05; // Increase summon chance by 5% every 5 levels
+    }
+    if (level % 7 == 0) {
+        summonDuration += 1; // Increase summon duration by 1 turn every 7 levels
     }
     increaseExpCapacity(); // increase exp cap for every level up
 }

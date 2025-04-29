@@ -11,7 +11,7 @@ inline float randomFloat01()
     return dist(gen);                                              // Generate and return a random float in the range [0.0, 1.0)
 }
 
-int randomIntInRange(int min, int max)
+inline int randomIntInRange(int min, int max)
 {
     static std::random_device rd;                   // Random device untuk seed
     static std::mt19937 gen(rd());                  // Mersenne Twister engine

@@ -130,5 +130,4 @@ void Character::displayInfo() const {
     std::cout << "Experience: " << exp << " / " << expCapacity << std::endl;
     std::cout << "Mastery: " << mastery << std::endl;
     std::cout << "Gold: " << gold << std::endl;
-    std::cout << "----------------------------------------" << std::endl;
 }

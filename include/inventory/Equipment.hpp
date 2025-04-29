@@ -21,7 +21,7 @@ public:
    // void removeDamage();
    // void addDefense();
    // void removeDefense();
-   void unequipItem(const std::string &slot, std::unique_ptr<Item> item, Unit &unit);
+   void unequipItem(const std::string &slot, Unit &unit);
    Item *getItem(const std::string &slot) const;
    void display() const;
 };
