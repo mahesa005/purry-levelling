@@ -204,8 +204,9 @@ void Unit::removeActiveEffect(Effect* effect) {
 }
 
 void Unit::attack(Unit& target) {
-    std::cout << name << " attacks " << target.getName() << " for " << atkDamage << " damage!" << std::endl;
-    target.takeDamage(atkDamage);
+    int damage = calculateBaseDamage();
+    std::cout << name << " attacks " << target.getName() << " for " << damage << " damage!" << std::endl;
+    target.takeDamage(damage);
 }
 
 
@@ -225,7 +226,8 @@ void Unit::addLevel(int addedLevel) {
 // Take damage function
 void Unit::takeDamage(int damage) {
     int finalDamage = std::max(damage - defense, 0);
-    health = std::max(health - damage, 0);
+    health = std::max(finalDamage - damage, 0);
+    defense = std::max(defense - damage, 0);
 }
 
 void Unit::heal() {
@@ -295,4 +297,8 @@ void Unit::displayInfo() const {
     for (const auto& effect : activeEffects) {
         std::cout << "  - " << effect->getName() << std::endl;
     }
+}
+
+int Unit::calculateBaseDamage() {
+    return (atkDamage * ((1 + strength/100) * (1 + agility/100) * (1 + intelligence/100)));
 }
