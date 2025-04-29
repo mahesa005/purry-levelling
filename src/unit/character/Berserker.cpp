@@ -66,6 +66,7 @@ void Berserker::attack(Unit& target) {
 }
 
 void Berserker::levelUp() {
+    level += 1;
     maxHealth += 180;
     healthRgn += 9;
     maxMana += 50;
@@ -75,6 +76,7 @@ void Berserker::levelUp() {
     agility += 3;
     intelligence += 1;
     mastery += 3;
+    increaseExpCapacity(); // increase exp cap for every level up
 }
 
 void Berserker::reset() {

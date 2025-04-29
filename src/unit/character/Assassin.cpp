@@ -81,4 +81,5 @@ void Assassin::levelUp() {
     if (level % 5 == 0) {
         criticalMultiplier += 0.2; // Increase critical damage multiplier every 5 levels
     }
+    increaseExpCapacity(); // increase exp cap for every level up
 }

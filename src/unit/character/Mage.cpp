@@ -63,4 +63,5 @@ void Mage::levelUp() {
     else {
         extraMana += 2;   
     }
+    increaseExpCapacity(); // increase exp cap for every level up
 }

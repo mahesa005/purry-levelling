@@ -118,6 +118,7 @@ void Necromancer::attack(Unit& target) {
     }
 
 void Necromancer::levelUp() {
+    level += 1;
     maxHealth += 110;
     healthRgn += 6;
     maxMana += 130;
@@ -130,6 +131,7 @@ void Necromancer::levelUp() {
     if (level % 5 == 0) {
         summonChance += 0.05; // Increase summon chance by 5% every 5 levels
     }
+    increaseExpCapacity(); // increase exp cap for every level up
 }
 
 void Necromancer::reset() {

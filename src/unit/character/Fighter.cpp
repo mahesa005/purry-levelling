@@ -74,5 +74,6 @@ void Fighter:: levelUp() {
     if (level % 5 == 0) {
         blockChance += 0.03; // Increase block chance by 3% every 5 levels
     }
+    increaseExpCapacity(); // increase exp cap for every level up
 }
 

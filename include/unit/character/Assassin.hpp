@@ -29,7 +29,6 @@ public:
 
     // assassinLevelUp  
     void levelUp() override;
-
 };
 
 #endif
