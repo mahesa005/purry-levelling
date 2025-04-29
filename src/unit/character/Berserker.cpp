@@ -83,6 +83,10 @@ void Berserker::levelUp() {
     agility += 3;
     intelligence += 1;
     mastery += 3;
+    rageMultiplier += 0.05; // Increase rage multiplier by 5% each level
+    if (level % 5 == 0) {
+        rageMultiplier += 0.1; // Increase rage multiplier by 10% every 5 levels
+    }
     increaseExpCapacity(); // increase exp cap for every level up
 }
 

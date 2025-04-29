@@ -38,6 +38,7 @@ Fighter::Fighter(std::string name)
         1.0,
         strengthHeal
     )); 
+    std::cout        << "New Fighter: " << name << " has been born!" << std::endl;
 }
 
 Fighter::~Fighter() {}
@@ -53,8 +54,7 @@ float Fighter::getBlockChance() {
 void Fighter::takeDamage(int damage) {
     float roll = randomFloat01();                 // [0.0, 1.0)
     if (roll < blockChance) {               // blockChance range = 0.0–1.0
-        std::cout << getName() << " blocked the attack! ("
-                  << roll << " < " << blockChance << ")\n";
+        std::cout << getName() << " blocked the attack\n";
     } else {
         Unit::takeDamage(damage);
     }
