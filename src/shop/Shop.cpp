@@ -1,8 +1,9 @@
 #include "../../include/shop/Shop.hpp"
+#include <fstream>
+#include <sstream>
 
 template <typename T>
-Shop<T>::Shop()
-    : basePrice(0.0), stockAmount(0)
+Shop<T>::Shop() : stockAmount(0)
 {
    // Inisialisasi apapun yang perlu di sini
 }
@@ -21,10 +22,59 @@ Shop<T>::~Shop()
 }
 
 template <typename T>
+void Shop<T>::addStock(const std::string &name, Item *item)
+{
+   stock[name].push_back(item);
+}
+
+template <typename T>
 void Shop<T>::restock()
 {
    std::cout << "Restocking items..." << std::endl;
-   // Implementasi restock bisa load dari file / generate item baru
+   std::ifstream file("items.txt");
+   if (!file)
+   {
+      std::cerr << "Error: Cannot open items.txt\n";
+      return;
+   }
+
+   std::string line;
+   while (std::getline(file, line))
+   {
+      std::stringstream ss(line);
+      std::string name, rarity;
+      double price;
+      int amount;
+
+      ss >> name >> rarity >> price >> amount;
+
+      for (int i = 0; i < amount; ++i)
+      {
+         Item *newItem = nullptr;
+
+         if (name.find("Sword") != std::string::npos || name.find("Excalibur") != std::string::npos)
+         {
+            newItem = new Weapon(name.substr(0, 3), name, rarity, price, {"Damage_Boost"});
+         }
+         else if (name.find("Armor") != std::string::npos)
+         {
+            newItem = new Armor(name.substr(0, 3), name, rarity, price, {"Defense_Boost"});
+         }
+         else if (name.find("Potion") != std::string::npos)
+         {
+            newItem = new Potion(name.substr(0, 3), name, rarity, price, {"Health_Regeneration"});
+         }
+         else if (name.find("Pendant") != std::string::npos)
+         {
+            newItem = new Pendant(name.substr(0, 3), name, rarity, price, {"Magic_Enhancement"});
+         }
+
+         if (newItem)
+         {
+            addStock(name, newItem);
+         }
+      }
+   }
 }
 
 // Display stock
@@ -51,7 +101,7 @@ std::unique_ptr<Item> Shop<T>::buyItem(std::string_view itemID, double &playerGo
    }
 
    Item *item = it->second.back();
-   double price = item->getBuyPrice();
+   double price = item->getBuyPrice(basePrice);
    if (playerGold < price)
    {
       std::cout << "Not enough gold!\n";
@@ -61,7 +111,7 @@ std::unique_ptr<Item> Shop<T>::buyItem(std::string_view itemID, double &playerGo
    playerGold -= price;
    it->second.pop_back();
 
-   std::cout << "Bought item: " << item->getName() << " for " << price << " gold.\n";
+   std::cout << "Bought item: " << item->getItemName() << " for " << price << " gold.\n";
 
    return std::unique_ptr<Item>(item);
 }
@@ -76,10 +126,10 @@ void Shop<T>::sellItem(std::unique_ptr<Item> item, double &playerGold)
       return;
    }
 
-   double sellPrice = item->getSellPrice();
+   double sellPrice = item->getSellPrice(basePrice);
    playerGold += sellPrice;
 
-   stock[item->getName()].push_back(item.release());
+   stock[item->getItemName()].push_back(item.release());
 
    std::cout << "Sold item for " << sellPrice << " gold.\n";
 }
@@ -95,55 +145,3 @@ template class Shop<int>;
 // // Phoenix_Pendant B 2000 3
 // // Healing_Potion D 300 15
 // // Iron_Sword E 150 5
-
-// // for (auto& pair : stock) {
-// //    pair.second = Collection<Item>();
-// //    std::random_device rd;
-// //    std::mt19937 gen(rd());
-// //    std::uniform_int_distribution<> levelDis(1, 10);
-// //    std::uniform_int_distribution<> statDis(10, 100);
-
-// //    if (pair.first == ItemType::Armor) {
-// //        std::vector<ArmorType> armorTypes = {ArmorType::Head, ArmorType::Body, ArmorType::Leg, ArmorType::Arm};
-// //        for (int i = 0; i < 5; ++i) {
-// //            Rarity rarity = getRandomRarity();
-// //            int level = levelDis(gen);
-// //            double baseStat = statDis(gen);
-// //            ArmorType armorType = armorTypes[i % armorTypes.size()];
-// //            std::string name = std::string(toString(armorType)) + "_" + std::string(toString(rarity)) + "_" + std::to_string(i);
-// //            pair.second.add(Item::createItem(generateItemID(), name, pair.first, armorType, rarity, level, baseStat));
-// //        }
-// //    } else {
-// //        for (int i = 0; i < 5; ++i) {
-// //            Rarity rarity = getRandomRarity();
-// //            int level = levelDis(gen);
-// //            double baseStat = statDis(gen);
-// //            std::string name = std::string(toString(pair.first)) + "_" + std::string(toString(rarity)) + "_" + std::to_string(i);
-// //            pair.second.add(Item::createItem(generateItemID(), name, pair.first, ArmorType::Body, rarity, level, baseStat));
-// //        }
-// //    }
-// // }
-
-// // std::unique_ptr<Item> Shop::buyItem(std::string_view itemID, double& playerGold) {
-// //    for (auto& pair : stock) {
-// //        if (auto* item = pair.second.find(itemID)) {
-// //            if (playerGold >= item->getBuyPrice()) {
-// //                playerGold -= item->getBuyPrice();
-// //                ArmorType armorType = ArmorType::Body; // Default untuk non-armor
-// //                if (auto* armor = dynamic_cast<Armor*>(item)) {
-// //                    armorType = armor->getArmorType();
-// //                }
-// //                auto boughtItem = Item::createItem(item->getItemID(), item->getName(), item->getType(),
-// //                                                  armorType, item->getRarity(), item->getLevel(), item->getScaledStat());
-// //                pair.second.remove(itemID);
-// //                return boughtItem;
-// //            }
-// //            throw std::runtime_error("Gold tidak cukup!");
-// //        }
-// //    }
-// //    throw std::runtime_error("Item tidak ditemukan!");
-// // }
-
-// // void Shop::sellItem(std::unique_ptr<Item> item, double& playerGold) {
-// //    playerGold += item->getSellPrice();
-// // }

@@ -16,6 +16,7 @@ BossMob::BossMob( // user defined constructor
     int intelligence,
     int ExpDrop,
     float skillProbability
+
 ): Mob(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,strength, agility, intelligence,ExpDrop,skillProbability)
 {}
 
@@ -38,6 +39,7 @@ Ogre::Ogre(int level)
         50,                 // intelligence
         300,                // ExpDrop
         0.3f                // skillProbability
+
     ) 
 {
     // Add skills
@@ -70,6 +72,7 @@ DarkKnight::DarkKnight(int level)
         90,                 // intelligence
         350,                // ExpDrop
         0.35f               // skillProbability
+
     ) 
 {
     // Add skills
@@ -104,6 +107,7 @@ DemonLord::DemonLord(int level)
         120,                // intelligence
         400,                // ExpDrop
         0.15f               // skillProbability
+
     ) 
 {
     // Add skills
@@ -137,6 +141,7 @@ Lich::Lich(int level)
         250,                // intelligence
         300,                // ExpDrop
         0.2f                // skillProbability
+
     ) 
 {
     // Add skills

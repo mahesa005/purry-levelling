@@ -1,7 +1,7 @@
 #ifndef POTION_HPP
 #define POTION_HPP
 
-#include "item.hpp"
+#include "Item.hpp"
 
 class Potion : public Item
 {

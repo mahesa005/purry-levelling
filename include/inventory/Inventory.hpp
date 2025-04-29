@@ -3,6 +3,9 @@
 
 #include <string>
 #include "../include/item/Item.hpp"
+#include "../include/item/Armor.hpp"
+#include "../include/item/Weapon.hpp"
+#include "../include/item/Pendant.hpp"
 #include <array>
 #include <optional>
 #include <memory>
@@ -11,12 +14,27 @@
 #include <tuple>
 #include <unordered_map>
 
+struct BackpackSlot
+{
+   std::unique_ptr<Item> item;
+   int quantity;
+
+   BackpackSlot() : item(nullptr), quantity(0) {}
+};
+
 class Inventory
 {
-private:
+protected:
    static const int ROWS = 4;
    static const int COLS = 8;
    static const int MAX_STACK = 64;
+   BackpackSlot backpack[ROWS][COLS];
+
+   std::unique_ptr<Weapon> equippedWeapon;
+   std::unique_ptr<Armor> equippedHeadArmor;
+   std::unique_ptr<Armor> equippedBodyArmor;
+   std::unique_ptr<Armor> equippedLegArmor;
+   std::unique_ptr<Pendant> equippedPendant;
 
    struct ItemSlot
    {
@@ -35,14 +53,13 @@ private:
 
 public:
    Inventory();
-   ~Inventory() = default;
    bool addItem(std::unique_ptr<Item> item, size_t row, size_t col);
    void removeItem(size_t row, size_t col, int count);
    Inventory &operator+(std::unique_ptr<Item> item);
    void equipItem(const std::string &itemID);
    void displayGrid() const;
    void displayEquipped() const;
-   
+
    // operator overloading+
    // Exception dan Exception Handling
    // Validasi penggunaan Item pada Inventory.

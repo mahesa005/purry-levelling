@@ -1,5 +1,6 @@
 #include "../../../include/unit/mob/Mob.hpp" // Adjusted the path based on the actual location of Mob.hpp
 #include "../../../include/utils/Rng.hpp" 
+#include "../../../include/item/Potion.hpp" // Include the header file for Potion
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
@@ -20,13 +21,12 @@ Mob::Mob( // user defined constructor
     int agility,
     int intelligence,
     int ExpDrop,
-    float skillProbability,
-    float dropProbability
+    float skillProbability
+
 ) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage, strength, agility, intelligence)
 {
     this->ExpDrop=ExpDrop;
     this->skillProbability=skillProbability;
-    this->dropProbability=dropProbability;
     levelUp(level);
 }
 
@@ -188,6 +188,7 @@ Slime::Slime(int level)
         40,                 // intelligence
         100,                // ExpDrop
         0.2f                // skillProbability
+
     ) 
 {
     // Add skills
@@ -195,6 +196,9 @@ Slime::Slime(int level)
     Skill Acidic_Corrosion("Acidic Corrosion", 50, 0, 200, 1, acidicCorrosionEffect);
     this->skills.push_back(Acidic_Corrosion);
 
+    std::vector<std::string> potionEffects = {"Health_Regeneration"};
+    Potion manaPotion("MNP", "Mana_Potion", "C", 0.0, potionEffects);
+    
     // Print spawn message
     std::cout << name << " level " << level << " has been spawned!" << std::endl;
 
@@ -221,6 +225,7 @@ Goblin::Goblin(int level)
         50,                 // intelligence
         150,                // ExpDrop
         0.2f                // skillProbability
+
     ) 
 {
     // Add skills
@@ -253,6 +258,7 @@ Skeleton::Skeleton(int level)
         200,                // intelligence
         120,                // ExpDrop
         0.25f               // skillProbability
+
     ) 
 {
     // Add skills
@@ -285,6 +291,7 @@ Orc::Orc(int level)
         40,                 // intelligence
         200,                // ExpDrop
         0.15f               // skillProbability
+
     ) 
 {
     // Add skills

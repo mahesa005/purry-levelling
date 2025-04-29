@@ -5,6 +5,7 @@
 #include <iostream>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 #include "../include/item/Item.hpp"
 
@@ -13,7 +14,7 @@ class Shop
 {
 protected:
    std::map<std::string, std::vector<Item *>> stock;
-   std::unordered_map<ItemType, Collection<Item>> itemCollections;
+   // std::unordered_map<ItemType, Collection<Item>> itemCollections;
    std::string itemName;
    std::string rarity;
    double basePrice;
@@ -26,6 +27,7 @@ public:
    // Shop Restocking
    void restock();
    void displayStock();
+   void addStock(const std::string &name, Item *item);
 
    // Item Rarity and Pricing
 

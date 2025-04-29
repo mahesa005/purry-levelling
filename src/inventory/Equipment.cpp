@@ -4,78 +4,66 @@
 // // ARMOR_FOOT <ITEM ID>
 // // PENDANT <ITEM ID>
 
-// #include "../../include/inventory/Equipment.hpp"
-// #include "../../include/item/Armor.hpp"
-// #include "../../include/item/Pendant.hpp"
-// #include "../../include/item/Weapon.hpp"
-// #include <iostream>
-// #include <stdexcept>
+#include "../../include/inventory/Equipment.hpp"
+#include "../../include/item/Armor.hpp"
+#include "../../include/item/Pendant.hpp"
+#include "../../include/item/Weapon.hpp"
+#include <iostream>
+#include <stdexcept>
 
-// void Equipment::equipItem(std::unique_ptr<Item> item, Unit &unit)
-// {
-//    std::string slot;
-//    if (dynamic_cast<Weapon *>(item.get()))
-//    {
-//       slot = "Weapon";
-//    }
-//    else if (dynamic_cast<Pendant *>(item.get()))
-//    {
-//       slot = "Pendant";
-//    }
-//    else if (auto *armor = dynamic_cast<Armor *>(item.get()))
-//    {
-//       slot = armor->getArmorType();
-//    }
-//    else
-//    {
-//       throw std::invalid_argument("Tipe item tidak valid untuk equipment: " + item->getItemName());
-//    }
+Equipment::Equipment()
+{
+   slots["Weapon"] = nullptr;
+   slots["Armor_Head"] = nullptr;
+   slots["Armor_Body"] = nullptr;
+   slots["Armor_Foot"] = nullptr;
+   slots["Pendant"] = nullptr;
+}
 
-//    if (slots[slot])
-//    {
-//       unequipItem(slot, unit);
-//    }
-//    item->applyEffects(unit);
-//    slots[slot] = std::move(item);
-//    std::cout << "Equipped " << slots[slot]->getItemName() << " to " << slot << "\n";
-// }
+void Equipment::equipItem(std::unique_ptr<Item> item, Unit &unit)
+{
+   if (item->getType() == "Weapon")
+   {
+      slots["Weapon"] = std::move(item);
+   }
+   else if (item->getType() == "Pendant")
+   {
+      slots["Pendant"] = std::move(item);
+   }
+   else if (item->getType() == "Armor")
+   {
+      Armor *armor = dynamic_cast<Armor *>(item.get());
+      if (armor->getArmorType() == "Head")
+      {
+         slots["HeadArmor"] = std::move(item);
+      }
+      else if (armor->getArmorType() == "Body")
+      {
+         slots["BodyArmor"] = std::move(item);
+      }
+      else if (armor->getArmorType() == "Legs")
+      {
+         slots["LegArmor"] = std::move(item);
+      }
+   }
+}
 
-// void Equipment::unequipItem(const std::string &slot, Unit &unit)
-// {
-//    if (slots.find(slot) == slots.end())
-//    {
-//       throw std::invalid_argument("Slot tidak valid: " + slot);
-//    }
-//    if (slots[slot])
-//    {
-//       slots[slot]->removeEffects(unit);
-//       std::cout << "Unequipped " << slots[slot]->getItemName() << " from " << slot << "\n";
-//       slots[slot] = nullptr;
-//    }
-// }
+void Equipment::unequipItem(const std::string &slot, Unit &unit)
+{
+   slots[slot] = nullptr; // Unequip item from the slot
+}
 
-// std::unique_ptr<Item> Equipment::getItem(const std::string &slot)
-// {
-//    if (slots.find(slot) == slots.end())
-//    {
-//       return nullptr;
-//    }
-//    return std::move(slots[slot]);
-// }
+std::unique_ptr<Item> Equipment::getItem(const std::string &slot)
+{
+   return std::move(slots[slot]);
+}
 
-// void Equipment::display() const noexcept
-// {
-//    std::cout << "Equipment:\n";
-//    for (const auto &[slot, item] : slots)
-//    {
-//       if (item)
-//       {
-//          std::cout << slot << ": " << item->getItemName() << " (ID: " << item->getItemID() << ")\n";
-//       }
-//       else
-//       {
-//          std::cout << slot << ": Empty\n";
-//       }
-//    }
-//    std::cout << "----------------------------\n";
-// }
+void Equipment::display() const
+{
+   // Display items in the specified format
+   std::cout << "WEAPON " << (slots.at("Weapon") ? slots.at("Weapon")->getItemID() : "-") << "\n";
+   std::cout << "ARMOR_HEAD " << (slots.at("Armor_Head") ? slots.at("Armor_Head")->getItemID() : "-") << "\n";
+   std::cout << "ARMOR_BODY " << (slots.at("Armor_Body") ? slots.at("Armor_Body")->getItemID() : "-") << "\n";
+   std::cout << "ARMOR_FOOT " << (slots.at("Armor_Foot") ? slots.at("Armor_Foot")->getItemID() : "-") << "\n";
+   std::cout << "PENDANT " << (slots.at("Pendant") ? slots.at("Pendant")->getItemID() : "-") << "\n";
+}
