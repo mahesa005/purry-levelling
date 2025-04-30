@@ -18,32 +18,47 @@
 
 using namespace std;
 
-Chamber::Chamber(Unit &player, string &dungeonClass, bool isBoss)
-    : player(player), dungeonClass(dungeonClass), isBoss(isBoss) {
+Chamber::Chamber(Unit &player, string &dungeonClass, bool isBoss, bool isDoubleDungeon)
+    : player(player), dungeonClass(dungeonClass), isBoss(isBoss), isDoubleDungeon(isDoubleDungeon)
+{
     int numEnemies = randomIntInRange(1, 3);
-    int enemyType,level;
-    
-    if (dungeonClass == "S") {
-        for(int i = 0; i < numEnemies; i++) {
+    int enemyType, level;
+
+    if (dungeonClass == "S")
+    {
+        for (int i = 0; i < numEnemies; i++)
+        {
             enemyType = randomIntInRange(1, 4);
             level = randomIntInRange(50, 100);
-            if (enemyType == 1) {
+            if (isDoubleDungeon)
+                level *= 2;
+            if (enemyType == 1)
+            {
                 enemies.push_back(new Goblin(level));
             }
-            else if (enemyType == 2) {
+            else if (enemyType == 2)
+            {
                 enemies.push_back(new Slime(level));
-            } else if (enemyType == 3) {
+            }
+            else if (enemyType == 3)
+            {
                 enemies.push_back(new Skeleton(level));
-            } else if (enemyType == 4) {
+            }
+            else if (enemyType == 4)
+            {
                 enemies.push_back(new Orc(level));
             }
         }
         level = randomIntInRange(50, 100);
-    } else if (dungeonClass == "A") {
+    }
+    else if (dungeonClass == "A")
+    {
         for (int i = 0; i < numEnemies; i++)
         {
             enemyType = randomIntInRange(1, 4);
             level = randomIntInRange(30, 70);
+            if (isDoubleDungeon)
+                level *= 2;
             if (enemyType == 1)
             {
                 enemies.push_back(new Goblin(level));
@@ -62,11 +77,15 @@ Chamber::Chamber(Unit &player, string &dungeonClass, bool isBoss)
             }
         }
         level = randomIntInRange(30, 70);
-    } else if (dungeonClass == "B") {
+    }
+    else if (dungeonClass == "B")
+    {
         for (int i = 0; i < numEnemies; i++)
         {
             enemyType = randomIntInRange(1, 4);
             level = randomIntInRange(20, 50);
+            if (isDoubleDungeon)
+                level *= 2;
             if (enemyType == 1)
             {
                 enemies.push_back(new Goblin(level));
@@ -86,11 +105,14 @@ Chamber::Chamber(Unit &player, string &dungeonClass, bool isBoss)
         }
         level = randomIntInRange(20, 50);
     }
-    else if (dungeonClass == "C") {
+    else if (dungeonClass == "C")
+    {
         for (int i = 0; i < numEnemies; i++)
         {
             enemyType = randomIntInRange(1, 4);
             level = randomIntInRange(10, 35);
+            if (isDoubleDungeon)
+                level *= 2;
             if (enemyType == 1)
             {
                 enemies.push_back(new Goblin(level));
@@ -109,11 +131,15 @@ Chamber::Chamber(Unit &player, string &dungeonClass, bool isBoss)
             }
         }
         level = randomIntInRange(10, 35);
-    } else if (dungeonClass == "D") {
+    }
+    else if (dungeonClass == "D")
+    {
         for (int i = 0; i < numEnemies; i++)
         {
             enemyType = randomIntInRange(1, 4);
             level = randomIntInRange(0, 25);
+            if (isDoubleDungeon)
+                level *= 2;
             if (enemyType == 1)
             {
                 enemies.push_back(new Goblin(level));
@@ -131,38 +157,45 @@ Chamber::Chamber(Unit &player, string &dungeonClass, bool isBoss)
                 enemies.push_back(new Orc(level));
             }
         }
-    level = randomIntInRange(0, 25);
-    } else if (dungeonClass == "E") {
-    for (int i = 0; i < numEnemies; i++)
+        level = randomIntInRange(0, 25);
+    }
+    else if (dungeonClass == "E")
     {
-        enemyType = randomIntInRange(1, 4);
+        for (int i = 0; i < numEnemies; i++)
+        {
+            enemyType = randomIntInRange(1, 4);
+            level = randomIntInRange(0, 10);
+            cout << "Level before double dungeon: " << level << endl;
+            if (isDoubleDungeon)
+                level *= 2;
+            cout << "Level after double dungeon: " << level << endl;
+            if (enemyType == 1)
+            {
+                enemies.push_back(new Goblin(level));
+            }
+            else if (enemyType == 2)
+            {
+                enemies.push_back(new Slime(level));
+            }
+            else if (enemyType == 3)
+            {
+                enemies.push_back(new Skeleton(level));
+            }
+            else if (enemyType == 4)
+            {
+                enemies.push_back(new Orc(level));
+            }
+        }
         level = randomIntInRange(0, 10);
-        if (enemyType == 1)
-        {
-            enemies.push_back(new Goblin(level));
-        }
-        else if (enemyType == 2)
-        {
-            enemies.push_back(new Slime(level));
-        }
-        else if (enemyType == 3)
-        {
-            enemies.push_back(new Skeleton(level));
-        }
-        else if (enemyType == 4)
-        {
-            enemies.push_back(new Orc(level));
-        }
     }
-    level = randomIntInRange(0, 10);
-    }
-    else //special class
+    else
     {
         for (int i = 0; i < numEnemies; i++)
         {
             enemyType = randomIntInRange(1, 4);
             level = randomIntInRange(0, 150);
-            enemyType = 2;
+            if (isDoubleDungeon)
+                level *= 2;
             if (enemyType == 1)
             {
                 enemies.push_back(new Goblin(level));
@@ -193,7 +226,7 @@ Chamber::Chamber(Unit &player, string &dungeonClass, bool isBoss)
         {
             enemies.push_back(new DemonLord(level));
         }
-        else if( boss == 3)
+        else if (boss == 3)
         {
             enemies.push_back(new DarkKnight(level));
         }
@@ -202,24 +235,27 @@ Chamber::Chamber(Unit &player, string &dungeonClass, bool isBoss)
             enemies.push_back(new Lich(level));
         }
     }
-
 }
 
-
-bool Chamber::enemyLives() {
+bool Chamber::enemyLives()
+{
     bool anyAlive = false;
-    for (auto enemy : enemies) {
-        if (enemy->getHealth() > 0) {
+    for (auto enemy : enemies)
+    {
+        if (enemy->getHealth() > 0)
+        {
             anyAlive = anyAlive || true;
         }
-        else{
+        else
+        {
             anyAlive = anyAlive || false;
         }
     }
     return anyAlive;
 }
 
-bool Chamber::playerLives() {
+bool Chamber::playerLives()
+{
     return player.getHealth() > 0;
 }
 
@@ -230,6 +266,7 @@ void Chamber::checkDead()
         if ((*it)->getHealth() <= 0)
         {
             cout << (*it)->getName() << " has been defeated!" << endl;
+            defeatedEnemies.push_back(*it);
             it = enemies.erase(it);
         }
         else
@@ -237,6 +274,16 @@ void Chamber::checkDead()
             ++it;
         }
     }
+}
+
+vector<Mob *> Chamber::getDefeatedEnemies()
+{
+    return defeatedEnemies;
+}
+
+vector<Mob *> Chamber::getEnemies()
+{
+    return enemies;
 }
 
 void Chamber::startChamber()
@@ -248,14 +295,13 @@ void Chamber::startChamber()
 
     while (true)
     {
+        cout << CYAN << "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" << RESET << endl;
+        cout << BOLD << GREEN << "🎮 Your Turn" << RESET << endl;
         effectsApplied();
-
         if (!player.getStunned())
         {
             while (true)
             {
-                cout << CYAN << "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" << RESET << endl;
-                cout << BOLD << GREEN << "🎮 Your Turn" << RESET << endl;
                 cout << YELLOW << "Select your action:" << RESET << endl;
                 cout << BOLD << " [1] " << RESET << "Attack" << endl;
                 cout << BOLD << " [2] " << RESET << "Use Skill" << endl;
@@ -388,7 +434,8 @@ void Chamber::startChamber()
     }
 }
 
-Chamber::~Chamber() {
+Chamber::~Chamber()
+{
 }
 
 int Chamber::getPlayerInput(int min, int max)
@@ -415,15 +462,15 @@ int Chamber::getPlayerInput(int min, int max)
 
 void Chamber::effectsApplied()
 {
-    bool found = false;
     if (!player.getActiveEffects().empty())
     {
+        cout << BOLD << YELLOW << "Current Player Active Effects:" << RESET << endl;
         for (auto effect : player.getActiveEffects())
         {
-            for(auto enemy : enemies){
+            for (auto enemy : enemies)
+            {
                 if (enemy->getSkills().front().getEffect() == effect)
                 {
-                    found = true;
                     effect->apply(player, *enemy);
                     if (effect->getRemainingDuration() == 0)
                     {
@@ -431,20 +478,29 @@ void Chamber::effectsApplied()
                     }
                 }
             }
-            if (!found)
+            for (auto enemy : defeatedEnemies)
             {
-                effect->apply(player, *enemies[0]);
-                if (effect->getRemainingDuration() == 0)
+                if (enemy->getSkills().front().getEffect() == effect)
                 {
-                    effect->remove(player);
+                    effect->apply(player, *enemy);
+                    if (effect->getRemainingDuration() == 0)
+                    {
+                        effect->remove(player);
+                    }
                 }
             }
         }
     }
+    bool printed = false;
     for (auto enemy : enemies)
     {
         if (!enemy->getActiveEffects().empty())
         {
+            if (!printed)
+            {
+                cout << BOLD << YELLOW << "Current Enemy Active Effects:" << RESET << endl;
+                printed = true;
+            }
             for (auto effect : enemy->getActiveEffects())
             {
                 effect->apply(*enemy, player);
@@ -456,4 +512,3 @@ void Chamber::effectsApplied()
         }
     }
 }
-

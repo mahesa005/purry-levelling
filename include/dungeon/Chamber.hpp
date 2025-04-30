@@ -3,6 +3,7 @@
 
 #include <iostream>
 #include <vector>
+#include "../unit/Unit.hpp"
 #include "../unit/character/Assassin.hpp"
 #include "../unit/character/Berserker.hpp"
 #include "../unit/character/Fighter.hpp"
@@ -17,13 +18,17 @@ using namespace std;
 class Chamber
 {
 protected:
-    Unit &player;          // Pointer to the unit in the chamber
+    Unit &player;
     vector<Mob *> enemies;
+    vector<Mob *> defeatedEnemies;
     string dungeonClass;
-    bool isBoss; // Flag to indicate if the chamber has a boss
+    bool isDoubleDungeon;
+    bool isBoss;
 
 public:
-    Chamber(Unit &player, string &dungeonClass, bool isBoss = false);
+    Chamber(Unit &player, string &dungeonClass, bool isBoss = false, bool isDoubleDungeon = false);
+    vector<Mob *> getEnemies();
+    vector<Mob *> getDefeatedEnemies();
     void startChamber();
     bool enemyLives();
     void playerTurn();
@@ -34,7 +39,6 @@ public:
     int getPlayerInput(int min, int max);
 
     ~Chamber();
-
 };
 
 #endif // _CHAMBER_HPP

@@ -107,7 +107,7 @@ void magicDamagebyIntelligence::apply(Unit &target, Unit &source)
     int magicDamage = target.getIntelligence();
     target.setAtkDmg(target.getAtkDmg() + magicDamage);
     target.setCurrMana(target.getCurrMana() - magicDamage);
-    cout << "[Effect] " << name << " applied: +" << magicDamage << " Magic Damage to " << target.getName() << endl;
+    cout << MAGENTA << "✨ [Magic] " << name << " applied: +" << magicDamage << " Magic Damage to " << target.getName() << RESET << endl;
 }
 void magicDamagebyIntelligence::remove(Unit &target)
 {
@@ -122,8 +122,8 @@ void lifeStealbyIntelligence::apply(Unit &target, Unit &source)
     int lifeSteal = source.getIntelligence();
     source.setHealth(target.getHealth() + lifeSteal);
     target.setHealth(target.getHealth() - lifeSteal);
-    cout << "[Effect] " << name << " applied: +" << lifeSteal << " HP to " << source.getName() << endl;
-    cout << "[Effect] " << name << " applied: -" << lifeSteal << " HP to " << target.getName() << endl;
+    cout << GREEN << "💉 [Life Steal] " << name << " applied: +" << lifeSteal << " HP to " << source.getName() << RESET << endl;
+    cout << RED << "💔 [Life Steal] " << name << " applied: -" << lifeSteal << " HP to " << target.getName() << RESET << endl;
 }
 void lifeStealbyIntelligence::remove(Unit &target)
 {
@@ -138,11 +138,11 @@ void increaseMultiplier::apply(Unit &target, Unit &source)
     if (Berserker *berserkerTarget = dynamic_cast<Berserker *>(&target))
     {
         berserkerTarget->setRageMultiplier(berserkerTarget->getRageMultiplier() + 0.5);
-        cout << "[Effect] " << name << " applied: +" << berserkerTarget->getRageMultiplier() << " Rage Multiplier to " << target.getName() << endl;
+        cout << CYAN << "🔥 [Buff] " << name << " applied: Rage Multiplier now " << berserkerTarget->getRageMultiplier() << " to " << target.getName() << RESET << endl;
     }
     else
     {
-        cout << "[Effect] " << name << " could not be applied: Target is not a Berserker." << endl;
+        cout << RED << "⚠️  [Failed] " << name << " could not be applied: Target is not a Berserker." << RESET << endl;
     }
 }
 void increaseMultiplier::remove(Unit &target)
@@ -155,22 +155,13 @@ acidicCorosion::acidicCorosion() : Effect("Acidic Corrosion", "Slime sprays conc
 acidicCorosion::~acidicCorosion() {}
 void acidicCorosion::apply(Unit &target, Unit &source)
 {
-    if (remainingDuration == 3)
+    if (remainingDuration == duration)
     {
-        // Cek apakah objek ini masih valid
-        if (this != nullptr)
-        {
-            target.addActiveEffect(this);
-        }
-        else
-        {
-            std::cout << "Effect is not valid!" << std::endl;
-            return; // Hindari memasukkan pointer yang tidak valid
-        }
+        target.addActiveEffect(this);
     }
 
     target.setHealth(target.getHealth() - source.getAtkDmg());
-    std::cout << "[Effect] " << name << " applied: -" << source.getAtkDmg() << " HP to " << target.getName() << std::endl;
+    cout << RED << "🧪 [Corrode] " << name << " applied: -" << source.getAtkDmg() << " HP to " << target.getName() << RESET << endl;
     remainingDuration -= 1;
 }
 void acidicCorosion::remove(Unit &target)
@@ -188,7 +179,7 @@ void sneakyStab::apply(Unit &target, Unit &source)
         target.addActiveEffect(this);
     }
     target.setHealth(target.getHealth() - (source.getAtkDmg() * 2));
-    cout << "[Effect] " << name << " applied: -" << source.getAtkDmg() * 2 << " HP to " << target.getName() << endl;
+    cout << RED << "🗡️  [Sneak] " << name << " applied: -" << source.getAtkDmg() * 2 << " HP to " << target.getName() << RESET << endl;
     remainingDuration -= 1;
 }
 
@@ -211,7 +202,7 @@ void boneShard::apply(Unit &target, Unit &source)
     else if (remainingDuration == 1)
     {
         target.takeDamage(50);
-        cout << "[Effect] " << name << " applied: -5 HP to " << target.getName() << endl;
+        cout << RED << "🦴 [Shard] " << name << " applied: -50 HP to " << target.getName() << RESET << endl;
     }
     remainingDuration -= 1;
 }
@@ -226,7 +217,7 @@ brutalStrike::~brutalStrike() {}
 void brutalStrike::apply(Unit &target, Unit &source)
 {
     target.setStunned(true);
-    cout << "[Effect] " << name << " applied: Stunned " << target.getName() << endl;
+    cout << RED << "💥 [Stun] " << name << " applied: " << target.getName() << " is stunned!" << RESET << endl;
 }
 void brutalStrike::remove(Unit &target)
 {
@@ -239,7 +230,7 @@ pulverize::~pulverize() {}
 void pulverize::apply(Unit &target, Unit &source)
 {
     target.setStunned(true);
-    cout << "[Effect] " << name << " applied: Stunned " << target.getName() << endl;
+    cout << RED << "💣 [Pulverize] " << name << " applied: Massive damage and stun to " << target.getName() << RESET << endl;
 }
 void pulverize::remove(Unit &target)
 {
@@ -258,8 +249,8 @@ void soulSiphon::apply(Unit &target, Unit &source)
     }
     target.takeDamage(100);
     source.setHealth(std::min(source.getHealth() + 30, source.getMaxHealth()));
-    cout << "[Effect] " << name << " applied: -100 HP to " << target.getName() << endl;
-    cout << "[Effect] " << name << " applied: +30 HP to " << source.getName() << endl;
+    cout << RED << "🩸 [Siphon] " << name << " applied: -100 HP to " << target.getName() << RESET << endl;
+    cout << GREEN << "❤️‍🩹 [Siphon] " << name << " applied: +30 HP to " << source.getName() << RESET << endl;
     duration -= 1;
 }
 
@@ -276,14 +267,15 @@ void infernalCurse::apply(Unit &target, Unit &source)
     if (remainingDuration == this->duration)
     {
         target.setAtkDmg(std::max(0, target.getAtkDmg() - 200));
-        cout << "[Effect] " << name << " applied: -" << 200 << " ATK to " << target.getName() << endl;
+        cout << RED << "🔥 [Curse] " << name << " applied: -200 ATK to " << target.getName() << RESET << endl;
         remainingDuration -= 1;
         target.addActiveEffect(this);
     }
     else
     {
-        target.takeDamage(0.10 * source.getAtkDmg());
-        cout << "[Effect] " << name << " applied: " << 0.10 * source.getAtkDmg() << "HP to " << target.getName() << endl;
+        int dot = 0.10 * source.getAtkDmg();
+        target.takeDamage(dot);
+        cout << RED << "🔥 [Infernal Curse] " << name << " applied: -" << dot << " HP to " << target.getName() << RESET << endl;
     }
 }
 
@@ -306,8 +298,8 @@ void witheringTouch::apply(Unit &target, Unit &source)
     }
     target.setCurrMana(std::max(0, target.getCurrMana() - 20));
     target.takeDamage(150);
-    cout << "[Effect] " << name << " applied: -20 mana to " << target.getName() << endl;
-    cout << "[Effect] " << name << " applied: -150 HP to " << target.getName() << endl;
+    cout << MAGENTA << "🌀 [Decay] " << name << " applied: -20 Mana to " << target.getName() << RESET << endl;
+    cout << RED << "🩸 [Decay] " << name << " applied: -150 HP to " << target.getName() << RESET << endl;
     remainingDuration -= 1;
 }
 
