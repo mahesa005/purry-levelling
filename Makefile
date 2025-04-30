@@ -15,7 +15,9 @@ INCLUDE_DIR = include
 TARGET = $(BIN_DIR)/game
 
 # Source files
-SRCS = $(shell find $(SRC_DIR) -name "*.cpp")
+# Filter file testing
+SRCS = $(wildcard $(SRC_DIR)/*.cpp $(SRC_DIR)/*/*.cpp $(SRC_DIR)/*/*/*.cpp)
+SRCS := $(filter-out $(SRC_DIR)/drivers/Characters.cpp $(SRC_DIR)/unit/mob/driver.cpp, $(SRCS))
 OBJS = $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SRCS))
 
 # Main targets

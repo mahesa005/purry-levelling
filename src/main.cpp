@@ -1,238 +1,299 @@
-// Driver.cpp
+#include "io/SaveManager.hpp"
+#include "io/FileLoader.hpp"
+#include "inventory/Inventory.hpp"
+#include "inventory/Equipment.hpp"
+#include "shop/Shop.hpp"
+#include "item/Item.hpp"
+#include "unit/character/Fighter.hpp"
+#include "unit/character/Mage.hpp"
+#include "unit/character/Necromancer.hpp"
+#include "unit/character/Berserker.hpp"
+#include "unit/character/Assassin.hpp"
+#include "item/Potion.hpp"
+#include "item/Weapon.hpp"
+#include "item/Armor.hpp"
+#include "item/Pendant.hpp"
+#include "dungeon/Chamber.hpp"
+#include "utils/inputHandler.hpp"
 #include <iostream>
-#include <vector>
 #include <string>
-
-#include "../include/skill/Skill.hpp"
-#include "../include/unit/Unit.hpp"
-#include "../include/unit/character/Character.hpp"
-#include "../include/unit/character/Mage.hpp"
-#include "../include/unit/character/Assassin.hpp"
-#include "../include/unit/character/Berserker.hpp"
-#include "../include/unit/character/Necromancer.hpp"
-#include "../include/unit/character/Minion.hpp"
-#include "../include/unit/character/Fighter.hpp"
-#include "../include/unit/character/Fighter.hpp"
-#include "../include/unit/mob/Mob.hpp"
-#include "../include/unit/mob/BossMob.hpp"
-#include "../include/dungeon/Chamber.hpp"
+#include <vector>
+#include <tuple>
+#include <iomanip>
+#include <filesystem>
+#include <thread>
+#include <chrono>
+#include <memory>
+#include <limits>
+#include "globals.hpp"
 
 using namespace std;
+using namespace std::chrono_literals;
 
-// int main()
-// {
-//     // using std::cout;
-//     // using std::endl;
+Inventory playerInventory;
+Equipment playerEquipment;
+Shop<Item> gameShop;
+vector<tuple<string, string, double>> mobLootTable;
+vector<shared_ptr<Item>> itemMasterList;
+Character* playerCharacter = nullptr;
 
-//     // Effect *someEffect = other.effect->clone();
-//     // std::cout << "Cloning effect: " << typeid(*other.effect).name() << std::endl; // Untuk debug
-//     // target.addActiveEffect(someEffect);
+void slowPrint(const string& text, int delay = 15) {
+    for (char c : text) {
+        cout << c << flush;
+        this_thread::sleep_for(chrono::milliseconds(delay));
+    }
+}
 
-//     // 1) Buat semua karakter
-//     // std::cout << "Starting the game...\n";
+void tampilkanMenu() {
+    cout << "\n========== MENU UTAMA ==========\n";
+    cout << "1. Mulai Dungeon\n";
+    cout << "2. Lihat Karakter\n";
+    cout << "3. Inventory\n";
+    cout << "4. Toko (Shop)\n";
+    cout << "5. Simpan Permainan\n";
+    cout << "6. Muat Permainan\n";
+    cout << "7. Keluar\n";
+    cout << "================================\n";
+    cout << "Pilih menu (1-7): ";
+}
 
-//     Fighter fighter("SiPetarung");
-//     std::cout << "Fighter created: " << fighter.getName() << "\n";
+void tampilkanHelp() {
+    cout << "\n===== DAFTAR PERINTAH CLI =====\n";
+    cout << left << setw(20) << "help" << ": Menampilkan bantuan perintah CLI\n";
+    cout << left << setw(20) << "menu" << ": Menampilkan menu utama\n";
+    cout << left << setw(20) << "simpan" << ": Menyimpan state permainan\n";
+    cout << left << setw(20) << "muat" << ": Memuat state permainan\n";
+    cout << left << setw(20) << "exit/keluar" << ": Keluar dari permainan\n";
+    cout << "================================\n\n";
+}
 
-//     Mage mage("SiPenyihir");
-//     std::cout << "Mage created: " << mage.getName() << "\n";
-//     Assassin assassin("SiPembunuh");
-//     Berserker berserker("SiPengamuk");
-//     Necromancer necro("SiNecro");
+int getValidatedMenuInput() {
+    while (true) {
+        try {
+            tampilkanMenu();
+            string input;
+            cin >> input;
 
-//     // 2) Tampilkan skill unik pertama masing‐masing
-//     cout << "-- Skill Unik Setiap Karakter --\n";
-//     cout << fighter.getName() << ": " << fighter.getSkills().front().getName() << "\n";
-//     cout << mage.getName() << ": " << mage.getSkills().front().getName() << "\n";
-//     // cout << assassin.getName() << ": " << assassin.getSkills().front().getName() << "\n";
-//     cout << berserker.getName() << ": " << berserker.getSkills().front().getName() << "\n";
-//     cout << necro.getName() << ": " << necro.getSkills().front().getName() << "\n\n";
+            if (input == "exit" || input == "keluar") return 7;
+            if (input == "simpan") return 5;
+            if (input == "muat") return 6;
+            if (input == "help") return 8;
+            if (input == "menu") return 9;
 
-//     // 3) Cetak status awal (HP / Mana)
-//     cout << "-- Status Awal --\n";
-//     cout << fighter.getName() << " HP=" << fighter.getHealth() << " Mana=" << fighter.getCurrMana() << "\n";
-//     cout << mage.getName() << " HP=" << mage.getHealth() << " Mana=" << mage.getCurrMana() << "\n";
-//     cout << assassin.getName() << " HP=" << assassin.getHealth() << " Mana=" << assassin.getCurrMana() << "\n";
-//     cout << berserker.getName() << " HP=" << berserker.getHealth() << " Mana=" << berserker.getCurrMana() << "\n";
-//     cout << necro.getName() << " HP=" << necro.getHealth() << " Mana=" << necro.getCurrMana() << "\n\n";
+            int number = stoi(input);
+            if (number < 1 || number > 7) throw OutOfRangeInputException();
+            return number;
+        } catch (const exception& e) {
+            cerr << "[ERROR] " << e.what() << endl;
+        }
+    }
+}
 
-//     // 4) Masing‐masing pakai skill ke target contoh
-//     cout << "-- Menggunakan Skill --\n";
+bool getYesNoInput(const string& prompt) {
+    char answer;
+    while (true) {
+        cout << prompt;
+        cin >> answer;
+        if (answer == 'y' || answer == 'Y') return true;
+        if (answer == 'n' || answer == 'N') return false;
+        cout << "[ERROR] Input tidak valid. Harap masukkan 'y' atau 'n'.\n";
+    }
+}
 
-//     // Fighter “Second Wind” heal -> target diri sendiri
-//     fighter.useSkill(&fighter.getSkills().front(), fighter);
-//     cout << fighter.getName()
-//          << " HP=" << fighter.getHealth()
-//          << " Mana=" << fighter.getCurrMana() << "\n\n";
+void prosesSimpan() {
+    cout << "> SIMPAN\nMasukkan lokasi berkas state : ";
+    string path;
+    cin >> path;
+    try {
+        if (!filesystem::exists(path)) throw runtime_error("Lokasi berkas tidak valid");
+        SaveManager::saveState(path);
+        slowPrint("State berhasil disimpan\n", 10);
+    } catch (const exception& e) {
+        cerr << "[ERROR] " << e.what() << endl;
+    }
+}
 
-//     // Mage “Fireball” -> target Assassin
-//     mage.useSkill(&mage.getSkills().front(), assassin);
-//     cout << assassin.getName()
-//          << " HP=" << assassin.getHealth()
-//          << " | " << mage.getName()
-//          << " Mana=" << mage.getCurrMana() << "\n\n";
+void prosesMuatAwal() {
+    while (true) {
+        cout << "> MUAT\nMasukkan lokasi folder berkas state : ";
+        string path;
+        cin >> path;
+        try {
+            FileLoader::loadItemMaster(path + "/item.txt", itemMasterList);
+            FileLoader::loadShop(path + "/shop.txt", gameShop);
+            FileLoader::loadInventory(path + "/backpack.txt", playerInventory);
+            FileLoader::loadEquipment(path + "/equipment.txt", playerEquipment);
+            FileLoader::loadMobLoot(path + "/mobloot.txt", mobLootTable);
+            slowPrint("// game dimulai\n", 10);
+            break;
+        } catch (const exception& e) {
+            cerr << "[ERROR] " << e.what() << endl;
+            if (!getYesNoInput("[ERROR] Ingin mencoba lagi? (y/n): ")) break;
+        }
+    }
+}
 
-//     // Assassin “Sneaky Stab” -> target Berserker
-//     // assassin.useSkill(&assassin.getSkills().front(), berserker);
-//     // cout << berserker.getName()
-//     //      << " HP=" << berserker.getHealth()
-//     //      << " | " << assassin.getName()
-//     //      << " Mana=" << assassin.getCurrMana() << "\n\n";
+void mulaiDungeon() {
+    slowPrint("[DUNGEON] Persiapan memasuki dungeon...\n", 10);
+    slowPrint("[DUNGEON] Menyalakan obor...\n", 20);
+    slowPrint("[DUNGEON] Anda siap menghadapi tantangan!\n", 10);
+    gameShop.restock();
+}
 
-//     // Berserker “Berserker Rage” -> target Necromancer
-//     berserker.useSkill(&berserker.getSkills().front(), necro);
-//     cout << necro.getName()
-//          << " HP=" << necro.getHealth()
-//          << " | " << berserker.getName()
-//          << " Mana=" << berserker.getCurrMana() << "\n\n";
+void lihatKarakter() {
+    if (playerCharacter) playerCharacter->displayInfo();
+    else cout << "[CHARACTER] Belum memilih karakter!\n";
+}
 
-//     // Necromancer “Life Steal” -> target Fighter
-//     necro.useSkill(&necro.getSkills().front(), fighter);
-//     cout << fighter.getName()
-//          << " HP=" << fighter.getHealth()
-//          << " | " << necro.getName()
-//          << " Mana=" << necro.getCurrMana() << "\n\n";
+void bukaInventory() {
+    slowPrint("[INVENTORY] Menampilkan isi backpack dan equipment...\n", 10);
+    playerInventory.displayGrid();
+    playerInventory.displayEquipped();
+}
 
-//     // 5) Tes summon minion: pakai attack berulang‐ulang sampai minion keluar
-//     cout << "-- Uji Coba Summon Minion (Necromancer) --\n";
-//     for (int i = 0; i < 3; i++)
-//     {
-//         necro.attack(fighter);
-//         cout << fighter.getName()
-//              << " HP=" << fighter.getHealth() << "\n";
-//     }
-//     // // Jika minion muncul, kita asumsikan minion menyerang otomatis pada attack berikutnya
+void bukaShop() {
+    cout << "\n========== TOKO OWCA ==========" << endl;
+    gameShop.displayStock();
+    playerInventory.displayGrid();
+    playerInventory.displayEquipped();
 
-//         // 6) Tes untuk Mob
-//         cout << "\n-- Uji Coba Mob --\n";
+    if (getYesNoInput("\n[SHOP] Ingin membeli item dari toko? (y/n): ")) {
+        while (true) {
+            try {
+                string namaItem;
+                cout << "Masukkan nama item yang ingin dibeli: ";
+                cin >> namaItem;
 
-//         // Membuat beberapa Mob
-//         Slime slime(5);
-//         Goblin goblin(10);
-//         Skeleton skeleton(15);
-//         Orc orc(20);
-    
-//         // Menyimpan semua Mob dalam vector
-//         vector<Mob*> mobs = {&slime, &goblin, &skeleton, &orc};
-    
-//         // Menampilkan status awal setiap Mob
-//         cout << "-- Status Awal Mob --\n";
-//         for (size_t i = 0; i < mobs.size(); i++) {
-//             cout << "\n--- Mob " << (i + 1) << " ---" << endl;
-//             mobs[i]->displayMob();
-//         }
-//         // cout << "\n-- Status Awal Mob --\n";
-//         // slime.addActiveEffect(new acidicCorosion());
-//         // vector<Effect*> activeEffects = slime.getActiveEffects();
+                double gold = playerCharacter->getCharacterGold();
+                auto item = gameShop.buyItem(namaItem, gold);
+                if (!item) throw runtime_error("Pembelian gagal: item tidak ditemukan atau uang tidak cukup");
 
-//         // for (size_t i = 0; i < activeEffects.size(); i++) {
-//         //     activeEffects[i]->displayEffect();
-//         // }
-    
-//         // Tes penggunaan skill oleh setiap Mob
-//         cout << "\n-- Mob Menggunakan Skill --\n";
-//         slime.useSkill(&slime.getSkills().front(), goblin);
-//         goblin.useSkill(&goblin.getSkills().front(), skeleton);
-//         skeleton.useSkill(&skeleton.getSkills().front(), orc);
-//         orc.useSkill(&orc.getSkills().front(), slime);
-    
-//         // Tes aksi turn untuk setiap Mob
-//         cout << "\n-- Mob Melakukan Aksi (Turn) --\n";
-//         for (size_t i = 0; i < mobs.size(); i++) {
-//             mobs[i]->turn(*mobs[(i + 1) % mobs.size()]); // Target adalah Mob berikutnya dalam daftar
-//         }
-    
-//         // Tes level up untuk setiap Mob
-//         cout << "\n-- Mob Level Up --\n";
-//         for (size_t i = 0; i < mobs.size(); i++) {
-//             mobs[i]->levelUp(mobs[i]->getLevel() + 5); // Naikkan level setiap Mob sebanyak 5
-//         }
-    
-//         // Menampilkan status akhir setiap Mob
-//         cout << "\n-- Status Akhir Mob --\n";
-//         for (size_t i = 0; i < mobs.size(); i++) {
-//             cout << "\n--- Mob " << (i + 1) << " ---" << endl;
-//             mobs[i]->displayMob();
-//         }
-//     return 0;
-// }
+                playerCharacter->setCharacterGold(gold);
+
+                bool berhasil = false;
+                for (int i = 0; i < Inventory::getRowCount() && !berhasil; ++i) {
+                    for (int j = 0; j < Inventory::getColCount(); ++j) {
+                        if (playerInventory.addItem(move(item), i, j)) {
+                            berhasil = true;
+                            cout << "[SHOP] Item masuk ke slot (" << i << "," << j << ")\n";
+                            break;
+                        }
+                    }
+                }
+
+                if (!berhasil) throw runtime_error("Slot penuh! Item tidak bisa disimpan.");
+                break;
+            } catch (const exception& e) {
+                cerr << "[ERROR] " << e.what() << endl;
+                if (!getYesNoInput("Ingin mencoba membeli item lain? (y/n): ")) break;
+            }
+        }
+    }
+
+    if (getYesNoInput("\n[SHOP] Ingin menjual item? (y/n): ")) {
+        playerInventory.displayGrid();
+        playerInventory.displayEquipped();
+        int r, c;
+        while (true) {
+            try {
+                cout << "Masukkan slot item (row col): ";
+                r = getUserInputInt();
+                c = getUserInputInt();
+                if (r < 0 || r >= Inventory::getRowCount() || c < 0 || c >= Inventory::getColCount()) {
+                    throw OutOfRangeInputException();
+                }
+                break;
+            } catch (const exception& e) {
+                cerr << "[ERROR] " << e.what() << endl;
+            }
+        }
+
+        string id = playerInventory.getItemIDAt(r, c);
+        if (!id.empty()) {
+            auto item = Inventory::createItemFromID(id);
+            playerInventory.removeItem(r, c, 1);
+            double gold = playerCharacter->getCharacterGold();
+            gameShop.sellItem(move(item), gold);
+            playerCharacter->setCharacterGold(gold);
+        } else cout << "[SHOP] Slot kosong!\n";
+    }
+}
+
+void pilihKarakter() {
+    while (true) {
+        try {
+            cout << "Pilih karakter:\n1. Fighter\n2. Mage\n3. Necromancer\n4. Berserker\n5. Assassin\nPilihan: ";
+            int p = getUserInputInt();
+            if (p < 1 || p > 5) throw OutOfRangeInputException();
+
+            cout << "Masukkan nama karakter: ";
+            string n;
+            cin >> n;
+
+            switch (p) {
+                case 1: playerCharacter = new Fighter(n); break;
+                case 2: playerCharacter = new Mage(n); break;
+                case 3: playerCharacter = new Necromancer(n); break;
+                case 4: playerCharacter = new Berserker(n); break;
+                case 5: playerCharacter = new Assassin(n); break;
+            }
+
+            cout << "Karakter " << playerCharacter->getName() << " telah dipilih!\n";
+            break;
+        } catch (const exception& e) {
+            cerr << "[ERROR] " << e.what() << endl;
+        }
+    }
+}
+
+void inisialisasiDefaultConfig() {
+    itemMasterList.clear();
+    itemMasterList.push_back(make_shared<Weapon>("EXC", "Excalibur", "S", 500, vector<string>{"Critical_Strike"}));
+    itemMasterList.push_back(make_shared<Armor>("DRA", "Dragon_Armor", "A", 200, vector<string>{"Damage_Reduction", "Reflect"}));
+    itemMasterList.push_back(make_shared<Potion>("MNP", "Mana_Potion", "C", 0, vector<string>{"Mana_Regeneration"}));
+    itemMasterList.push_back(make_shared<Pendant>("PHP", "Phoenix_Pendant", "B", 0, vector<string>{"Health_Regeneration"}));
+    for (auto& item : itemMasterList) {
+        if (item->getType() == "Weapon") gameShop.addStock(item->getItemName(), new Weapon(*dynamic_cast<Weapon*>(item.get())));
+        else if (item->getType() == "Armor") gameShop.addStock(item->getItemName(), new Armor(*dynamic_cast<Armor*>(item.get())));
+        else if (item->getType() == "Potion") gameShop.addStock(item->getItemName(), new Potion(*dynamic_cast<Potion*>(item.get())));
+        else if (item->getType() == "Pendant") gameShop.addStock(item->getItemName(), new Pendant(*dynamic_cast<Pendant*>(item.get())));
+    }
+}
 
 int main() {
-    //  // Membuat karakter dan mob
-    //  Fighter fighter("SiPetarung");
-    //  Slime slime(5);
- 
-    //  cout << "-- Pertarungan Dimulai --" << endl;
-    //  cout << fighter.getName() << " vs " << slime.getName() << endl;
- 
-    //  // Loop pertarungan
-    //  while (fighter.getHealth() > 0 && slime.getHealth() > 0) {
-    //      cout << "\n--- Giliran Fighter ---" << endl;
-    //      if (fighter.getCurrMana() >= fighter.getSkills().front().getManaCost()) {
-    //          fighter.useSkill(&fighter.getSkills().front(), slime);
-             
-    //      } else {
-    //          fighter.attack(slime);
-    //      }
- 
-    //      if (slime.getHealth() <= 0) {
-    //          cout << slime.getName() << " telah dikalahkan!" << endl;
-    //          break;
-    //      }
- 
-    //      cout << "\n--- Giliran Slime ---" << endl;
-    //      slime.turn(fighter);
- 
-    //      if (fighter.getHealth() <= 0) {
-    //          cout << fighter.getName() << " telah dikalahkan!" << endl;
-    //          break;
-    //      }
- 
-    //      // Menampilkan status setelah setiap giliran
-    //      cout << "\n-- Status Setelah Giliran --" << endl;
-    //      cout << fighter.getName() << " HP=" << fighter.getHealth() << " Mana=" << fighter.getCurrMana() << endl;
-    //      cout << slime.getName() << " HP=" << slime.getHealth() << " Mana=" << slime.getCurrMana() << endl;
-    //  }
- 
-    //  cout << "\n-- Pertarungan Selesai --" << endl;
-    //  if (fighter.getHealth() > 0) {
-    //      cout << fighter.getName() << " memenangkan pertarungan!" << endl;
-    //  } else {
-    //      cout << slime.getName() << " memenangkan pertarungan!" << endl;
-    //  }
-    Fighter fighter("SiPetarung");
-    // Slime slime(5);
-    // slime.useSkill(&slime.getSkills().front(), fighter);
-    // cout<< " ========================" << endl;
-    // for (int i = 0; i < fighter.getActiveEffects().size(); i++)
-    // {
-    //     fighter.getActiveEffects()[i]->displayEffect();
-    // }
-    
-    // cout<< " ========================" << endl;
-    // fighter.getActiveEffects()[0]->apply(fighter, slime);
-    // for (int i = 0; i < fighter.getActiveEffects().size(); i++)
-    // {
-    //     fighter.getActiveEffects()[i]->displayEffect();
-    // }
-    
-    // cout<< " ========================" << endl;
-    // fighter.getActiveEffects()[0]->apply(fighter, slime);
-    // for (int i = 0; i < fighter.getActiveEffects().size(); i++)
-    // {
-    //     fighter.getActiveEffects()[i]->displayEffect();
-    // }
-    // cout<< " ========================" << endl;
-    // fighter.getActiveEffects()[0]->remove(fighter);
-    // for (int i = 0; i < fighter.getActiveEffects().size(); i++)
-    // {
-    //     fighter.getActiveEffects()[i]->displayEffect();
-    // }
+    cout << R"(
+        ____                          _                   _ _             
+       |  _ \ _   _ _ __ _ __ _   _  | |    _____   _____| (_)_ __   __ _ 
+       | |_) | | | | '__| '__| | | | | |   / _ \ \ / / _ \ | | '_ \ / _` |
+       |  __/| |_| | |  | |  | |_| | | |__|  __/\ V /  __/ | | | | | (_| |
+       |_|    \__,_|_|  |_|   \__, | |_____\___| \_/ \___|_|_|_| |_|\__, |
+                              |___/                                 |___/ 
+    )" << endl;
+    cout << "        Be the Hero OWCA Needs or Perish in the Dungeon\n";
 
-    string dungeonClass = "babi";
-    Chamber chamber(fighter, dungeonClass, false);
-    chamber.startChamber();
+    if (getYesNoInput("Apakah Anda ingin memuat state? (y/n): ")) {
+        prosesMuatAwal();
+    } else {
+        inisialisasiDefaultConfig();
+        pilihKarakter();
+        slowPrint("Misi dimulai!\n", 10);
+    }
 
+    while (true) {
+        int input = getValidatedMenuInput();
+        if (input == 1) mulaiDungeon();
+        else if (input == 2) lihatKarakter();
+        else if (input == 3) bukaInventory();
+        else if (input == 4) bukaShop();
+        else if (input == 5) prosesSimpan();
+        else if (input == 6) cout << "[ERROR] Memuat hanya di awal.\n";
+        else if (input == 7) {
+            cout << "[EXIT] Terima kasih telah bermain!\n";
+            break;
+        } else if (input == 8) tampilkanHelp();
+        else if (input == 9) tampilkanMenu();
+    }
 
+    delete playerCharacter;
     return 0;
- }
+}
