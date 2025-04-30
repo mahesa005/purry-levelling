@@ -34,7 +34,8 @@ public:
 
     void reset() override;
 
-
+    // Necromancer display info
+    void displayInfo() const override;
 };
 
 

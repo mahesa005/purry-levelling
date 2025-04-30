@@ -16,13 +16,16 @@ public:
 
     // setter and getter for blockChance
     void setBlockChance(int chance);
-    int getBlockChance();
+    float getBlockChance();
 
     // fighterTakeDamage
     void takeDamage(int damage) override;
 
     // fighterLevelUp
     void levelUp() override;
+
+    // Fighter display info
+    void displayInfo() const override;
 
 };
 

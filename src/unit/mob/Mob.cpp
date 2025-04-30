@@ -4,6 +4,8 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <fstream> // Include this header for std::ifstream
+#include <sstream> // Include this header for std::istringstream
 
 
 
@@ -23,7 +25,7 @@ Mob::Mob( // user defined constructor
     int ExpDrop,
     float skillProbability
 
-) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage, strength, agility, intelligence)
+) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,strength, agility, intelligence)
 {
     this->ExpDrop=ExpDrop;
     this->skillProbability=skillProbability;
@@ -39,41 +41,11 @@ float Mob::getMobskillProbability(){
     return skillProbability;
 }
 
-float Mob::getMobdropProbability(){
-    return dropProbability;
-}
-
 void Mob::setMobExpDrop(int ExpDrop){
     this->ExpDrop=ExpDrop;
 }
 void Mob::setMobskillProbability(float skillProbability){
     this->skillProbability=skillProbability;
-}
-void Mob::setMobdropProbability(float dropProbability){
-    this->dropProbability=dropProbability;
-}
-
-void Mob::displayMob() const {
-    std::cout << "Name: " << name << std::endl;
-    std::cout << "Level: " << level << std::endl;
-    std::cout << "Health: " << health << " / " << maxHealth << std::endl;
-    std::cout << "Health Regen: " << healthRgn << std::endl;
-    std::cout << "Mana: " << currMana << " / " << maxMana << std::endl;
-    std::cout << "Mana Regen: " << manaRgn << std::endl;
-    std::cout << "Attack Damage: " << atkDamage << std::endl;
-    std::cout << "Strength: " << strength << std::endl;
-    std::cout << "Agility: " << agility << std::endl;
-    std::cout << "Intelligence: " << intelligence << std::endl;
-    std::cout << "Experience Drop: " << ExpDrop << std::endl;
-
-    std::cout << "Skills: ";
-    for (size_t i = 0; i < skills.size(); i++) {
-        std::cout << skills[i].getName();
-        if (i < skills.size() - 1) {
-            std::cout << ", "; 
-        }
-    }
-    std::cout << std::endl;
 }
 
 void Mob::rageEffect() {
@@ -169,6 +141,56 @@ void Mob::levelUp(int newLevel) {
     }
 }
 
+void Mob::addLootItem(std::string itemID, float probability) {
+    itemDropProbabilities[itemID] = probability;
+}
+
+void Mob::displayLootProbabilities() const {
+    std::cout << "Loot Probabilities for " << name << ":\n";
+    
+    for (size_t i = 0; i < itemDropProbabilities.size(); ++i) {
+        auto it = std::next(itemDropProbabilities.begin(), i);  // Move the iterator to the i-th element
+        std::cout << "Item: " << it->first << ", Probability: " << it->second << std::endl;
+    }
+}
+
+void Mob::displayInfo() const {
+    displayInfo();
+    std::cout << "Experience Drop: " << ExpDrop << std::endl;
+}
+
+void loadLootFromFile(const std::string& filename, std::vector<Mob*>& mobs) {
+    std::ifstream file(filename);
+    std::string line;
+
+    if (!file.is_open()) {
+        std::cerr << "Failed to open file: " << filename << std::endl;
+        return;
+    }
+
+    while (std::getline(file, line)) {
+        // Skip comments and empty lines
+        if (line.empty() || line[0] == '#') {
+            continue;
+        }
+
+        std::istringstream stream(line);
+        std::string mobName, itemID;
+        float probability;
+
+        // Parse each line to extract mob name, item ID, and probability
+        stream >> mobName >> itemID >> probability;
+
+        // Find the corresponding Mob object and add the item
+        for (auto& mob : mobs) {
+            if (mob->getName() == mobName) {
+                mob->addLootItem(itemID, probability);
+            }
+        }
+    }
+
+    file.close();
+}
 
 // // ==============================================================================================================================
 

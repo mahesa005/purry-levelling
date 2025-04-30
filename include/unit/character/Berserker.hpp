@@ -30,6 +30,9 @@ public:
 
     // berserkerReset
     void reset();
+
+    // berserker display info
+    void displayInfo() const override;
 };
 
 #endif

@@ -17,7 +17,7 @@ public:
 
     // setter and getter for  criticalChance and criticalMultiplier
     void setCriticalChance(int chance);
-    int getCriticalChance();
+    float getCriticalChance();
     void setCriticalMultiplier(int multiplier);
     int getCriticalMultiplier();
 
@@ -29,7 +29,9 @@ public:
 
     // assassinLevelUp  
     void levelUp() override;
-
+    
+    // display Info for assassin
+    void displayInfo() const override;
 };
 
 #endif

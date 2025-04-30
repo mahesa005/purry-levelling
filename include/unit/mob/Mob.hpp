@@ -12,8 +12,7 @@ class Mob : public Unit {
     protected:
         int ExpDrop;
         float skillProbability;
-        float dropProbability;
-        Item* itemDrop;
+        std::map<std::string, float> itemDropProbabilities;
 
     public:
 
@@ -31,18 +30,15 @@ class Mob : public Unit {
             int agility,
             int intelligence,
             int ExpDrop,
-            float skillProbability,
-            float dropProbability
+            float skillProbability
         );
         virtual ~Mob();
 
         int getMobExpDrop();
         float getMobskillProbability();
-        float getMobdropProbability();
 
         void setMobExpDrop(int ExpDrop);
         void setMobskillProbability(float skillProbability);
-        void setMobdropProbability(float dropProbability);
         
         void displayMob() const;
 
@@ -51,8 +47,15 @@ class Mob : public Unit {
         void turn(Unit& target);
         void levelUp(int level);
 
+        void addLootItem(std::string itemID, float probability);
+        void displayLootProbabilities() const ;
+
+
+        void displayInfo() const;
+
 };
 
+void loadLootFromFile(const std::string& filename, std::vector<Mob*>& mobs);
 
 class Slime : public Mob {
     public:

@@ -16,6 +16,7 @@
 #include "../include/unit/mob/Mob.hpp"
 #include "../include/unit/mob/BossMob.hpp"
 
+
 using namespace std;
 
 // int main()
@@ -149,48 +150,66 @@ using namespace std;
 //     return 0;
 // }
 
+// int main() {
+//      // Membuat karakter dan mob
+//      Fighter fighter("SiPetarung");
+//      Slime slime(5);
+ 
+//      cout << "-- Pertarungan Dimulai --" << endl;
+//      cout << fighter.getName() << " vs " << slime.getName() << endl;
+ 
+//      // Loop pertarungan
+//      while (fighter.getHealth() > 0 && slime.getHealth() > 0) {
+//          cout << "\n--- Giliran Fighter ---" << endl;
+//          if (fighter.getCurrMana() >= fighter.getSkills().front().getManaCost()) {
+//              fighter.useSkill(&fighter.getSkills().front(), slime);
+//          } else {
+//              fighter.attack(slime);
+//          }
+ 
+//          if (slime.getHealth() <= 0) {
+//              cout << slime.getName() << " telah dikalahkan!" << endl;
+//              break;
+//          }
+ 
+//          cout << "\n--- Giliran Slime ---" << endl;
+//          slime.turn(fighter);
+ 
+//          if (fighter.getHealth() <= 0) {
+//              cout << fighter.getName() << " telah dikalahkan!" << endl;
+//              break;
+//          }
+ 
+//          // Menampilkan status setelah setiap giliran
+//          cout << "\n-- Status Setelah Giliran --" << endl;
+//          cout << fighter.getName() << " HP=" << fighter.getHealth() << " Mana=" << fighter.getCurrMana() << endl;
+//          cout << slime.getName() << " HP=" << slime.getHealth() << " Mana=" << slime.getCurrMana() << endl;
+//      }
+ 
+//      cout << "\n-- Pertarungan Selesai --" << endl;
+//      if (fighter.getHealth() > 0) {
+//          cout << fighter.getName() << " memenangkan pertarungan!" << endl;
+//      } else {
+//          cout << slime.getName() << " memenangkan pertarungan!" << endl;
+//      }
+ 
+//      return 0;
+//  }
+
 int main() {
-     // Membuat karakter dan mob
-     Fighter fighter("SiPetarung");
-     Slime slime(5);
- 
-     cout << "-- Pertarungan Dimulai --" << endl;
-     cout << fighter.getName() << " vs " << slime.getName() << endl;
- 
-     // Loop pertarungan
-     while (fighter.getHealth() > 0 && slime.getHealth() > 0) {
-         cout << "\n--- Giliran Fighter ---" << endl;
-         if (fighter.getCurrMana() >= fighter.getSkills().front().getManaCost()) {
-             fighter.useSkill(&fighter.getSkills().front(), slime);
-         } else {
-             fighter.attack(slime);
-         }
- 
-         if (slime.getHealth() <= 0) {
-             cout << slime.getName() << " telah dikalahkan!" << endl;
-             break;
-         }
- 
-         cout << "\n--- Giliran Slime ---" << endl;
-         slime.turn(fighter);
- 
-         if (fighter.getHealth() <= 0) {
-             cout << fighter.getName() << " telah dikalahkan!" << endl;
-             break;
-         }
- 
-         // Menampilkan status setelah setiap giliran
-         cout << "\n-- Status Setelah Giliran --" << endl;
-         cout << fighter.getName() << " HP=" << fighter.getHealth() << " Mana=" << fighter.getCurrMana() << endl;
-         cout << slime.getName() << " HP=" << slime.getHealth() << " Mana=" << slime.getCurrMana() << endl;
-     }
- 
-     cout << "\n-- Pertarungan Selesai --" << endl;
-     if (fighter.getHealth() > 0) {
-         cout << fighter.getName() << " memenangkan pertarungan!" << endl;
-     } else {
-         cout << slime.getName() << " memenangkan pertarungan!" << endl;
-     }
- 
-     return 0;
- }
+    // Create mob objects using the default constructor
+    Slime slime(5);    // Slime at level 5
+    Goblin goblin(3);  // Goblin at level 3
+
+    // Add mobs to vector for easier access later
+    std::vector<Mob*> mobs = { &slime, &goblin };
+
+    // Load loot items from mobloot.txt
+    loadLootFromFile("/Users/jonathankenanbudianto/Documents/coding/C++/TUBES1/data/mobloot.txt", mobs);
+
+    // Display loot probabilities for each mob
+    slime.displayLootProbabilities();
+    goblin.displayLootProbabilities();
+
+    return 0;
+}
