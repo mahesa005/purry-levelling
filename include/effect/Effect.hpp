@@ -35,7 +35,7 @@ public:
     void setDescription(string description);
 
     virtual void apply(Unit &target, Unit &source) = 0;
-    virtual void remove(Unit &target, Unit &source) = 0;
+    virtual void remove(Unit &target) = 0;
     void displayEffect();
 };
 
@@ -48,7 +48,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 class magicDamagebyIntelligence : public Effect
@@ -59,7 +59,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 class lifeStealbyIntelligence : public Effect
@@ -70,7 +70,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 class increaseMultiplier : public Effect
@@ -81,7 +81,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 /* mobs effect */
@@ -93,7 +93,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 class sneakyStab : public Effect
@@ -104,7 +104,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 class boneShard : public Effect
@@ -115,7 +115,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 class brutalStrike : public Effect
@@ -126,7 +126,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 class pulverize : public Effect
@@ -137,7 +137,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 class soulSiphon : public Effect
@@ -148,7 +148,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 class infernalCurse : public Effect
@@ -159,7 +159,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 class witheringTouch : public Effect
@@ -170,7 +170,7 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
-    void remove(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
 };
 
 #endif

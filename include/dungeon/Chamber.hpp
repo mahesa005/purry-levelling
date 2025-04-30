@@ -17,16 +17,22 @@ using namespace std;
 class Chamber
 {
 protected:
-    Unit *player;          // Pointer to the unit in the chamber
+    Unit &player;          // Pointer to the unit in the chamber
     vector<Mob *> enemies;
     string dungeonClass;
     bool isBoss; // Flag to indicate if the chamber has a boss
 
 public:
-    Chamber(Unit *player, string &dungeonClass, bool isBoss = false);
+    Chamber(Unit &player, string &dungeonClass, bool isBoss = false);
     void startChamber();
     bool enemyLives();
+    void playerTurn();
+    void enemyTurn();
     bool playerLives();
+    void checkDead();
+    void effectsApplied();
+    int getPlayerInput(int min, int max);
+
     ~Chamber();
 
 };

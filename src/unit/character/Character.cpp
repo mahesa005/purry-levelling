@@ -108,8 +108,6 @@ void Character::useSkill(const Skill* skill, Unit& target) {
     if (skill->getEffect() != nullptr)
     {
         Effect *clonedEffect = skill->getEffect()->clone();
-
-        target.addActiveEffect(clonedEffect);
         clonedEffect->apply(target, *this);
         target.takeDamage(skill->getDamage());
     }

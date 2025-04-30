@@ -1,6 +1,15 @@
 #include "../../include/effect/Effect.hpp"
 #include "../../include/unit/character/Berserker.hpp"
 
+#define RESET "\033[0m"
+#define RED "\033[31m"
+#define GREEN "\033[32m"
+#define YELLOW "\033[33m"
+#define BLUE "\033[34m"
+#define MAGENTA "\033[35m"
+#define CYAN "\033[36m"
+#define BOLD "\033[1m"
+
 Effect::Effect() : name(""), description(""), duration(0), remainingDuration(0) {}
 Effect::Effect(string name, string description, int duration) : name(name), description(description), duration(duration), remainingDuration(duration) {}
 Effect::~Effect() {}
@@ -32,6 +41,11 @@ void Effect::setRemainingDuration(int remainingDuration)
     this->remainingDuration = remainingDuration;
 }
 
+int Effect::getRemainingDuration() const
+{
+    return remainingDuration;
+}
+
 void Effect::setName(string name)
 {
     this->name = name;
@@ -59,10 +73,10 @@ bool Effect::operator==(const Effect &other) const
 
 void Effect::displayEffect()
 {
-    cout << "Effect Name: " << name << endl;
-    cout << "Description: " << description << endl;
-    cout << "Duration: " << duration << endl;
-    cout << "Remaining Duration: " << remainingDuration << endl;
+    cout << BOLD << CYAN << "📛 Effect Name: " << RESET << name << endl;
+    cout << CYAN << "📝 Description: " << RESET << description << endl;
+    cout << CYAN << "⏳ Duration: " << RESET << duration << endl;
+    cout << CYAN << "🕐 Remaining Duration: " << RESET << remainingDuration << endl;
 }
 
 healByStrength::healByStrength() : Effect("Heal by Strength", "Heal based on strength", 1) {}
@@ -77,11 +91,12 @@ void healByStrength::apply(Unit &target, Unit &source)
         newHealth = source.getMaxHealth();
     }
     source.setHealth(newHealth);
-    cout << "[Effect] " << name << " applied: +" << healAmount << " HP to " << source.getName() << endl;
+    cout << GREEN << "💚 [Heal] " << name << " applied: +" << healAmount << " HP to " << source.getName() << RESET << endl;
 }
 
-void healByStrength::remove(Unit &target, Unit &source)
+void healByStrength::remove(Unit &target)
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -94,8 +109,9 @@ void magicDamagebyIntelligence::apply(Unit &target, Unit &source)
     target.setCurrMana(target.getCurrMana() - magicDamage);
     cout << "[Effect] " << name << " applied: +" << magicDamage << " Magic Damage to " << target.getName() << endl;
 }
-void magicDamagebyIntelligence::remove(Unit &target, Unit &source)
+void magicDamagebyIntelligence::remove(Unit &target)
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -109,8 +125,9 @@ void lifeStealbyIntelligence::apply(Unit &target, Unit &source)
     cout << "[Effect] " << name << " applied: +" << lifeSteal << " HP to " << source.getName() << endl;
     cout << "[Effect] " << name << " applied: -" << lifeSteal << " HP to " << target.getName() << endl;
 }
-void lifeStealbyIntelligence::remove(Unit &target, Unit &source)
+void lifeStealbyIntelligence::remove(Unit &target)
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -128,8 +145,9 @@ void increaseMultiplier::apply(Unit &target, Unit &source)
         cout << "[Effect] " << name << " could not be applied: Target is not a Berserker." << endl;
     }
 }
-void increaseMultiplier::remove(Unit &target, Unit &source)
+void increaseMultiplier::remove(Unit &target)
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -155,8 +173,9 @@ void acidicCorosion::apply(Unit &target, Unit &source)
     std::cout << "[Effect] " << name << " applied: -" << source.getAtkDmg() << " HP to " << target.getName() << std::endl;
     remainingDuration -= 1;
 }
-void acidicCorosion::remove(Unit &target, Unit &source)
+void acidicCorosion::remove(Unit &target)
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -173,8 +192,9 @@ void sneakyStab::apply(Unit &target, Unit &source)
     remainingDuration -= 1;
 }
 
-void sneakyStab::remove(Unit &target, Unit &source)
+void sneakyStab::remove(Unit &target)
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -195,8 +215,9 @@ void boneShard::apply(Unit &target, Unit &source)
     }
     remainingDuration -= 1;
 }
-void boneShard::remove(Unit &target, Unit &source)
+void boneShard::remove(Unit &target)
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -207,9 +228,9 @@ void brutalStrike::apply(Unit &target, Unit &source)
     target.setStunned(true);
     cout << "[Effect] " << name << " applied: Stunned " << target.getName() << endl;
 }
-void brutalStrike::remove(Unit &target, Unit &source)
+void brutalStrike::remove(Unit &target)
 {
-
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -220,8 +241,9 @@ void pulverize::apply(Unit &target, Unit &source)
     target.setStunned(true);
     cout << "[Effect] " << name << " applied: Stunned " << target.getName() << endl;
 }
-void pulverize::remove(Unit &target, Unit &source)
+void pulverize::remove(Unit &target)
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -241,8 +263,9 @@ void soulSiphon::apply(Unit &target, Unit &source)
     duration -= 1;
 }
 
-void soulSiphon::remove(Unit &target, Unit &source)
+void soulSiphon::remove(Unit &target)
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -264,8 +287,9 @@ void infernalCurse::apply(Unit &target, Unit &source)
     }
 }
 
-void infernalCurse::remove(Unit &target, Unit &source) 
+void infernalCurse::remove(Unit &target) 
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
@@ -287,8 +311,9 @@ void witheringTouch::apply(Unit &target, Unit &source)
     remainingDuration -= 1;
 }
 
-void witheringTouch::remove(Unit &target, Unit &source)
+void witheringTouch::remove(Unit &target)
 {
+    target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 

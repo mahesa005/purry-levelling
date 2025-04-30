@@ -15,6 +15,7 @@
 #include "../include/unit/character/Fighter.hpp"
 #include "../include/unit/mob/Mob.hpp"
 #include "../include/unit/mob/BossMob.hpp"
+#include "../include/dungeon/Chamber.hpp"
 
 using namespace std;
 
@@ -157,48 +158,81 @@ using namespace std;
 // }
 
 int main() {
-     // Membuat karakter dan mob
-     Fighter fighter("SiPetarung");
-     Slime slime(5);
+    //  // Membuat karakter dan mob
+    //  Fighter fighter("SiPetarung");
+    //  Slime slime(5);
  
-     cout << "-- Pertarungan Dimulai --" << endl;
-     cout << fighter.getName() << " vs " << slime.getName() << endl;
+    //  cout << "-- Pertarungan Dimulai --" << endl;
+    //  cout << fighter.getName() << " vs " << slime.getName() << endl;
  
-     // Loop pertarungan
-     while (fighter.getHealth() > 0 && slime.getHealth() > 0) {
-         cout << "\n--- Giliran Fighter ---" << endl;
-         if (fighter.getCurrMana() >= fighter.getSkills().front().getManaCost()) {
-             fighter.useSkill(&fighter.getSkills().front(), slime);
+    //  // Loop pertarungan
+    //  while (fighter.getHealth() > 0 && slime.getHealth() > 0) {
+    //      cout << "\n--- Giliran Fighter ---" << endl;
+    //      if (fighter.getCurrMana() >= fighter.getSkills().front().getManaCost()) {
+    //          fighter.useSkill(&fighter.getSkills().front(), slime);
              
-         } else {
-             fighter.attack(slime);
-         }
+    //      } else {
+    //          fighter.attack(slime);
+    //      }
  
-         if (slime.getHealth() <= 0) {
-             cout << slime.getName() << " telah dikalahkan!" << endl;
-             break;
-         }
+    //      if (slime.getHealth() <= 0) {
+    //          cout << slime.getName() << " telah dikalahkan!" << endl;
+    //          break;
+    //      }
  
-         cout << "\n--- Giliran Slime ---" << endl;
-         slime.turn(fighter);
+    //      cout << "\n--- Giliran Slime ---" << endl;
+    //      slime.turn(fighter);
  
-         if (fighter.getHealth() <= 0) {
-             cout << fighter.getName() << " telah dikalahkan!" << endl;
-             break;
-         }
+    //      if (fighter.getHealth() <= 0) {
+    //          cout << fighter.getName() << " telah dikalahkan!" << endl;
+    //          break;
+    //      }
  
-         // Menampilkan status setelah setiap giliran
-         cout << "\n-- Status Setelah Giliran --" << endl;
-         cout << fighter.getName() << " HP=" << fighter.getHealth() << " Mana=" << fighter.getCurrMana() << endl;
-         cout << slime.getName() << " HP=" << slime.getHealth() << " Mana=" << slime.getCurrMana() << endl;
-     }
+    //      // Menampilkan status setelah setiap giliran
+    //      cout << "\n-- Status Setelah Giliran --" << endl;
+    //      cout << fighter.getName() << " HP=" << fighter.getHealth() << " Mana=" << fighter.getCurrMana() << endl;
+    //      cout << slime.getName() << " HP=" << slime.getHealth() << " Mana=" << slime.getCurrMana() << endl;
+    //  }
  
-     cout << "\n-- Pertarungan Selesai --" << endl;
-     if (fighter.getHealth() > 0) {
-         cout << fighter.getName() << " memenangkan pertarungan!" << endl;
-     } else {
-         cout << slime.getName() << " memenangkan pertarungan!" << endl;
-     }
- 
-     return 0;
+    //  cout << "\n-- Pertarungan Selesai --" << endl;
+    //  if (fighter.getHealth() > 0) {
+    //      cout << fighter.getName() << " memenangkan pertarungan!" << endl;
+    //  } else {
+    //      cout << slime.getName() << " memenangkan pertarungan!" << endl;
+    //  }
+    Fighter fighter("SiPetarung");
+    // Slime slime(5);
+    // slime.useSkill(&slime.getSkills().front(), fighter);
+    // cout<< " ========================" << endl;
+    // for (int i = 0; i < fighter.getActiveEffects().size(); i++)
+    // {
+    //     fighter.getActiveEffects()[i]->displayEffect();
+    // }
+    
+    // cout<< " ========================" << endl;
+    // fighter.getActiveEffects()[0]->apply(fighter, slime);
+    // for (int i = 0; i < fighter.getActiveEffects().size(); i++)
+    // {
+    //     fighter.getActiveEffects()[i]->displayEffect();
+    // }
+    
+    // cout<< " ========================" << endl;
+    // fighter.getActiveEffects()[0]->apply(fighter, slime);
+    // for (int i = 0; i < fighter.getActiveEffects().size(); i++)
+    // {
+    //     fighter.getActiveEffects()[i]->displayEffect();
+    // }
+    // cout<< " ========================" << endl;
+    // fighter.getActiveEffects()[0]->remove(fighter);
+    // for (int i = 0; i < fighter.getActiveEffects().size(); i++)
+    // {
+    //     fighter.getActiveEffects()[i]->displayEffect();
+    // }
+
+    string dungeonClass = "babi";
+    Chamber chamber(fighter, dungeonClass, false);
+    chamber.startChamber();
+
+
+    return 0;
  }
