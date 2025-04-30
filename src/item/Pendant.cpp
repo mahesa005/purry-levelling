@@ -1,9 +1,11 @@
 #include "../../include/item/Pendant.hpp"
 
-Pendant::Pendant(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &inputEffects)
-    : Item(itemID, itemName, "Pendant", rarity, baseStat, false)
+Pendant::Pendant(std::string itemID, std::string itemName, std::string rarity, double baseStat, std::vector<Effect *> effects)
+    : Item(itemID, itemName, "Pendant", rarity, baseStat, false, effects)
 {
-   initializeEffects(inputEffects);
+}
+Pendant::~Pendant()
+{
 }
 
 double Pendant::getScaledStat() const
@@ -24,23 +26,30 @@ double Pendant::getScaledStat() const
    return baseStat * multiplier;
 }
 
-void Pendant::display() const
+void Pendant::displayItem() const
 {
    std::cout << "Pendant: " << itemName << " (Passive Effects)" << std::endl;
 }
 
 void Pendant::useItem(Unit &unit)
 {
-   for (const auto &effect : effects)
+   for (auto effect : getEffects())
    {
-      effect->apply(unit, unit);
+      if (effect)
+         effect->apply(unit, unit);
    }
 }
 
 void Pendant::unuseItem(Unit &unit)
 {
-   for (const auto &effect : effects)
+   for (auto effect : getEffects())
    {
-      effect->remove(unit, unit);
+      if (effect)
+         effect->remove(unit, unit);
    }
+}
+
+std::unique_ptr<Item> Pendant::clone() const
+{
+   return std::make_unique<Pendant>(*this);
 }

@@ -23,6 +23,7 @@
 using namespace std;
 
 #include "../include/shop/Shop.hpp" // Pastikan ada Shop.hpp
+#include "../include/shop/ShopItem.hpp"
 #include "../include/item/weapon.hpp"
 #include "../include/item/armor.hpp"
 #include "../include/item/potion.hpp"
@@ -74,73 +75,155 @@ using namespace std;
 
 int main()
 {
-    Assassin assassin("Shadow");
+    Necromancer necromancer("Shadow");
 
     // Cetak kondisi awal
     std::cout << "=== Kondisi Awal ===\n";
-    std::cout << assassin.getName()
-              << ": HP=" << assassin.getHealth()
-              << " ATK=" << assassin.getAtkDmg()
-              << " DEF=" << assassin.getDefense() << "\n";
+    std::cout << necromancer.getName()
+              << ": HP=" << necromancer.getHealth()
+              << " ATK=" << necromancer.getAtkDmg()
+              << " DEF=" << necromancer.getDefense() << "\n";
 
     // Buat item
-    std::vector<std::string> weaponEffects = {"Critical_Strike"};
-    auto excalibur = std::make_unique<Weapon>("EXC", "Excalibur", "S", 500, weaponEffects);
+    Effect *babi = new acidicCorosion();
 
-    std::vector<std::string> armorEffects = {"Damage_Reduction", "Reflect"};
-    auto dragonArmor = std::make_unique<Armor>("DRA", "Dragon Armor", "A", 200, armorEffects);
+    Effect *keos = new healByStrength();
+    std::vector<Effect *> effectss = {babi, keos};
+    std::vector<Effect *> effects = {keos};
 
-    auto fireArmor = std::make_unique<Armor>("FRI", "Fire Armor", "A", 200, armorEffects);
+    Potion manaPotion("MNP", "Mana Potion", "C", 0, effects);
 
-    auto footArmor = std::make_unique<Armor>("FOT", "Foot Armor", "A", 200, armorEffects);
+    Weapon excalibur("EXC", "Excalibur", "S", 500, effectss);
+    for (auto effect : excalibur.getEffects())
+    {
+        effect->displayEffect();
+    }
+    for (auto effect : manaPotion.getEffects())
+    {
+        effect->displayEffect();
+    }
 
-    std::vector<std::string> pendantEffects = {"Health_Regeneration"};
-    auto phoenixPendant = std::make_unique<Pendant>("PHP", "Phoenix Pendant", "B", 0, pendantEffects);
+    Necromancer dummy("dummy");
+    dummy.setHealth(1000000);
+    dummy.displayInfo();
+
+    cout << "============useitem==================" << endl;
+    excalibur.useItem(necromancer, dummy);
+    cout << "====================================" << endl;
+    manaPotion.useItem(necromancer);
+    cout << "===========================================" << endl;
+
+    necromancer.attack(dummy);
+
+    dummy.displayInfo();
+
+    // auto dragonArmor = std::make_unique<Item>("DRA", "Dragon Armor", "A", 200, effects);
+
+    // auto fireArmor = std::make_unique<Armor>("FRI", "Fire Armor", "A", 200, effects);
+
+    // auto footArmor = std::make_unique<Armor>("FOT", "Foot Armor", "A", 200, effects);
+
+    // std::vector<std::string> pendantEffects = {"Health_Regeneration"};
+    // auto phoenixPendant = std::make_unique<Pendant>("PHP", "Phoenix Pendant", "B", 0, pendantEffects);
 
     // Buat Equipment dan pasang ke Assassin
     Equipment equipment;
 
-    std::cout << "\n=== Equip Item ===\n";
-    equipment.equipItem("WEAPON", std::move(excalibur), assassin);
-    equipment.equipItem("ARMOR_BODY", std::move(dragonArmor), assassin);
-    equipment.equipItem("PENDANT", std::move(phoenixPendant), assassin);
-    equipment.equipItem("ARMOR_FOOT", std::move(footArmor), assassin);
-    equipment.equipItem("ARMOR_HEAD", std::move(fireArmor), assassin);
+    // std::cout << "\n=== Equip Item ===\n";
+    // equipment.equipItem("ARMOR_BODY", std::move(dragonArmor), necromancer);
+    // equipment.equipItem("PENDANT", std::move(phoenixPendant), necromancer);
+    // equipment.equipItem("ARMOR_FOOT", std::move(footArmor), necromancer);
+    // equipment.equipItem("ARMOR_HEAD", std::move(fireArmor), necromancer);
 
-    // Tampilkan setelah dipasang
-    std::cout << "\nSetelah equip:\n";
-    std::cout << assassin.getName()
-              << ": HP=" << assassin.getHealth()
-              << " ATK=" << assassin.getAtkDmg()
-              << " DEF=" << assassin.getDefense() << "\n";
+    // // Tampilkan setelah dipasang
+    // std::cout << "\nSetelah equip:\n";
+    // std::cout << necromancer.getName()
+    //           << ": HP=" << necromancer.getHealth()
+    //           << " ATK=" << necromancer.getAtkDmg()
+    //           << " DEF=" << necromancer.getDefense() << "\n";
 
-    std::cout << "\n=== Display Equipment ===\n";
-    equipment.display();
+    // std::cout << "\n=== Display Equipment ===\n";
+    // equipment.display();
 
-    Berserker targetBerserker("TargetDummyBerserker");
-    targetBerserker.setHealth(2500);  // Set a custom health value for the target Berserker
+    // Berserker targetBerserker("TargetDummyBerserker");
+    // targetBerserker.setHealth(2500); // Set a custom health value for the target Berserker
 
-    targetBerserker.setHealth(10000);
-    assassin.attack(targetBerserker);
-    targetBerserker.displayInfo();
+    // targetBerserker.setHealth(10000);
+    // necromancer.attack(targetBerserker);
+    // targetBerserker.displayInfo();
 
-    targetBerserker.attack(assassin);
-    assassin.displayInfo();
+    // targetBerserker.attack(necromancer);
+    // necromancer.displayInfo();
 
     // Uji unequip
     std::cout << "\n=== Unequip Weapon ===\n";
-    equipment.unequipItem("WEAPON", assassin);
+    equipment.unequipItem("WEAPON", necromancer);
 
-    std::cout << assassin.getName()
-              << ": HP=" << assassin.getHealth()
-              << " ATK=" << assassin.getAtkDmg()
-              << " DEF=" << assassin.getDefense() << "\n";
+    // std::cout << necromancer.getName()
+    //           << ": HP=" << necromancer.getHealth()
+    //           << " ATK=" << necromancer.getAtkDmg()
+    //           << " DEF=" << necromancer.getDefense() << "\n";
 
     std::cout << "\n=== Display Equipment ===\n";
     equipment.display();
 
-    assassin.attack(targetBerserker);
-    targetBerserker.displayInfo();
+    // necromancer.attack(targetBerserker);
+    // targetBerserker.displayInfo();
+    // Assassin player("Edge");
+    // player.addCharacterGold(10000); // Set uang awal
+
+    // Buat item
+    // std::vector<std::string> weaponEffects = {"Critical_Strike"};
+    // auto excalibur = std::make_unique<Weapon>("EXC", "Excalibur", "S", 500, weaponEffects);
+
+    // std::vector<std::string> armorEffects = {"Damage_Reduction", "Reflect"};
+    // auto dragonArmor = std::make_unique<Armor>("DRA", "Dragon Armor", "A", 200, armorEffects);
+
+    // std::vector<std::string> pendantEffects = {"Health_Regeneration"};
+    // auto phoenixPendant = std::make_unique<Pendant>("PHP", "Phoenix Pendant", "B", 0, pendantEffects);
+
+    // std::vector<std::string> potionEffects = {"Heal"};
+    // auto healingPotion = std::make_unique<Potion>("HP1", "Healing Potion", "D", 0, potionEffects);
+
+    // Buat Shop dan tambahkan stock
+    // Shop shop;
+
+    // shop.addStock("EXC", std::move(excalibur), 1, 50);
+    // shop.addStock("DRA", std::move(dragonArmor), 2, 200);
+    // shop.addStock("PHP", std::move(phoenixPendant), 3, 30);
+    // shop.addStock("HP1", std::move(healingPotion), 5, 20);
+
+    // // Tampilkan stock awal
+    // std::cout << "\n=== Stock Awal Shop ===\n";
+    // shop.displayStock();
+
+    // Player beli item
+    // std::cout << "\n=== Player Membeli Dragon Armor ===\n";
+    // auto boughtItem = shop.buyItem("DRA", player);
+
+    // if (boughtItem)
+    // {
+    //     std::cout << "Item berhasil dibeli!\n";
+    //     // Misalnya langsung equip kalau jenisnya armor
+    //     // equipment.equipItem("ARMOR_BODY", std::move(boughtItem), player);
+    // }
+    // else
+    // {
+    //     std::cout << "Gagal membeli item.\n";
+    // }
+
+    // Tampilkan sisa uang player
+    // std::cout << "\nGold player sekarang: " << player.getCharacterGold() << "\n";
+
+    // // Player jual item kembali (simulasi)
+    // std::cout << "\n=== Player Menjual Kembali Dragon Armor ===\n";
+    // shop.sellItem(std::move(boughtItem), player);
+
+    // std::cout << "\nGold player sekarang: " << player.getCharacterGold() << "\n";
+
+    // // Tampilkan stock akhir
+    // std::cout << "\n=== Stock Akhir Shop ===\n";
+    // shop.displayStock();
 
     // -----------------------------------------------------------------------------------------------------------------------------------------------------------------
     // Assassin assassin("Shadow");
@@ -148,34 +231,30 @@ int main()
     // // Cetak kondisi awal
     // std::cout
     //     << "=== Kondisi Awal ===\n";
-    // std::cout << assassin.getName() << ": HP=" << assassin.getHealth() << " ATK=" << assassin.getAtkDmg() << " DEF=" << assassin.getDefense() << "\n";
+    // std::cout << necromancer.getName() << ": HP=" << necromancer.getHealth() << " ATK=" << necromancer.getAtkDmg() << " DEF=" << necromancer.getDefense() << "\n";
 
     // // Buat item
     // std::vector<std::string> weaponEffects = {"Critical_Strike"};
     // Weapon excalibur("EXC", "Excalibur", "S", 500, weaponEffects);
 
     // std::vector<std::string> armorEffects = {"Damage_Reduction", "Reflect"};
-    // Armor dragonArmor("DRA", "Dragon Armor", "A", 200, armorEffects);
-
-    // // std::vector<std::string> potionEffects = {"Health_Regeneration"};
-    // // Potion manaPotion("MNP", "Mana Potion", "C", 0, potionEffects);
+    // Armor dragonArmor("DRA", "Dragon Armor", "A", 200, armorEffects)
 
     // std::vector<std::string> pendantEffects = {"Health_Regeneration"};
     // Pendant phoenixPendant("PHP", "Phoenix Pendant", "B", 0, pendantEffects);
 
-    // // Gunakan item ke hero
-    // std::cout << "=== Equip Item ===\n";
-    // excalibur.display();
-    // excalibur.useItem(assassin);
+    // Gunakan item ke hero
+    // std::cout
+    //     << "=== Equip Item ===\n";
+    // excalibur->displayItem();
+    // // excalibur.useItem(necromancer);
+    // // dragonArmor.useItem(necromancer);
 
-    // dragonArmor.display();
-    // dragonArmor.useItem(assassin);
+    // phoenixPendant->displayItem();
+    // phoenixPendant.useItem(necromancer);
 
-    // phoenixPendant.display();
-    // phoenixPendant.useItem(assassin);
-
-    // std::cout << "\nSetelah equip:\n";
-    // std::cout << assassin.getName() << ": HP=" << assassin.getHealth() << " ATK=" << assassin.getAtkDmg() << " DEF=" << assassin.getDefense() << "\n\n";
+    std::cout << "\nSetelah equip:\n";
+    std::cout << necromancer.getName() << ": HP=" << necromancer.getHealth() << " ATK=" << necromancer.getAtkDmg() << " DEF=" << necromancer.getDefense() << "\n\n";
 
     // testShop(assassin);
 

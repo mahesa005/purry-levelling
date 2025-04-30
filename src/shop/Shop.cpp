@@ -1,102 +1,61 @@
 // #include "../../include/shop/Shop.hpp"
+// #include "../../include/item/Armor.hpp"
+// #include "../../include/item/Weapon.hpp"
+// #include "../../include/item/Pendant.hpp"
+// #include "../../include/item/Potion.hpp"
 
-// template <typename T>
-// Shop<T>::Shop()
+// Shop::Shop()
 // {
-//    restock(); // Inisialisasi apapun yang perlu di sini
 // }
 
-// template <typename T>
-// Shop<T>::~Shop()
+// void Shop::restock()
 // {
-//    for (auto &pair : stock)
-//    {
-//       for (Item *item : pair.second)
-//       {
-//          delete item;
-//       }
-//    }
+//    // buat penggabungan
 // }
 
-// template <typename T>
-// void Shop<T>::addStock(const std::string &itemID, std::unique_ptr<Item> item)
+// void Shop::displayStock()
 // {
-//    stock[itemID].push_back(std::move(item));
+//    // std::cout << "===== Shop Stock =====\n";
+//    // for (const auto &[itemID, entry] : stock)
+//    // {
+//    //    std::cout << "Item ID: " << itemID << "\n";
+//    //    entry.item->display(); // asumsi item punya method display()
+//    //    std::cout << "Base Price: " << entry.basePrice << "\n";
+//    //    std::cout << "Buy Price: " << entry.item->getBuyPrice(entry.basePrice) << "\n";
+//    //    std::cout << "Stock: " << entry.stockAmount << "\n\n";
+//    // }
 // }
 
-// template <typename T>
-// void Shop<T>::restock()
+// void Shop::addStock()
 // {
-//    // Kosongkan stok sebelum restock
-//    stock.clear();
-//    // Tambahkan item ke stock
 // }
 
-// // Display stock
-// template <typename T>
-// void Shop<T>::displayStock()
+// std::unique_ptr<Item> Shop::buyItem(std::string_view itemID, Character &character)
 // {
-//    std::cout << "Shop Stock:\n";
-//    for (const auto &pair : stock)
-//    {
-//       std::cout << "Item Name: " << pair.first << "\n";
-//       std::cout << "Quantity: " << pair.second.size() << "\n";
-//    }
 // }
 
-// // Buying item
-// template <typename T>
-// std::unique_ptr<Item> Shop<T>::buyItem(std::string_view itemID, double &playerGold)
+// void Shop::sellItem(std::unique_ptr<Item> item, Character &character)
 // {
-//    auto it = stock.find(std::string(itemID));
-//    if (it == stock.end() || it->second.empty())
-//    {
-//       std::cout << "Item not available!\n";
-//       return nullptr;
-//    }
+//    //    if (!item)
+//    //    {
+//    //       std::cout << "Item kosong!\n";
+//    //       return;
+//    //    }
 
-//    Item *item = it->second.back();
-//    double price = item->getBuyPrice(basePrice);
-//    if (playerGold < price)
-//    {
-//       std::cout << "Not enough gold!\n";
-//       return nullptr;
-//    }
-
-//    playerGold -= price;
-//    it->second.pop_back();
-
-//    std::cout << "Bought item: " << item->getItemName() << " for " << price << " gold.\n";
-
-//    return std::unique_ptr<Item>(item);
+//    //    double sellPrice = item->getSellPrice(basePrice);
+//    //    character.addCharacterGold(sellPrice);
+//    //    std::cout << "Item sold for " << sellPrice << " gold.\n";
+//    //    std::string itemID = item->getItemID();
+//    //    if (stock.count(itemID))
+//    //    {
+//    //       stock[itemID].stockAmount++;
+//    //    }
 // }
 
-// // Selling item
-// template <typename T>
-// void Shop<T>::sellItem(std::unique_ptr<Item> item, double &playerGold)
-// {
-//    if (!item)
-//    {
-//       std::cout << "Invalid item.\n";
-//       return;
-//    }
-
-//    double sellPrice = item->getSellPrice(basePrice);
-//    playerGold += sellPrice;
-
-//    stock[item->getItemName()].push_back(item.release());
-
-//    std::cout << "Sold item for " << sellPrice << " gold.\n";
-// }
-
-// // Explicit template instantiation (wajib kalau pisah .cpp & .hpp)
-// template class Shop<int>;
-
-// // Misalnya mau Shop<int>, nanti bisa ganti sesuai penggunaan
-// // // #<Item Name> <Item Rarity> <Base Price> <Stock>
-// // // Excalibur S 5000 1
-// // // Dragon_Armor A 3000 2
-// // // Mana_Potion C 500 10
-// // // Phoenix_Pendant B 2000 3
-// // // Healing_Potion D 300 15
-// // // Iron_Sword E 150 5
+// // // // #<Item Name> <Item Rarity> <Base Price> <Stock>
+// // // // Excalibur S 5000 1
+// // // // Dragon_Armor A 3000 2
+// // // // Mana_Potion C 500 10
+// // // // Phoenix_Pendant B 2000 3
+// // // // Healing_Potion D 300 15
+// // // // Iron_Sword E 150 5

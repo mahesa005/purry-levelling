@@ -15,11 +15,14 @@ std::string_view toString(ArmorType armorType) noexcept
    }
 }
 
-Armor::Armor(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &inputEffects)
-    : Item(itemID, itemName, "Armor", rarity, baseStat, false)
+Armor::Armor(std::string itemID, std::string itemName, std::string rarity, double baseStat, std::vector<Effect *> effects)
+    : Item(itemID, itemName, "Armor", rarity, baseStat, false, effects)
 {
    defense = static_cast<int>(baseStat);
-   initializeEffects(inputEffects);
+}
+
+Armor::~Armor()
+{
 }
 
 string Armor::getArmorType() const
@@ -56,7 +59,7 @@ double Armor::getScaledStat() const
    return baseStat * multiplier;
 }
 
-void Armor::display() const
+void Armor::displayItem() const
 {
    std::cout << "Armor: " << itemName << " (Defense: " << getScaledStat() << ")" << std::endl;
 }
@@ -64,16 +67,22 @@ void Armor::display() const
 void Armor::useItem(Unit &unit)
 {
    unit.setDefense(unit.getDefense() + static_cast<int>(getScaledStat()));
-   for (const auto &effect : effects)
+   for (auto effect : getEffects())
    {
-      effect->apply(unit, unit);
+      if (effect)
+         effect->apply(unit, unit);
    }
 }
 void Armor::unuseItem(Unit &unit)
 {
    unit.setDefense(unit.getDefense() - static_cast<int>(getScaledStat()));
-   for (const auto &effect : effects)
+   for (auto effect : getEffects())
    {
-      effect->remove(unit, unit);
+      if (effect)
+         effect->remove(unit, unit);
    }
+}
+std::unique_ptr<Item> Armor::clone() const
+{
+   return std::make_unique<Armor>(*this);
 }

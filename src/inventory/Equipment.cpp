@@ -29,7 +29,6 @@ void Equipment::equipItem(const std::string &slot, std::unique_ptr<Item> item, U
    }
    // Tambahkan efek item baru ke unit
    item->useItem(unit);
-
    // Ganti item lama
    slots[slot] = std::move(item);
 }
@@ -43,6 +42,7 @@ void Equipment::unequipItem(const std::string &slot, Unit &unit)
       it->second.reset();          // hapus item dari map (unique_ptr)
       std::cout << "Unequipped " << slot << std::endl;
    }
+   // belum masuk ke invent
    else
    {
       std::cout << "No item equipped in slot: " << slot << std::endl;

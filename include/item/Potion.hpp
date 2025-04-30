@@ -11,10 +11,15 @@ protected:
    int damageBonus;
 
 public:
-   Potion(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &effectNames);
-   void display() const override;
+   Potion(std::string itemID, std::string itemName, std::string rarity, double baseStat, std::vector<Effect *> effects);
+   ~Potion();
+   void displayItem() const override;
    void useItem(Unit &unit) override;
    double getScaledStat() const override;
-};
+   virtual void unuseItem(Unit &unit);
+   std::unique_ptr<Item> clone() const override;
+}
+
+;
 
 #endif

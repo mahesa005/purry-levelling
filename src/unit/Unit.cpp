@@ -258,7 +258,7 @@ void Unit::addLevel(int addedLevel)
 void Unit::takeDamage(int damage)
 {
     int finalDamage = std::max(damage - defense, 0);
-    health = std::max(health - damage, 0);
+    health = std::max(health - finalDamage, 0);
 }
 
 void Unit::heal()

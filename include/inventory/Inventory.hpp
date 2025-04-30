@@ -18,7 +18,6 @@
 // constexpr int COLS = 8;
 // constexpr int MAX_STACK = 64;
 
-
 // struct BackpackSlot
 // {
 //    std::unique_ptr<Item> item;
