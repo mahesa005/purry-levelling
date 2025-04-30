@@ -70,14 +70,14 @@ healByStrength::~healByStrength() {}
 
 void healByStrength::apply(Unit &target, Unit &source)
 {
-    int healAmount = target.getStrength();
-    int newHealth = target.getHealth() + healAmount;
-    if (newHealth > target.getMaxHealth())
+    int healAmount = source.getStrength();
+    int newHealth = source.getHealth() + healAmount;
+    if (newHealth > source.getMaxHealth())
     {
-        newHealth = target.getMaxHealth();
+        newHealth = source.getMaxHealth();
     }
-    target.setHealth(newHealth);
-    cout << "[Effect] " << name << " applied: +" << healAmount << " HP to " << target.getName() << endl;
+    source.setHealth(newHealth);
+    cout << "[Effect] " << name << " applied: +" << healAmount << " HP to " << source.getName() << endl;
 }
 
 void healByStrength::remove(Unit &target, Unit &source)
@@ -137,12 +137,22 @@ acidicCorosion::acidicCorosion() : Effect("Acidic Corrosion", "Slime sprays conc
 acidicCorosion::~acidicCorosion() {}
 void acidicCorosion::apply(Unit &target, Unit &source)
 {
-    if (remainingDuration == this->duration)
+    if (remainingDuration == 3)
     {
-        //target.addActiveEffect(this);
+        // Cek apakah objek ini masih valid
+        if (this != nullptr)
+        {
+            target.addActiveEffect(this);
+        }
+        else
+        {
+            std::cout << "Effect is not valid!" << std::endl;
+            return; // Hindari memasukkan pointer yang tidak valid
+        }
     }
+
     target.setHealth(target.getHealth() - source.getAtkDmg());
-    cout << "[Effect] " << name << " applied: -" << source.getAtkDmg() << " HP to " << target.getName() << endl;
+    std::cout << "[Effect] " << name << " applied: -" << source.getAtkDmg() << " HP to " << target.getName() << std::endl;
     remainingDuration -= 1;
 }
 void acidicCorosion::remove(Unit &target, Unit &source)
@@ -156,7 +166,7 @@ void sneakyStab::apply(Unit &target, Unit &source)
 {
     if (remainingDuration == this->duration)
     {
-        //target.addActiveEffect(this);
+        target.addActiveEffect(this);
     }
     target.setHealth(target.getHealth() - (source.getAtkDmg() * 2));
     cout << "[Effect] " << name << " applied: -" << source.getAtkDmg() * 2 << " HP to " << target.getName() << endl;
@@ -176,7 +186,7 @@ void boneShard::apply(Unit &target, Unit &source)
 {
     if (remainingDuration == this->duration)
     {
-        //target.addActiveEffect(this);
+        target.addActiveEffect(this);
     }
     else if (remainingDuration == 1)
     {
@@ -222,7 +232,7 @@ void soulSiphon::apply(Unit &target, Unit &source)
     if (remainingDuration == this->duration)
     {
 
-        //target.addActiveEffect(this);
+        target.addActiveEffect(this);
     }
     target.takeDamage(100);
     source.setHealth(std::min(source.getHealth() + 30, source.getMaxHealth()));
@@ -245,7 +255,7 @@ void infernalCurse::apply(Unit &target, Unit &source)
         target.setAtkDmg(std::max(0, target.getAtkDmg() - 200));
         cout << "[Effect] " << name << " applied: -" << 200 << " ATK to " << target.getName() << endl;
         remainingDuration -= 1;
-        //target.addActiveEffect(this);
+        target.addActiveEffect(this);
     }
     else
     {
@@ -268,7 +278,7 @@ void witheringTouch::apply(Unit &target, Unit &source)
 {
     if (remainingDuration == this->duration)
     {
-        //target.addActiveEffect(this);
+        target.addActiveEffect(this);
     }
     target.setCurrMana(std::max(0, target.getCurrMana() - 20));
     target.takeDamage(150);

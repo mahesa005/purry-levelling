@@ -17,7 +17,7 @@ Skill::~Skill()
     }
 }
 
-Skill::Skill(const Skill &other)
+Skill::Skill(const Skill& other)
     : name(other.name),
       manaCost(other.manaCost),
       masteryCost(other.masteryCost),
@@ -25,8 +25,7 @@ Skill::Skill(const Skill &other)
       effectChance(other.effectChance),
       effect(nullptr)
 {
-    if (other.effect != nullptr)
-    {
+    if (other.effect != nullptr) {
         effect = other.effect->clone();
     }
 }

@@ -61,15 +61,16 @@ void Assassin::takeDamage(int damage) {
 }
 
 void Assassin::attack(Unit& target) {
+    int damage = calculateBaseDamage();
     float roll = randomFloat01();                 // rng [0.0, 1.0)
     if (roll < criticalChance) {            // criticalChance range = 0.0–1.0
-        target.takeDamage(atkDamage * criticalMultiplier); // Critical hit
+        target.takeDamage(damage * criticalMultiplier); // Critical hit
         std::cout << getName() << " landed a critical hit!" << std::endl;
-        std::cout << "Critical damage: " << atkDamage * criticalMultiplier << std::endl;
+        std::cout << "Critical damage: " << damage * criticalMultiplier << std::endl;
     } else {
         std::cout << getName() << " attacks " << target.getName() << " for " 
-                  << atkDamage << " damage!" << std::endl;
-        target.takeDamage(atkDamage); // Normal hit
+                  << damage << " damage!" << std::endl;
+        target.takeDamage(damage); // Normal hit
     }
 }
 

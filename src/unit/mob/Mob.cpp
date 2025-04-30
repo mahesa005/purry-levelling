@@ -103,11 +103,6 @@ void Mob::turn(Unit& target) {
 }
 
 void Mob::levelUp(int newLevel) {
-    if (newLevel > 100) {
-        std::cout << name << " cannot level up beyond level 100!" << std::endl;
-        return; // Prevent leveling up if level exceeds 100
-    }
-
     // Set new level
     level = newLevel;
 
@@ -204,10 +199,10 @@ Slime::Slime(int level)
         300,                // curr_mana
         350,                // max_mana
         30,                 // mana_rgn
-        120,                // atk_damage
-        50,                 // strength
-        200,                // agility
-        40,                 // intelligence
+        60,                // atk_damage
+        10,                 // strength
+        60,                // agility
+        30,                 // intelligence
         100,                // ExpDrop
         0.2f                // skillProbability
 
@@ -241,10 +236,10 @@ Goblin::Goblin(int level)
         150,                // curr_mana
         200,                // max_mana
         15,                 // mana_rgn
-        200,                // atk_damage
-        200,                // strength
-        80,                 // agility
-        50,                 // intelligence
+        70,                // atk_damage
+        40,                // strength
+        20,                 // agility
+        10,                 // intelligence
         150,                // ExpDrop
         0.2f                // skillProbability
 
@@ -274,10 +269,10 @@ Skeleton::Skeleton(int level)
         250,                // curr_mana
         300,                // max_mana
         20,                 // mana_rgn
-        130,                // atk_damage
-        40,                 // strength
-        80,                 // agility
-        200,                // intelligence
+        80,                // atk_damage
+        30,                 // strength
+        10,                 // agility
+        60,                // intelligence
         120,                // ExpDrop
         0.25f               // skillProbability
 
@@ -307,10 +302,10 @@ Orc::Orc(int level)
         100,                // curr_mana
         150,                // max_mana
         10,                 // mana_rgn
-        170,                // atk_damage
-        120,                // strength
-        50,                 // agility
-        40,                 // intelligence
+        65,                // atk_damage
+        40,                // strength
+        20,                 // agility
+        30,                 // intelligence
         200,                // ExpDrop
         0.15f               // skillProbability
 

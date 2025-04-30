@@ -44,6 +44,7 @@ Necromancer::Necromancer(std::string name)
         1.0,
         lifeSteal 
     )); 
+    std::cout << "New Necromancer: " << name << " has been born!" << std::endl;
 }
 
 Necromancer::~Necromancer() {}
@@ -77,20 +78,21 @@ void Necromancer::resetSummon() { // reset summon
 
 
 void Necromancer::attack(Unit& target) {
+    int damage = calculateBaseDamage();
     if (!summon) {
         float chance = randomFloat01(); // rng [0.0, 1.0)
         if (chance < summonChance) {
             summon = true; // Summon a minion
-            summonMinion(intelligence, summonDuration, atkDamage);
-            target.takeDamage(atkDamage); // Call the base class attack method
+            summonMinion(intelligence, summonDuration, damage);
+            target.takeDamage(damage); // Call the base class attack method
             std::cout << getName() << " attacks "  // attack as normal
                       << target.getName() << " for " 
-                      << atkDamage << " damage\n";
+                      << damage << " damage\n";
         } else {
             std::cout << getName() << " attacks " 
                       << target.getName() << " for " 
-                      << atkDamage << " damage\n";
-            target.takeDamage(atkDamage); // Call the base class attack method
+                      << damage << " damage\n";
+            target.takeDamage(damage); // Call the base class attack method
         }
     }
     else if (summon) {
@@ -113,7 +115,7 @@ void Necromancer::attack(Unit& target) {
             }            
         std::cout << getName() << " attacks " 
                   << target.getName() << " for " 
-                  << atkDamage << " damage\n";
+                  << damage << " damage\n";
         }   
     }
 
@@ -130,6 +132,9 @@ void Necromancer::levelUp() {
     mastery += 3;
     if (level % 5 == 0) {
         summonChance += 0.05; // Increase summon chance by 5% every 5 levels
+    }
+    if (level % 7 == 0) {
+        summonDuration += 1; // Increase summon duration by 1 turn every 7 levels
     }
     increaseExpCapacity(); // increase exp cap for every level up
 }

@@ -117,7 +117,7 @@ void Character::useSkill(const Skill* skill, Unit& target) {
 
 void Character::attack(Unit& target) {
     std::cout << name << " attacks " << target.getName() << std::endl;
-    target.takeDamage(atkDamage);
+    Unit::attack(target); // Call the base class attack method
 }
 
 void Character::reset() {
@@ -130,5 +130,4 @@ void Character::displayInfo() const {
     std::cout << "Experience: " << exp << " / " << expCapacity << std::endl;
     std::cout << "Mastery: " << mastery << std::endl;
     std::cout << "Gold: " << gold << std::endl;
-    std::cout << "----------------------------------------" << std::endl;
 }

@@ -48,6 +48,8 @@ Berserker::Berserker(std::string name)
                 berserkerRageEffect  // ← fixed
             )
         );
+        // quip
+        std::cout << "New Berserker: " << name << " has been born!" << std::endl;
     }
 
 Berserker::~Berserker() {}
@@ -61,9 +63,15 @@ float Berserker::getRageMultiplier() {
 }
 
 void Berserker::attack(Unit& target) {
-    target.takeDamage(atkDamage);
+    int damage = calculateBaseDamage();
+    target.takeDamage(damage);
     rageMultiplier += 0.1; // Increase rage multiplier after each attack
+    std::cout << getName() << " attacks " 
+              << target.getName() << " for " 
+              << damage * currentRageMultiplier << " damage\n";
+    std::cout << "Increased Rage Multiplier: " << rageMultiplier << std::endl;
 }
+
 
 void Berserker::levelUp() {
     level += 1;
@@ -76,6 +84,10 @@ void Berserker::levelUp() {
     agility += 3;
     intelligence += 1;
     mastery += 3;
+    rageMultiplier += 0.05; // Increase rage multiplier by 5% each level
+    if (level % 5 == 0) {
+        rageMultiplier += 0.1; // Increase rage multiplier by 10% every 5 levels
+    }
     increaseExpCapacity(); // increase exp cap for every level up
 }
 

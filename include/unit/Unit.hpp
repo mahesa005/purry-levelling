@@ -124,6 +124,9 @@ public:
 
     // display stats and attributes
     void virtual displayInfo() const;
+
+    // calculate baseDamage
+    int virtual calculateBaseDamage();
 };
 
 #endif

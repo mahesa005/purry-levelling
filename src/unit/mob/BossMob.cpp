@@ -33,10 +33,10 @@ Ogre::Ogre(int level)
         300,                // curr_mana
         350,                // max_mana
         15,                 // mana_rgn
-        350,                // atk_damage
-        450,                // strength
-        150,                // agility
-        50,                 // intelligence
+        150,                // atk_damage
+        50,                // strength
+        20,                // agility
+        20,                 // intelligence
         300,                // ExpDrop
         0.3f                // skillProbability
 
@@ -66,10 +66,10 @@ DarkKnight::DarkKnight(int level)
         350,                // curr_mana
         450,                // max_mana
         25,                 // mana_rgn
-        220,                // atk_damage
-        300,                // strength
-        120,                // agility
-        90,                 // intelligence
+        120,                // atk_damage
+        40,                // strength
+        10,                // agility
+        50,                 // intelligence
         350,                // ExpDrop
         0.35f               // skillProbability
 
@@ -101,10 +101,10 @@ DemonLord::DemonLord(int level)
         400,                // curr_mana
         500,                // max_mana
         30,                 // mana_rgn
-        250,                // atk_damage
-        400,                // strength
-        150,                // agility
-        120,                // intelligence
+        130,                // atk_damage
+        70,                // strength
+        20,                // agility
+        30,                // intelligence
         400,                // ExpDrop
         0.15f               // skillProbability
 
@@ -135,10 +135,10 @@ Lich::Lich(int level)
         800,                // curr_mana
         1000,               // max_mana
         50,                 // mana_rgn
-        200,                // atk_damage
-        80,                 // strength
-        90,                 // agility
-        250,                // intelligence
+        110,                // atk_damage
+        10,                 // strength
+        20,                 // agility
+        70,                // intelligence
         300,                // ExpDrop
         0.2f                // skillProbability
 

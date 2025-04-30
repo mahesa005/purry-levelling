@@ -181,8 +181,16 @@ const Effect* Unit::getEffect(Effect* effect) {
     throw std::out_of_range("Effect not found");
 }
 
-void Unit::addActiveEffect(Effect* effect) {
+void Unit::addActiveEffect(Effect *effect)
+{
+    if (effect != nullptr)
+    {
         activeEffects.push_back(effect);
+    }
+    else
+    {
+        std::cout << "Attempt to add a null effect!" << std::endl;
+    }
 }
 
 void Unit::removeActiveEffect(Effect* effect) {
@@ -196,8 +204,9 @@ void Unit::removeActiveEffect(Effect* effect) {
 }
 
 void Unit::attack(Unit& target) {
-    std::cout << name << " attacks " << target.getName() << " for " << atkDamage << " damage!" << std::endl;
-    target.takeDamage(atkDamage);
+    int damage = calculateBaseDamage();
+    std::cout << name << " attacks " << target.getName() << " for " << damage << " damage!" << std::endl;
+    target.takeDamage(damage);
 }
 
 
@@ -214,10 +223,15 @@ void Unit::addLevel(int addedLevel) {
     level += addedLevel;
 }
 
-// Take damage function
 void Unit::takeDamage(int damage) {
-    int finalDamage = std::max(damage - defense, 0);
-    health = std::max(health - damage, 0);
+    // calculate final damage, make sure it's > 0
+    int finalDamage = std::max(damage - defense, 0);  
+    
+    // Decrement HP with finalDamage
+    health = std::max(health - finalDamage, 0); //make sure health isn't negative
+    
+    // armor degradation
+    defense = std::max(defense - damage / 10, 0); 
 }
 
 void Unit::heal() {
@@ -267,7 +281,6 @@ int Unit::getDefense() const {
     return defense;
 }
 void Unit::displayInfo() const {
-    std::cout << "----------------------------------------" << std::endl;
     std::cout << "Name: " << name << std::endl;
     std::cout << "Health: " << health << " / " << maxHealth << std::endl;
     std::cout << "Level: " << level << std::endl;
@@ -288,5 +301,10 @@ void Unit::displayInfo() const {
     for (const auto& effect : activeEffects) {
         std::cout << "  - " << effect->getName() << std::endl;
     }
-    std::cout << "----------------------------------------" << std::endl;
+}
+
+int Unit::calculateBaseDamage() {
+    double damage = atkDamage * (1 + strength / 100.0) * (1 + agility / 100.0) * (1 + intelligence / 100.0);
+    std::cout << "Base damage calculated: " << damage << std::endl;
+    return static_cast<int>(damage); 
 }

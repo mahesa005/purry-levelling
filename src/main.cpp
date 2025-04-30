@@ -121,6 +121,13 @@ using namespace std;
 //             cout << "\n--- Mob " << (i + 1) << " ---" << endl;
 //             mobs[i]->displayMob();
 //         }
+//         // cout << "\n-- Status Awal Mob --\n";
+//         // slime.addActiveEffect(new acidicCorosion());
+//         // vector<Effect*> activeEffects = slime.getActiveEffects();
+
+//         // for (size_t i = 0; i < activeEffects.size(); i++) {
+//         //     activeEffects[i]->displayEffect();
+//         // }
     
 //         // Tes penggunaan skill oleh setiap Mob
 //         cout << "\n-- Mob Menggunakan Skill --\n";
