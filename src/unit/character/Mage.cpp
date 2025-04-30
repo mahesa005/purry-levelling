@@ -29,6 +29,7 @@ Mage::Mage(std::string name)
           magicDamage// ← fixed
       )
   );
+  std::cout << "New Mage: " << name << " has been born!" << std::endl;
 }
 
 Mage::~Mage() {}
@@ -42,8 +43,19 @@ int Mage::getExtraMana() {
 }
 
 void Mage::attack(Unit& target) {
-    target.takeDamage(atkDamage); 
+    int damage = calculateBaseDamage();
+    target.takeDamage(damage); 
     currMana = std::min(currMana + extraMana, maxMana);     
+    std::cout << getName() << " attacks " 
+              << target.getName() << " for " 
+              << damage << " damage\n";
+    if (currMana != maxMana) {
+        std::cout << getName() << " gains " 
+                  << extraMana << " mana\n";
+    }
+    else {
+        std::cout << getName() << " is at max mana\n";
+    }
 }
 
 void Mage::levelUp() {
