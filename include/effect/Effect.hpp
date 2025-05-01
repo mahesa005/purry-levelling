@@ -37,6 +37,7 @@ public:
     virtual void apply(Unit &target, Unit &source) = 0;
     virtual void remove(Unit &target) = 0;
     void displayEffect();
+    
 };
 
 /* characters effect */

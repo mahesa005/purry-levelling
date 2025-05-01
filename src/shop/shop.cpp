@@ -7,7 +7,7 @@
 #include "item/Pendant.hpp"
 
 template <typename T>
-Shop<T>::Shop() : stockAmount(0)
+Shop<T>::Shop() : stockAmount(0), basePrice(1.0)
 {
    // Inisialisasi apapun yang perlu di sini
 }
@@ -58,19 +58,19 @@ void Shop<T>::restock()
 
          if (name.find("Sword") != std::string::npos || name.find("Excalibur") != std::string::npos)
          {
-            newItem = new Weapon(name.substr(0, 3), name, rarity, price, {"Damage_Boost"});
+            newItem = new Weapon(name.substr(0, 3), name, rarity, price, std::vector<Effect*>{new brutalStrike()});
          }
          else if (name.find("Armor") != std::string::npos)
          {
-            newItem = new Armor(name.substr(0, 3), name, rarity, price, {"Defense_Boost"});
+            newItem = new Armor(name.substr(0, 3), name, rarity, price, std::vector<Effect*>{new witheringTouch()});
          }
          else if (name.find("Potion") != std::string::npos)
          {
-            newItem = new Potion(name.substr(0, 3), name, rarity, price, {"Health_Regeneration"});
+            newItem = new Potion(name.substr(0, 3), name, rarity, price, std::vector<Effect*>{new healByStrength()});
          }
          else if (name.find("Pendant") != std::string::npos)
          {
-            newItem = new Pendant(name.substr(0, 3), name, rarity, price, {"Magic_Enhancement"});
+            newItem = new Pendant(name.substr(0, 3), name, rarity, price, std::vector<Effect*>{new magicDamagebyIntelligence()});
          }
 
          if (newItem)
@@ -81,6 +81,7 @@ void Shop<T>::restock()
    }
 }
 
+
 // Display stock
 template <typename T>
 void Shop<T>::displayStock()
@@ -90,6 +91,13 @@ void Shop<T>::displayStock()
    {
       std::cout << "Item Name: " << pair.first << "\n";
       std::cout << "Quantity: " << pair.second.size() << "\n";
+      
+      // Show item price if there are items in stock
+      if (!pair.second.empty()) {
+         Item *item = pair.second[0];
+         std::cout << "Price: " << item->getBuyPrice(basePrice) << " gold\n";
+      }
+      std::cout << "\n";
    }
 }
 
@@ -141,19 +149,11 @@ void Shop<T>::sellItem(std::unique_ptr<Item> item, double &playerGold)
 // Explicit template instantiation (wajib kalau pisah .cpp & .hpp)
 template class Shop<int>;
 
-// Misalnya mau Shop<int>, nanti bisa ganti sesuai penggunaan
-// // #<Item Name> <Item Rarity> <Base Price> <Stock>
-// // Excalibur S 5000 1
-// // Dragon_Armor A 3000 2
-// // Mana_Potion C 500 10
-// // Phoenix_Pendant B 2000 3
-// // Healing_Potion D 300 15
-// // Iron_Sword E 150 5
 template<>
 std::vector<std::pair<std::string, int>> Shop<Item>::exportShopData() const {
    std::vector<std::pair<std::string, int>> data;
    for (const auto& [name, vec] : stock) {
-       data.emplace_back(name, vec.size());
+      data.emplace_back(name, static_cast<int>(vec.size()));
    }
    return data;
 }

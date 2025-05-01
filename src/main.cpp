@@ -26,6 +26,7 @@
 #include <memory>
 #include <limits>
 #include "globals.hpp"
+#include <fstream>
 
 using namespace std;
 using namespace std::chrono_literals;
@@ -44,12 +45,13 @@ void slowPrint(const string& text, int delay = 15) {
     }
 }
 
+// Fungsi untuk menampilkan menu utama permainan
 void tampilkanMenu() {
     cout << "\n========== MENU UTAMA ==========\n";
     cout << "1. Mulai Dungeon\n";
     cout << "2. Lihat Karakter\n";
     cout << "3. Inventory\n";
-    cout << "4. Toko (Shop)\n";
+    cout << "4. Shop\n";
     cout << "5. Simpan Permainan\n";
     cout << "6. Muat Permainan\n";
     cout << "7. Keluar\n";
@@ -67,6 +69,7 @@ void tampilkanHelp() {
     cout << "================================\n\n";
 }
 
+// Fungsi untuk mengambil input validasi menu dari pengguna
 int getValidatedMenuInput() {
     while (true) {
         try {
@@ -100,19 +103,25 @@ bool getYesNoInput(const string& prompt) {
     }
 }
 
+// Fungsi untuk menyimpan permainan
 void prosesSimpan() {
     cout << "> SIMPAN\nMasukkan lokasi berkas state : ";
     string path;
     cin >> path;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     try {
-        if (!filesystem::exists(path)) throw runtime_error("Lokasi berkas tidak valid");
+        if (!filesystem::exists(path)) {
+            throw runtime_error("Lokasi berkas tidak valid");
+        }
         SaveManager::saveState(path);
-        slowPrint("State berhasil disimpan\n", 10);
+        
+        cout << "[INFO] State permainan berhasil disimpan!\n";
     } catch (const exception& e) {
         cerr << "[ERROR] " << e.what() << endl;
     }
 }
 
+// Fungsi untuk memuat permainan awal dari file
 void prosesMuatAwal() {
     while (true) {
         cout << "> MUAT\nMasukkan lokasi folder berkas state : ";
@@ -133,6 +142,7 @@ void prosesMuatAwal() {
     }
 }
 
+// Fungsi untuk mulai dungeon (MASIH DUMMY)
 void mulaiDungeon() {
     slowPrint("[DUNGEON] Persiapan memasuki dungeon...\n", 10);
     slowPrint("[DUNGEON] Menyalakan obor...\n", 20);
@@ -140,23 +150,27 @@ void mulaiDungeon() {
     gameShop.restock();
 }
 
+// Fungsi untuk melihat karakter yang dipilih oleh pemain
 void lihatKarakter() {
     if (playerCharacter) playerCharacter->displayInfo();
     else cout << "[CHARACTER] Belum memilih karakter!\n";
 }
 
+// Fungsi untuk membuka dan menampilkan inventory
 void bukaInventory() {
     slowPrint("[INVENTORY] Menampilkan isi backpack dan equipment...\n", 10);
     playerInventory.displayGrid();
     playerInventory.displayEquipped();
 }
 
+// Fungsi untuk membuka toko dan melakukan transaksi
 void bukaShop() {
     cout << "\n========== TOKO OWCA ==========" << endl;
     gameShop.displayStock();
     playerInventory.displayGrid();
     playerInventory.displayEquipped();
 
+    // Jika pemain ingin membeli item
     if (getYesNoInput("\n[SHOP] Ingin membeli item dari toko? (y/n): ")) {
         while (true) {
             try {
@@ -189,7 +203,7 @@ void bukaShop() {
             }
         }
     }
-
+    // Jika pemain ingin menjual item
     if (getYesNoInput("\n[SHOP] Ingin menjual item? (y/n): ")) {
         playerInventory.displayGrid();
         playerInventory.displayEquipped();
@@ -219,6 +233,7 @@ void bukaShop() {
     }
 }
 
+// Fungsi untuk memilih karakter
 void pilihKarakter() {
     while (true) {
         try {
@@ -246,17 +261,69 @@ void pilihKarakter() {
     }
 }
 
-void inisialisasiDefaultConfig() {
-    itemMasterList.clear();
-    itemMasterList.push_back(make_shared<Weapon>("EXC", "Excalibur", "S", 500, vector<string>{"Critical_Strike"}));
-    itemMasterList.push_back(make_shared<Armor>("DRA", "Dragon_Armor", "A", 200, vector<string>{"Damage_Reduction", "Reflect"}));
-    itemMasterList.push_back(make_shared<Potion>("MNP", "Mana_Potion", "C", 0, vector<string>{"Mana_Regeneration"}));
-    itemMasterList.push_back(make_shared<Pendant>("PHP", "Phoenix_Pendant", "B", 0, vector<string>{"Health_Regeneration"}));
-    for (auto& item : itemMasterList) {
-        if (item->getType() == "Weapon") gameShop.addStock(item->getItemName(), new Weapon(*dynamic_cast<Weapon*>(item.get())));
-        else if (item->getType() == "Armor") gameShop.addStock(item->getItemName(), new Armor(*dynamic_cast<Armor*>(item.get())));
-        else if (item->getType() == "Potion") gameShop.addStock(item->getItemName(), new Potion(*dynamic_cast<Potion*>(item.get())));
-        else if (item->getType() == "Pendant") gameShop.addStock(item->getItemName(), new Pendant(*dynamic_cast<Pendant*>(item.get())));
+// Fungsi untuk inisialisasi file konfigurasi jika belum ada
+void buatDefaultJikaBelumAda(const string& path, const string& content) {
+    if (!filesystem::exists(path)) {
+        ofstream out(path);
+        out << content;
+        out.close();
+    }
+}
+
+void inisialisasiConfig() {
+    filesystem::create_directory("config");
+
+    // Buat file default item.txt jika belum ada
+    buatDefaultJikaBelumAda("config/item.txt", 
+    R"(#<Item ID> <Item Name> <Item Type> <Rarity> <Base Atk> <Effect 1> <Effect 2> <Effect 3>
+    EXC Excalibur Weapon S 500 Critical_Strike - -
+    DRA Dragon_Armor Armor A 200 Damage_Reduction Reflect -
+    MNP Mana_Potion Potion C 0 Mana_Regeneration - -
+    PHP Phoenix_Pendant Pendant B 0 Health_Regeneration - -)");
+
+    // Buat file default shop.txt jika belum ada
+    buatDefaultJikaBelumAda("config/shop.txt", 
+    R"(#<Item Name> <Item Rarity> <Base Price> <Stock>
+    Excalibur S 5000 1
+    Dragon_Armor A 3000 2
+    Mana_Potion C 500 10
+    Phoenix_Pendant B 2000 3
+    Healing_Potion D 300 15
+    Iron_Sword E 150 5)");
+
+    // Buat file default backpack.txt jika belum ada
+    buatDefaultJikaBelumAda("config/backpack.txt", 
+    R"(#<ROW INDEX> <COL INDEX> <ITEM ID> <TOTAL STACK>)");
+
+    // Buat file default equipment.txt jika belum ada
+    buatDefaultJikaBelumAda("config/equipment.txt", 
+    R"(#<SLOT> <ITEM ID>
+    WEAPON -
+    ARMOR_HEAD -
+    ARMOR_BODY -
+    ARMOR_FOOT -
+    PENDANT -)");
+
+    // Buat file default mobloot.txt jika belum ada
+    buatDefaultJikaBelumAda("config/mobloot.txt", 
+    R"(#<Mob> <ITEM ID> <PROBABILITY>)");
+
+    cout << "[INFO] Memeriksa file yang ada...\n";
+    if (!filesystem::exists("config/item.txt")) {
+        cerr << "[ERROR] item.txt tidak ditemukan.\n";
+        return;
+    }
+
+    try {
+        FileLoader::loadItemMaster("config/item.txt", itemMasterList);
+        FileLoader::loadShop("config/shop.txt", gameShop);
+        FileLoader::loadInventory("config/backpack.txt", playerInventory);
+        FileLoader::loadEquipment("config/equipment.txt", playerEquipment);
+        FileLoader::loadMobLoot("config/mobloot.txt", mobLootTable);
+        slowPrint("Game dimulai\n", 10);
+    } catch (const exception& e) {
+        cerr << "[ERROR] " << e.what() << endl;
+        return;
     }
 }
 
@@ -274,9 +341,14 @@ int main() {
     if (getYesNoInput("Apakah Anda ingin memuat state? (y/n): ")) {
         prosesMuatAwal();
     } else {
-        inisialisasiDefaultConfig();
-        pilihKarakter();
-        slowPrint("Misi dimulai!\n", 10);
+        try {
+            inisialisasiConfig(); 
+            pilihKarakter();      
+            slowPrint("Misi dimulai!\n", 10);
+        } catch (const runtime_error& e) {
+            cerr << "[ERROR] " << e.what() << endl;
+            return 1; 
+        }
     }
 
     while (true) {

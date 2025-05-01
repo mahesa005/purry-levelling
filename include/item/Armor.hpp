@@ -2,7 +2,7 @@
 #define ARMOR_HPP
 
 #include "Item.hpp"
-
+#include <string_view>
 enum class ArmorType
 {
    Head,
@@ -17,11 +17,14 @@ protected:
    std::string armorType;
 
 public:
-   Armor(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &effects);
-   void display() const override;
+   Armor(std::string itemID, std::string itemName, std::string rarity, double baseStat, std::vector<Effect *> effects);
+   ~Armor();
+   void displayItem() const override;
    void useItem(Unit &unit) override;
-   string getArmorType() const;
+   void unuseItem(Unit &unit) override;
+   std::string getArmorType() const;
    double getScaledStat() const override;
+   std::unique_ptr<Item> clone() const override;
 };
 
 #endif

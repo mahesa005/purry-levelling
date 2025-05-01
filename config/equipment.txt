@@ -1,0 +1,5 @@
+Weapon -
+Armor_Head -
+Armor_Body -
+Armor_Foot -
+Pendant -

@@ -22,12 +22,17 @@ void SaveManager::saveState(const std::string& directoryPath) {
         std::cerr << "[ERROR] Lokasi berkas tidak valid!\n";
         return;
     }
-    FileLoader::saveInventory(directoryPath + "/backpack.txt", playerInventory);
-    FileLoader::saveEquipment(directoryPath + "/equipment.txt", playerEquipment);
-    FileLoader::saveShop(directoryPath + "/shop.txt", gameShop);
-    FileLoader::saveMobLoot(directoryPath + "/mobloot.txt", mobLootTable);
-    FileLoader::saveItemMaster(directoryPath + "/item.txt", itemMasterList);
-    std::cout << "[SUKSES] State permainan berhasil disimpan!\n";
+    
+    try {
+        FileLoader::saveInventory(directoryPath + "/backpack.txt", playerInventory);
+        FileLoader::saveEquipment(directoryPath + "/equipment.txt", playerEquipment);
+        FileLoader::saveShop(directoryPath + "/shop.txt", gameShop);
+        FileLoader::saveMobLoot(directoryPath + "/mobloot.txt", mobLootTable);
+        FileLoader::saveItemMaster(directoryPath + "/item.txt", itemMasterList);
+        std::cout << "[SUKSES] State permainan berhasil disimpan!\n";
+    } catch (const std::exception& e) {
+        std::cerr << "[ERROR] Gagal menyimpan state: " << e.what() << std::endl;
+    }
 }
 
 void SaveManager::loadState(const std::string& directoryPath) {

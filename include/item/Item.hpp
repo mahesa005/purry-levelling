@@ -77,8 +77,12 @@ public:
    // DRA Dragon_Armor Armor A 200 Damage_Reduction Reflect -
    // MNP Mana_Potion Potion C 0 Mana_Regeneration -
    // PHP Phoenix_Pendant Pendant B 0 Health_Regeneration -
-   Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseStat, bool isConsumable);
-   virtual ~Item() = default;
+   Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseStat, bool isConsumable, const std::vector<Effect*>& effects);
+   virtual double getBuyPrice(double baseMultiplier) const;
+   virtual double getSellPrice(double baseMultiplier) const;
+
+
+   virtual ~Item();
 
    // Inisialisasi efek berdasarkan rarity
    std::string getItemID() const { return itemID; }
@@ -87,27 +91,25 @@ public:
    std::string getRarity() const { return rarity; }
    bool getIsConsumable() const noexcept { return isConsumable; }
    int getBaseStat() const noexcept { return baseStat; }
+   
    int getDamage() const;
    int getDefense() const;
-   double getBuyPrice(double basePrice) const;
-   double getSellPrice(double basePrice) const;
 
-   const std::vector<Effect *> &getEffects() const { return effects; }
-
-   virtual void initializeEffects(const std::vector<std::string> &inputEffects);
+   std::vector<Effect *> &getEffects();
+   // virtual void initializeEffects(const std::vector<std::string> &inputEffects);
    // virtual void applyEffects(Unit &unit) const;
    // virtual void removeEffects(Unit &unit) const;
 
-   virtual void display() const = 0;
+   virtual void displayItem() const = 0;
    virtual void useItem(Unit &unit) = 0;
+   virtual void useItem(Unit &unit, Unit &target);
+   virtual void unuseItem(Unit &unit) = 0;
+   virtual void unuseItem(Unit &unit, Unit &target);
    virtual double getScaledStat() const = 0;
+
+   virtual std::unique_ptr<Item> clone() const;
 };
 #endif
-//    // Buat item berdasarkan tipe
-//    static std::unique_ptr<Item> createItem(const std::string &itemID, const std::string &itemName,
-//                                            const std::string &itemType, const std::string &rarity, int statValue,
-//                                            const std::vector<std::string> &effectNames);
-// };
 
 // Damage
 // Level factor = 1 + (AttackerLevel - TargetLevel) * 0.05

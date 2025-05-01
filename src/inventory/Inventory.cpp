@@ -1,6 +1,7 @@
 #include "../../include/inventory/Inventory.hpp"
 #include "../../include/item/Item.hpp"
 #include "../../include/item/Potion.hpp" 
+#include "../../include/effect/effect.hpp"
 #include <iostream>
 #include <iomanip>
 
@@ -116,10 +117,11 @@ int Inventory::getColCount() {
 }
 
 std::unique_ptr<Item> Inventory::createItemFromID(const std::string& itemId) {
-   if (itemId.find("WPN") == 0) return std::make_unique<Weapon>(itemId, itemId, "Common", 0.0, std::vector<std::string>{});
-   if (itemId.find("ARM") == 0) return std::make_unique<Armor>(itemId, itemId, "Common", 0.0, std::vector<std::string>{});
-   if (itemId.find("PTN") == 0) return std::make_unique<Potion>(itemId, itemId, "Common", 0.0, std::vector<std::string>{});
-   if (itemId.find("PDN") == 0) return std::make_unique<Pendant>(itemId, itemId, "Common", 0.0, std::vector<std::string>{});
+   std::vector<Effect*> dummyEffects; 
+   if (itemId.find("WPN") == 0) return std::make_unique<Weapon>(itemId, itemId, "Common", 0.0, dummyEffects);
+   if (itemId.find("ARM") == 0) return std::make_unique<Armor>(itemId, itemId, "Common", 0.0, dummyEffects);
+   if (itemId.find("PTN") == 0) return std::make_unique<Potion>(itemId, itemId, "Common", 0.0, dummyEffects);
+   if (itemId.find("PDN") == 0) return std::make_unique<Pendant>(itemId, itemId, "Common", 0.0, dummyEffects);
    return nullptr;
 }
 void Inventory::setSlot(int row, int col, const std::string& itemId, int count) {

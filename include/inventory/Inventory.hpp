@@ -62,6 +62,12 @@ public:
    static int getRowCount();
    static int getColCount();
    static std::unique_ptr<Item> createItemFromID(const std::string& itemId);
+   // operator overloading+
+   // Exception dan Exception Handling
+   // Validasi penggunaan Item pada Inventory.
+   // Validasi Inventory penuh.
+   // Validasi lainnya jika diperlukan
+   // Contoh: Generic class atau function untuk meng-handle Item pada Inventory.
 };
 
 #endif
