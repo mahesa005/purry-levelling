@@ -14,6 +14,7 @@
 #include "item/Armor.hpp"
 #include "item/Pendant.hpp"
 #include "dungeon/Chamber.hpp"
+#include "dungeon/Dungeon.hpp"
 #include "utils/inputHandler.hpp"
 #include <iostream>
 #include <string>
@@ -142,12 +143,32 @@ void prosesMuatAwal() {
     }
 }
 
-// Fungsi untuk mulai dungeon (MASIH DUMMY)
+// Fungsi untuk mulai dungeon
 void mulaiDungeon() {
-    slowPrint("[DUNGEON] Persiapan memasuki dungeon...\n", 10);
-    slowPrint("[DUNGEON] Menyalakan obor...\n", 20);
-    slowPrint("[DUNGEON] Anda siap menghadapi tantangan!\n", 10);
-    gameShop.restock();
+    if (!playerCharacter) {
+        cout << "[ERROR] Anda harus memilih karakter terlebih dahulu!\n";
+        return;
+    }
+
+    // Meminta player memilih dungeon class sebelum mulai
+    string dungeonClass;
+    cout << "Pilih Dungeon Class (S, A, B, C, D, E): ";
+    cin >> dungeonClass;
+    
+    // Validate dungeon class input
+    if (dungeonClass != "S" && dungeonClass != "A" && dungeonClass != "B" && 
+        dungeonClass != "C" && dungeonClass != "D" && dungeonClass != "E") {
+        cout << "[ERROR] Kelas dungeon tidak valid. Menggunakan kelas E sebagai default.\n";
+        dungeonClass = "E";
+    }
+
+    try {
+        // Create dungeon with player character and selected class
+        Dungeon dungeon(*playerCharacter, dungeonClass);
+        dungeon.startDungeon();
+    } catch (const exception& e) {
+        cerr << "[ERROR] " << e.what() << endl;
+    }
 }
 
 // Fungsi untuk melihat karakter yang dipilih oleh pemain
