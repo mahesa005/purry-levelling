@@ -75,7 +75,6 @@ int Item::getDefense() const
 
 std::vector<Effect *> &Item::getEffects()
 {
-   cout << "eh" << endl;
    return effects;
 }
 

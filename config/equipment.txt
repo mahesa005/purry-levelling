@@ -1,5 +1,6 @@
-Weapon -
-Armor_Head -
-Armor_Body -
-Armor_Foot -
-Pendant -
+#<SLOT> <ITEM ID>
+    WEAPON -
+    ARMOR_HEAD -
+    ARMOR_BODY -
+    ARMOR_FOOT -
+    PENDANT -

@@ -28,6 +28,10 @@
 #include <limits>
 #include "globals.hpp"
 #include <fstream>
+#include <ctime>
+#include <map>
+#include <random>
+#include <algorithm>
 
 using namespace std;
 using namespace std::chrono_literals;
@@ -38,6 +42,212 @@ Shop<Item> gameShop;
 vector<tuple<string, string, double>> mobLootTable;
 vector<shared_ptr<Item>> itemMasterList;
 Character* playerCharacter = nullptr;
+
+// Easter Egg System
+class EasterEggSystem {
+private:
+    map<string, bool> discoveredEasterEggs;
+    vector<string> secretCommands = {"agentp", "add", "oop", "platypus", "informatika", "rickroll"};
+    vector<string> specialNames = {"Purry", "Agent", "Doofenshmirtz"};
+    bool birthdayChecked = false;
+    bool allEasterEggsFound = false;
+
+public:
+    EasterEggSystem() {
+        //Initialize eastereggs as undiscovered
+        for (const auto& cmd : secretCommands) {
+            discoveredEasterEggs[cmd] = false;
+        }
+        discoveredEasterEggs["special_name"] = false;
+        discoveredEasterEggs["birthday"] = false;
+    }
+
+    bool checkSpecialName(const string& name) {
+        if (find(specialNames.begin(), specialNames.end(), name) != specialNames.end()) {
+            discoveredEasterEggs["special_name"] = true;
+            return true;
+        }
+        return false;
+    }
+
+    bool checkSecretCommand(const string& command) {
+        if (find(secretCommands.begin(), secretCommands.end(), command) != secretCommands.end()) {
+            if (discoveredEasterEggs[command]) {
+                cout << "[INFO] Easter Egg '" << command << "' sudah pernah diterima!\n";
+                return true;
+            } else {
+                discoveredEasterEggs[command] = true;
+                triggerSecretCommand(command);
+                return true;
+            }
+        }
+        return false;
+    }    
+
+    void checkBirthday() {
+        if (!birthdayChecked) {
+            time_t now = time(0);
+            tm* birthdayTime = new tm;
+            int day, month;
+            
+            char answer;
+            bool validInput = false;
+            
+            while (!validInput) {
+                cout << "\n[SECRET DISCOVERY] Psst... Apakah hari ini ulang tahunmu? (y/n): ";
+                cin >> answer;
+                
+                if (answer == 'y' || answer == 'Y' || answer == 'n' || answer == 'N') {
+                    validInput = true;
+                } else {
+                    cout << "[ERROR] Input tidak valid. Harap masukkan 'y' atau 'n'.\n";
+                    cin.clear();
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                }
+            }
+            
+            if (answer == 'y' || answer == 'Y') {
+                cout << "Tanggal berapa ulang tahunmu? (Format: DD MM): ";
+                cin >> day >> month;
+                
+                birthdayTime->tm_mday = day;
+                birthdayTime->tm_mon = month - 1; 
+                
+                // Check apakah hari ulang tahun player
+                now = time(0);
+                tm* localTime = localtime(&now);
+                
+                if (localTime->tm_mday == day && 
+                    localTime->tm_mon == month - 1) {
+                    cout << "\nSELAMAT ULANG TAHUN!\n";
+                    cout << "Hadiah spesial 300 Gold telah ditambahkan ke inventorymu!\n";
+                    cout << "Semoga petualanganmu penuh keberuntungan di hari spesialmu!\n";
+                    if (playerCharacter) {
+                        playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 300);
+                    }
+                    discoveredEasterEggs["birthday"] = true;
+                } else {
+                    cout << "Ah, belum ulang tahunmu ya? Kami akan ingat tanggalnya untuk kejutan nanti!\n";
+                }
+                delete birthdayTime;
+            }
+            birthdayChecked = true;
+        }
+    }
+
+    void triggerSecretCommand(const string& command) {
+        if (command == "agentp") {
+            cout << "\n[SECRET REVEALED] OWCA transmission received.\n";
+            cout << "\"Agent P, your next objective: enrich the player.\"\n";
+            cout << "Objective complete: +200 Gold earned.\n";
+            if (playerCharacter) {
+                playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 200);
+            }
+        } else if (command == "add") {
+            cout << "\n[SECRET REVEALED] You discovered a developer tool mistakenly left open!\n";
+            cout << "Command: /giveGold 200\n";
+            cout << "+200 Gold telah ditambahkan ke inventorymu!\n";
+            if (playerCharacter) {
+                playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 200);
+            }
+        } else if (command == "oop") {
+            cout << "\n[SECRET REVEALED] Inheritance detected!\n";
+            cout << "Your parent class left you an unexpected fortune.\n";
+            cout << "+200 Gold inherited!\n";
+            if (playerCharacter) {
+                playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 200);
+            }
+        } else if (command == "platypus") {
+            cout << "\n[SECRET REVEALED] Just an ordinary platypus? Think again...\n";
+            cout << "\"Wait... a platypus? Perry the Platypus?!?!\n";
+            cout << "Dana operasional sebesar 200 Gold telah ditransfer ke akunmu!\n";
+            if (playerCharacter) {
+                playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 200);
+            }
+        } else if (command == "informatika") {
+            cout << "\n[SECRET REVEALED] Informatika Mode: ACTIVATED!\n";
+            cout << "git commit -m \"fix final final revisi tubes akhir\\n";
+            cout << "GitHub mengapresiasi effortmu dengan +200 Gold!\n";
+            if (playerCharacter) {
+                playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 200);
+            }
+        } else if (command == "rickroll") {
+            cout << "\n[SECRET REVEALED] Music Mode: ACTIVATED!\n";
+            cout << "Never gonna give you up, never gonna let you down...\n";
+            cout << "As compensation, you've received +200 Gold!\n";
+            if (playerCharacter) {
+                playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 200);
+            }
+        }
+    }
+
+    bool checkAllDiscovered() {
+        if (allEasterEggsFound) return true;
+
+        // Check apakah semua easter egg sudah ditemukan
+        bool allCommandsDiscovered = true;
+        for (const auto& cmd : secretCommands) {
+            if (!discoveredEasterEggs[cmd]) {
+                allCommandsDiscovered = false;
+                break;
+            }
+        }
+        
+        bool hasSpecialName = discoveredEasterEggs["special_name"];
+
+        if (allCommandsDiscovered && hasSpecialName) {
+            cout << "\n[ACHIEVEMENT UNLOCKED]\n";
+            cout << "You have unlocked all the easter eggs in the game!\n";
+            cout << "Here's a special 5000 gold bonus for you!\n";
+            
+            if (playerCharacter) {
+                playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 5000);
+                cout << "Total Gold sekarang: " << playerCharacter->getCharacterGold() << "!\n";
+                cout << "Selamat! Anda telah berhasil menyelamatkan dunia!\n";
+            }
+            
+            allEasterEggsFound = true;
+        }
+
+        return allEasterEggsFound;
+    }
+
+    void showHint() {
+        random_device rd;
+        mt19937 gen(rd());
+        uniform_int_distribution<> dis(0, 5);
+        int hint = dis(gen);
+        
+        cout << "\nShopkeeper berbisik: \"";
+        switch (hint) {
+            case 0:
+                cout << "Psst... coba ketik 'agentp' di menu utama. Mungkin sesuatu yang menarik akan terjadi...";
+                break;
+            case 1:
+                cout << "Ada yang bilang mengetik 'add' bisa memberi hadiah spesial...";
+                break;
+            case 2:
+                cout << "Ketik 'oop' dan nikmati hasil inheritance...";
+                break;
+            case 3:
+                cout << "Hmmm...platypus' makhluk yang menarik";
+                break;
+            case 4:
+                cout << "<!DOCTYPE html>\n<!-- Rahasia ada di command 'informatika' -->";
+                break;
+            case 5:
+                cout << "Never gonna give you up... tapi gold bisa dikasih sih. Ketik 'rickroll'";
+                break;
+        }
+        cout << "\"\n";
+    }
+    
+    bool hasFoundAllEasterEggs() const {
+        return allEasterEggsFound;
+    }
+};
+
+EasterEggSystem easterEggSystem;
 
 void slowPrint(const string& text, int delay = 15) {
     for (char c : text) {
@@ -83,10 +293,20 @@ int getValidatedMenuInput() {
             if (input == "muat") return 6;
             if (input == "help") return 8;
             if (input == "menu") return 9;
+            
+            // Periksa untuk easter egg commands
+            if (easterEggSystem.checkSecretCommand(input)) {
+                easterEggSystem.checkAllDiscovered();
+                continue;
+            }
 
-            int number = stoi(input);
-            if (number < 1 || number > 7) throw OutOfRangeInputException();
-            return number;
+            try {
+                int number = stoi(input);
+                if (number < 1 || number > 7) throw OutOfRangeInputException();
+                return number;
+            } catch (const std::invalid_argument&) {
+                throw runtime_error("Invalid input");
+            }
         } catch (const exception& e) {
             cerr << "[ERROR] " << e.what() << endl;
         }
@@ -173,7 +393,16 @@ void mulaiDungeon() {
 
 // Fungsi untuk melihat karakter yang dipilih oleh pemain
 void lihatKarakter() {
-    if (playerCharacter) playerCharacter->displayInfo();
+    if (playerCharacter) {
+        playerCharacter->displayInfo();
+        // Random chance to show a hint about easter eggs
+        random_device rd;
+        mt19937 gen(rd());
+        uniform_int_distribution<> dis(1, 10);
+        if (dis(gen) == 1) {
+            cout << "\n[HINT] Karakter Anda sepertinya memiliki potensi tersembunyi...\n";
+        }
+    }
     else cout << "[CHARACTER] Belum memilih karakter!\n";
 }
 
@@ -186,10 +415,24 @@ void bukaInventory() {
 
 // Fungsi untuk membuka toko dan melakukan transaksi
 void bukaShop() {
-    cout << "\n========== TOKO OWCA ==========" << endl;
+    cout << "\n========== SHOP ==========" << endl;
     gameShop.displayStock();
     playerInventory.displayGrid();
     playerInventory.displayEquipped();
+    
+    // Random chance untuk shopkeeper memberikan hint
+    random_device rd;
+    mt19937 gen(rd());
+    uniform_int_distribution<> dis(1, 3);
+    if (dis(gen) == 1) {
+        easterEggSystem.showHint();
+    }
+
+    // Jika pemain telah menemukan semua easter eggs
+    if (easterEggSystem.hasFoundAllEasterEggs()) {
+        cout << "\n[ACHIEVEMENT BONUS] All easter eggs have been discovered!\n";
+        cout << "Shopkeeper: \"You have proven yourself worthy, here's your reward!\"\n";
+    }
 
     // Jika pemain ingin membeli item
     if (getYesNoInput("\n[SHOP] Ingin membeli item dari toko? (y/n): ")) {
@@ -265,6 +508,9 @@ void pilihKarakter() {
             cout << "Masukkan nama karakter: ";
             string n;
             cin >> n;
+            
+            // Periksa nama spesial untuk easter egg
+            bool isSpecialName = easterEggSystem.checkSpecialName(n);
 
             switch (p) {
                 case 1: playerCharacter = new Fighter(n); break;
@@ -275,6 +521,18 @@ void pilihKarakter() {
             }
 
             cout << "Karakter " << playerCharacter->getName() << " telah dipilih!\n";
+            
+            // Jika nama karakter spesial, berikan bonus
+            if (isSpecialName) {
+                cout << "[RECOGNIZED NAME] Sistem mengenali identitasmu...\n";
+                cout << "Agent P sends his regards.\n";
+                cout << "250 Gold telah diterima!\n";
+                playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 250);
+            }
+            
+            // Periksa ulang tahun untuk bonus
+            easterEggSystem.checkBirthday();
+            
             break;
         } catch (const exception& e) {
             cerr << "[ERROR] " << e.what() << endl;
@@ -348,7 +606,7 @@ void inisialisasiConfig() {
     }
 }
 
-int main() {
+void tampilkanLogo() {
     cout << R"(
         ____                          _                   _ _             
        |  _ \ _   _ _ __ _ __ _   _  | |    _____   _____| (_)_ __   __ _ 
@@ -357,7 +615,11 @@ int main() {
        |_|    \__,_|_|  |_|   \__, | |_____\___| \_/ \___|_|_|_| |_|\__, |
                               |___/                                 |___/ 
     )" << endl;
-    cout << "        Be the Hero OWCA Needs or Perish in the Dungeon\n";
+    cout << "   Be the Hero Our World Needs or Perish in the Dungeon\n";
+}
+
+int main() {
+    tampilkanLogo();
 
     if (getYesNoInput("Apakah Anda ingin memuat state? (y/n): ")) {
         prosesMuatAwal();
@@ -382,6 +644,17 @@ int main() {
         else if (input == 6) cout << "[ERROR] Memuat hanya di awal.\n";
         else if (input == 7) {
             cout << "[EXIT] Terima kasih telah bermain!\n";
+            
+            // Random generator clue easter egg saat keluar game
+            random_device rd;
+            mt19937 gen(rd());
+            uniform_int_distribution<> dis(1, 2);
+            if (dis(gen) == 1) {
+                cout << "\n[SECRET MESSAGE] \"There's more than meets the eye...\"\n";
+                cout << "\"Not everything is what it seems in this world.\"\n";
+                cout << "\"The shopkeeper knows something.\"\n";
+            }
+            
             break;
         } else if (input == 8) tampilkanHelp();
         else if (input == 9) tampilkanMenu();

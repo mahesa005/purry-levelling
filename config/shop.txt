@@ -1,7 +1,7 @@
 #<Item Name> <Item Rarity> <Base Price> <Stock>
-Dragon_Armor Common 100 2
-Excalibur Common 100 0
-Healing_Potion Common 100 15
-Iron_Sword Common 100 5
-Mana_Potion Common 100 10
-Phoenix_Pendant Common 100 3
+    Excalibur S 5000 1
+    Dragon_Armor A 3000 2
+    Mana_Potion C 500 10
+    Phoenix_Pendant B 2000 3
+    Healing_Potion D 300 15
+    Iron_Sword E 150 5
