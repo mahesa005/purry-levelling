@@ -24,16 +24,18 @@ template <typename T>
 class Inventory
 {
 protected:
-   using Slot = std::pair<std::unique_ptr<T>, int>;
+   int row;
+   int col;
+   T *backpack[row][col];
+   int stackcount[row][col];
 
 public:
-   std::array<std::array<Slot, COLS>, ROWS> grid;
    Inventory();
-   void addItem(std::unique_ptr<T> item, size_t row, size_t col);
-   void removeItem(size_t row, size_t col, int count);
-   Inventory<T> &operator+(std::unique_ptr<T> item);
+   void addItem(T *item, int row, int col, int stockAmount);
+   void removeItem(int row, int col, int count);
+   Inventory<T> &operator+(T *item);
    void displayGrid() const;
-   bool isFull() const;
+   bool isFullStcaked() const;
 
    // operator overloading+
    // Exception dan Exception Handling

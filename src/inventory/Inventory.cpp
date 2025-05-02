@@ -6,74 +6,57 @@
 template <typename T>
 Inventory<T>::Inventory()
 {
-   for (auto &row : grid)
+   for (int i = 0; i < ROWS; ++i)
    {
-      for (auto &slot : row)
+      for (int j = 0; j < COLS; ++j)
       {
-         slot = std::make_pair(std::unique_ptr<T>(nullptr), 0);
+         gridItem[i][j] = nullptr;
+         gridCount[i][j] = 0;
       }
    }
 }
-
 template <typename T>
-void Inventory<T>::addItem(std::unique_ptr<T> item, size_t row, size_t col)
+void Inventory<T>::addItem(T *item, int row, int col, int stockAmount)
 {
    if (!item)
    {
-      std::cout << "Cannot add null item" << std::endl;
+      std::cout << "Cannot add null item\n";
       return;
    }
    if (row >= ROWS || col >= COLS)
    {
-      std::cout << "Invalid grid position: (" + std::to_string(row) + ", " + std::to_string(col) + ")" << std::endl;
+      std::cout << "Invalid position: (" << row << ", " << col << ")\n";
       return;
    }
 
-   Slot &slot = grid[row][col];
-   if (!slot.first)
+   if (!gridItem[row][col])
    {
-      slot.first = std::move(item);
-      slot.second = 1; // 1 diganti stoknya
-      return;
-      std::cout << "item berhasil ditambahkan slot (" << "," << row << "," << ")" << std::endl;
+      gridItem[row][col] = item;
+      gridCount[row][col] = stockAmount;
    }
-   else if (slot.first->getItemID() == item->getItemID() && slot.second < MAX_STACK)
+   else if (gridItem[row][col]->isStackableWith(*item) && gridCount[row][col] + stockAmount <= MAX_STACK)
    {
-      slot.second++; // slot.seconndnya tambahin += stock yang dimasukkin
-      std::cout << "item berhasil ditambahkan slot (" << "," << row << "," << ")" << std::endl;
+      gridCount[row][col] += stockAmount;
    }
    else
    {
-      std::cout << "Cannot add item to slot (" + std::to_string(row) + ", " + std::to_string(col) + "): slot occupied or stack limit reached" << std::endl;
+      std::cout << "Cannot add item: Slot occupied or stack full\n";
    }
 }
 
 template <typename T>
-void Inventory<T>::removeItem(size_t row, size_t col, int count)
+void Inventory<T>::removeItem(int row, int col, int count)
 {
-   if (row >= ROWS || col >= COLS)
+   if (row >= ROWS || col >= COLS || !gridItem[row][col] || count <= 0 || gridCount[row][col] < count)
    {
-      std::cout << "Invalid grid position: (" + std::to_string(row) + ", " + std::to_string(col) + ")";
-   }
-   if (count <= 0)
-   {
-      std::cout << "Invalid count: " + std::to_string(count);
+      std::cout << "Invalid removal\n";
+      return;
    }
 
-   Slot &slot = grid[row][col];
-   if (!slot.first)
+   gridCount[row][col] -= count;
+   if (gridCount[row][col] == 0)
    {
-      std::cout << "No item at position: (" + std::to_string(row) + ", " + std::to_string(col) + ")";
-   }
-   if (slot.second < count)
-   {
-      std::cout << "Not enough items at position: (" + std::to_string(row) + ", " + std::to_string(col) + ")";
-   }
-
-   slot.second -= count;
-   if (slot.second == 0)
-   {
-      slot.first.reset();
+      gridItem[row][col] = nullptr;
    }
 }
 
@@ -103,40 +86,22 @@ void Inventory<T>::displayGrid() const
 }
 
 template <typename T>
-Inventory<T> &Inventory<T>::operator+(std::unique_ptr<T> item)
+Inventory<T> &Inventory<T>::operator+(T *item)
 {
-   if (!item)
+   // Find the first available slot to add an item
+   for (int i = 0; i < row; ++i)
    {
-      std::cout << "Cannot add null item";
-   }
-
-   for (size_t row = 0; row < ROWS; ++row)
-   {
-      for (size_t col = 0; col < COLS; ++col)
+      for (int j = 0; j < col; ++j)
       {
-         auto &slot = grid[row][col];
-         if (slot.first && slot.first->getItemID() == item->getItemID() && slot.second < MAX_STACK)
+         if (backpack[i][j] == nullptr)
          {
-            slot.second++;
+            addItem(item, i, j, 1); // Add a single item to the empty slot
             return *this;
          }
       }
    }
-   for (size_t row = 0; row < ROWS; ++row)
-   {
-      for (size_t col = 0; col < COLS; ++col)
-      {
-         auto &slot = grid[row][col];
-         if (!slot.first)
-         {
-            slot.first = std::move(item);
-            slot.second = 1;
-            return *this;
-         }
-      }
-   }
-
-   std ::cout << "Inventory is full";
+   std::cerr << "No available space for new item!" << std::endl;
+   return *this;
 }
 
 template class Inventory<Armor>;

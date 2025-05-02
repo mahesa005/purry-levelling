@@ -9,11 +9,12 @@
 #include "../include/item/Item.hpp"
 #include "../include/unit/character/Character.hpp"
 #include "ShopItem.hpp"
+#include "../include/inventory/Inventory.hpp"
 
 class Shop
 {
 protected:
-   std::vector<std::unique_ptr<ShopItem>> stocks;
+   std::vector<ShopItem *> stocks;
    ShopItem *shopitem;
 
 public:
@@ -23,13 +24,13 @@ public:
    // Shop Restocking
    void restock();
    void displayStock();
-   void addStock(std::unique_ptr<ShopItem> shopItem, int addedStock);
+   void addStock(ShopItem *shopItem, int addedStock);
    // Item Rarity and Pricin
    //(handled di ShopItem)
    // Item Buying and Selling
-   std::unique_ptr<Item> buyItem(std::string itemID, Character &character);
-   void sellItem(std::string itemID, Character &character);
-   std::vector<std::unique_ptr<ShopItem>> *getShopItem;
+   void buyItem(std::string itemID, Character &character, Inventory<Item> &backpack, int stockAmount);
+   void sellItem(std::string itemID, Character &character, Inventory<Item> &backpack, int stockAmount);
+   std::vector<ShopItem *> &getShopItem();
    // Item Grouping
    // Wait
 };

@@ -108,3 +108,8 @@ void Item::unuseItem(Unit &unit, Unit &target)
          effect->remove(unit, unit);
    }
 }
+
+bool Item::operator==(const Item &other) const
+{
+   return (itemID == other.itemID) && (itemName == other.itemName);
+}

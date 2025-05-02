@@ -103,6 +103,7 @@ public:
    virtual void unuseItem(Unit &unit, Unit &target);
    virtual double getScaledStat() const = 0;
 
+   bool operator==(const Item &other) const;
    // virtual std::unique_ptr<Item> clone() const;
 
    // virtual void unuseItem(Character &character, Unit &target);

@@ -17,7 +17,6 @@ protected:
    double basePrice;
    int stock;
    Item *item;
-   std::vector<std::unique_ptr<Item>> inventory;
    int amount;
 
 public:
@@ -28,14 +27,13 @@ public:
    void setStock(int stock);
    double getBuyPrice(double basePrice) const;
    double getSellPrice(double basePrice) const;
-   bool operator==(std::unique_ptr<ShopItem> &other) const;
    Item *getItem() { return item; }
    void addStock(int amount);
    void removeStock(int amount);
    // Menambah item ke inventaris
-   void addItem(std::unique_ptr<Item> shopitem, Character &Character);
-   // Menghapus item dari inventaris berdasarkan ID
-   std::unique_ptr<Item> removeItem(const std::string &itemID, Character &character);
+   // void addItem(Item *item, Character &Character);
+   // // Menghapus item dari inventaris berdasarkan ID
+   // std::unique_ptr<Item> removeItem(const std::string &itemID, Character &character);
 };
 
 #endif
