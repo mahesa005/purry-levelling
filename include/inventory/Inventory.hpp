@@ -26,13 +26,13 @@ class Inventory
 protected:
    int row;
    int col;
-   T *backpack[row][col];
-   int stackcount[row][col];
+   std::vector<std::vector<T *>> backpack;
+   std::vector<std::vector<int>> stackcount;
 
 public:
    Inventory();
-   void addItem(T *item, int row, int col, int stockAmount);
-   void removeItem(int row, int col, int count);
+   void addItem(T *item, int stockAmount);
+   void removeItem(T *item, int stockAmount);
    Inventory<T> &operator+(T *item);
    void displayGrid() const;
    bool isFullStcaked() const;

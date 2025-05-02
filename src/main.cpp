@@ -156,9 +156,13 @@ int main()
 
     // inv.addItem(dragonArmor, 0, 0);
     // // cout << dragonArmorItem.getStock();
-    // inv.addItem(dragonArmor, 0, 0); // udah di equip
-    // inv.addItem(footArmor), 0, 7);
+    inv.addItem(&dragonArmor, 1);
+    inv.addItem(&dragonArmor, 1); // udah di equip
+    inv.addItem(&footArmor, 1);
     // Tampilkan inventory
+    inv.displayGrid();
+
+    inv.removeItem(&dragonArmor, 3);
     inv.displayGrid();
 
     // Tampilkan setelah dipasang

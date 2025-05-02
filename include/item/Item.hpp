@@ -69,7 +69,8 @@ protected:
    int damage;
    int defense;
    // vector effect
-   std::vector<Effect *> effects;
+   std::vector<Effect *>
+       effects;
 
 public:
    // construct Item
@@ -90,6 +91,7 @@ public:
    int getBaseStat() const noexcept { return baseStat; }
    int getDamage() const;
    int getDefense() const;
+   int getStock() const;
 
    std::vector<Effect *> &getEffects();
    // virtual void initializeEffects(const std::vector<std::string> &inputEffects);
