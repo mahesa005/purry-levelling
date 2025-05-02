@@ -39,6 +39,7 @@ void Equipment::equipItem(const std::string &slot, Item *item, Unit &unit)
 
    // Ganti item lama
    slots[slot] = std::move(item);
+   std::cout << "item equiped" << endl;
 }
 
 void Equipment::unequipItem(const std::string &slot, Unit &unit)
@@ -47,8 +48,7 @@ void Equipment::unequipItem(const std::string &slot, Unit &unit)
    if (it != slots.end() && it->second)
    {
       it->second->unuseItem(unit); // hilangkan efek
-      delete it->second;
-      slots.erase(it); // hapus item dari map
+      slots.erase(it);             // hapus item dari map
       std::cout << "Unequipped " << slot << std::endl;
    }
    else
@@ -57,32 +57,33 @@ void Equipment::unequipItem(const std::string &slot, Unit &unit)
    }
 }
 
-void Equipment::unequipItem(const std::string &slot, Character &character)
-{
-   auto it = slots.find(slot);
-   if (it == slots.end() || !it->second)
-   {
-      std::cout << "No item equipped in slot: " << slot << std::endl;
-      return;
-   }
+// void Equipment::unequipItem(const std::string &slot, Character &character)
+// {
+//    auto it = slots.find(slot);
+//    if (it == slots.end() || !it->second)
+//    {
+//       std::cout << "No item equipped in slot: " << slot << std::endl;
+//       return;
+//    }
 
-   // Hapus efek dari karakter
-   it->second->unuseItem(character);
+//    // Hapus efek dari karakter
+//    it->second->unuseItem(character);
 
-   // Hapus item dari memori jika dialokasikan dengan 'new'
-   delete it->second;
+//    // Hapus item dari memori jika dialokasikan dengan 'new'
+//    delete it->second;
 
-   // Hapus entry dari map
-   slots.erase(it);
+//    // Hapus entry dari map
+//    slots.erase(it);
 
-   std::cout << "Unequipped item from slot: " << slot << std::endl;
-}
+//    std::cout << "Unequipped item from slot: " << slot << std::endl;
+// }
 
 Item *Equipment::getItem(const std::string &slot) const
 {
    auto it = slots.find(slot);
    if (it != slots.end() && it->second)
    {
+      cout << "kkk";
       return it->second;
    }
    return nullptr;

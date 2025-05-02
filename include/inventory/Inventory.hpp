@@ -36,6 +36,8 @@ public:
    Inventory<T> &operator+(T *item);
    void displayGrid() const;
    bool isFullStcaked() const;
+   T *getItemBackpack(int row, int col) const { return backpack[row][col]; }
+   int getStackCount(int row, int col) const { return stackcount[row][col]; }
 
    // operator overloading+
    // Exception dan Exception Handling

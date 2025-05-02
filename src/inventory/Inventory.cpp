@@ -12,40 +12,64 @@ Inventory<T>::Inventory()
 template <typename T>
 void Inventory<T>::addItem(T *item, int stockAmount)
 {
-   // if (stockAmount > item->getStock())
-   // {
-   //    std::cout << "ga ada stock. Available stock: "
-   //              << item->getStock() << "\n";
-   //    return;
-   // }
-
-   for (int row = 0; row < ROWS; ++row)
+   if (stockAmount <= 0)
    {
-      for (int col = 0; col < COLS; ++col)
+      std::cout << "Jumlah stok harus lebih dari 0.\n";
+      return;
+   }
+
+   int remaining = stockAmount;
+
+   // Stack ke slot yang sudah isi item yang sama
+   for (int row = 0; row < ROWS && remaining > 0; ++row)
+   {
+      for (int col = 0; col < COLS && remaining > 0; ++col)
       {
-         if (backpack[row][col] == nullptr)
+         if (backpack[row][col] == item && stackcount[row][col] < MAX_STACK)
          {
+            int space = MAX_STACK - stackcount[row][col];
+            int toAdd = std::min(space, remaining);
+            stackcount[row][col] += toAdd;
+            remaining -= toAdd;
 
-            backpack[row][col] = item;
-            stackcount[row][col] = stockAmount;
-            std::cout << "Item ditambahkan pada [" << row << ", " << col << "].\n";
-            return;
-         }
-         else if (backpack[row][col] == item && stackcount[row][col] + stockAmount <= MAX_STACK)
-         {
-
-            stackcount[row][col] += stockAmount;
-            std::cout << "Item stacked di slot [" << row << ", " << col << "].\n";
-            return;
+            std::cout << "Item stacked " << toAdd << " di slot [" << row << ", " << col << "].\n";
          }
       }
    }
-   std::cout << "Ga ada yang kosong.\n";
+
+   // Masukkan ke slot selanjutnya kalo sisa
+   for (int row = 0; row < ROWS && remaining > 0; ++row)
+   {
+      for (int col = 0; col < COLS && remaining > 0; ++col)
+      {
+         if (backpack[row][col] == nullptr)
+         {
+            int toAdd = std::min(MAX_STACK, remaining);
+            backpack[row][col] = item;
+            stackcount[row][col] = toAdd;
+            remaining -= toAdd;
+
+            std::cout << "Item ditambahkan " << toAdd << " pada slot kosong [" << row << ", " << col << "].\n";
+         }
+      }
+   }
+
+   // Kalau masih sisa, berarti inventory penuh
+   if (remaining > 0)
+   {
+      std::cout << "Inventory penuh. Sisa item " << remaining << " tidak bisa ditambahkan.\n";
+   }
 }
 
 template <typename T>
 void Inventory<T>::removeItem(T *item, int stockAmount)
 {
+   if (stockAmount <= 0)
+   {
+      std::cout << "Jumlah stok harus lebih dari 0.\n";
+      return;
+   }
+
    for (int row = 0; row < ROWS; ++row)
    {
       for (int col = 0; col < COLS; ++col)
@@ -144,3 +168,4 @@ template class Inventory<Armor>;
 template class Inventory<Weapon>;
 template class Inventory<Potion>;
 template class Inventory<Pendant>;
+template class Inventory<Item>;

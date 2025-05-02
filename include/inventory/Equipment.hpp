@@ -20,9 +20,9 @@ public:
    Equipment();
    ~Equipment() = default;
    void equipItem(const std::string &slot, Item *item, Unit &unit);
-   void equipItem(const std::string &slot, Item *item, Character &Character);
+   // void equipItem(const std::string &slot, Item *item, Character &Character);
    void unequipItem(const std::string &slot, Unit &unit);
-   void unequipItem(const std::string &slot, Character &character);
+   // void unequipItem(const std::string &slot, Character &character);
    Item *getItem(const std::string &slot) const;
    void display() const;
 };

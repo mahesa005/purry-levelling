@@ -33,177 +33,316 @@ using namespace std;
 
 int main()
 {
-    // std::vector<Effect *> effects; // Kosong untuk testing awal
-
-    // // === Membuat Item ===
-    // auto sword1 = std::make_unique<Weapon>("WPN001", "Iron Sword", "E", 10, effects);
-    // auto sword2 = std::make_unique<Weapon>("WPN001", "Iron Sword", "E", 10, effects); // ID sama -> harus bisa stack
-    // auto armor1 = std::make_unique<Armor>("ARM001", "Steel Armor", "D", 20, effects);
-    // auto potion1 = std::make_unique<Potion>("POT001", "Healing Potion", "C", 0, effects);
-    // auto pendant1 = std::make_unique<Pendant>("PND001", "Phoenix Pendant", "B", 0, effects);
-
-    // // === Inventory Test ===
-    // Inventory<Weapon> weaponInventory;
-    // Inventory<Armor> armorInventory;
-    // Inventory<Potion> potionInventory;
-    // Inventory<Pendant> pendantInventory;
-
-    // std::cout << "\n>> Menambahkan Weapon (stacking test)" << std::endl;
-    // weaponInventory.addItem(std::move(sword1), 0, 0);
-    // weaponInventory.addItem(std::move(sword2), 0, 0); // Stack ke slot sama
-    // weaponInventory.displayGrid();
-
-    // std::cout << "\n>> Menambahkan Armor" << std::endl;
-    // armorInventory.addItem(std::move(armor1), 0, 1);
-    // armorInventory.displayGrid();
-
-    // std::cout << "\n>> Menambahkan Potion" << std::endl;
-    // potionInventory.addItem(std::move(potion1), 0, 2);
-    // potionInventory.displayGrid();
-
-    // std::cout << "\n>> Menambahkan Pendant" << std::endl;
-    // pendantInventory.addItem(std::move(pendant1), 0, 3);
-    // pendantInventory.displayGrid();
-
-    // // === ShopItem Test ===
-    // std::cout << "\n>> Testing ShopItem pricing & stok" << std::endl;
-    // auto testItem = std::make_unique<Weapon>("WPN002", "Excalibur", "S", 100, effects);
-    // ShopItem shopItem(100, 5, testItem.get());
-
-    // std::cout << "Item: " << testItem->getItemName() << std::endl;
-    // std::cout << "Buy Price: " << shopItem.getBuyPrice(shopItem.getbasePrice()) << std::endl;
-    // std::cout << "Sell Price: " << shopItem.getSellPrice(shopItem.getbasePrice()) << std::endl;
-
-    Necromancer necromancer("Shadow");
-    Necromancer dummy("dummy");
-    dummy.setHealth(1000);
-
-    // // Cetak kondisi awal
-    // std::cout << "=== Kondisi Awal ===\n";
-    // std::cout << necromancer.getName()
-    //           << ": HP=" << necromancer.getHealth()
-    //           << " ATK=" << necromancer.getAtkDmg()
-    //           << " DEF=" << necromancer.getDefense() << endl;
-
-    // // dummy.displayInfo();
-
-    // Buat item
     Effect *babi = new acidicCorosion();
     Effect *keos = new healByStrength();
     std::vector<Effect *> effectss = {babi, keos};
     std::vector<Effect *> effects = {keos};
     Potion manaPotion("MNP", "Mana Potion", "C", 0, effects);
+    ShopItem manaPotionShop(30, 8, &manaPotion);
     Weapon excalibur("EXC", "Excalibur", "S", 5, effectss);
-    ShopItem shopitem(100, 10, &excalibur);
-
-    // std::cout
-    //     << "Item: " << excalibur.getItemName() << std::endl;
-    // std::cout << "Rarity: " << excalibur.getRarity() << std::endl;
-    // std::cout << "Buy Price: " << shopitem.getBuyPrice(shopitem.getbasePrice()) << std::endl;
-    // std::cout << "Sell Price: " << shopitem.getSellPrice(shopitem.getbasePrice()) << std::endl;
+    ShopItem excaliburShop(100, 10, &excalibur);
 
     Armor dragonArmor("DRA", "Dragon Armor", "A", 200, effects);
-    ShopItem dragonArmoritem(180, 1, &dragonArmor);
+    ShopItem dragonArmorShop(180, 1, &dragonArmor);
     Armor fireArmor("FRI", "Fire Armor", "A", 200, effects);
+    ShopItem fireArmorShop(100, 2, &fireArmor);
     Armor footArmor("FOT", "Foot Armor", "A", 200, effects);
+    ShopItem footArmorShop(80, 8, &footArmor);
     Pendant phoenixPendant("PHP", "Phoenix Pendant", "B", 0, effectss);
+    ShopItem phoenixPendantShop(82, 9, &phoenixPendant);
 
+    // cout << "==============================Testing semua fungsi item====================================" << endl;
+    // cout << "=======Potion=======" << endl;
+    // std::cout << manaPotion.getBaseStat() << "\n";
+    // std::cout << manaPotion.getDamage() << "\n";
+    // std::cout << manaPotion.getDefense() << "\n";
+    // for (const auto &e : manaPotion.getEffects())
+    // {
+    //     e->displayEffect();
+    // }
+    // std::cout << manaPotion.getIsConsumable() << "\n";
+    // std::cout << manaPotion.getItemID() << "\n";
+    // std::cout << manaPotion.getItemName() << "\n";
+    // std::cout << manaPotion.getRarity() << "\n";
+    // std::cout << manaPotion.getScaledStat() << "\n";
+    // std::cout << manaPotion.getType() << "\n";
+    // manaPotion.displayItem();
+
+    // // Weapon
+    // std::cout << "\n[Weapon] Excalibur:\n";
+    // std::cout << "BaseStat: " << excalibur.getBaseStat() << "\n";
+    // std::cout << "Damage: " << excalibur.getDamage() << "\n";
+    // std::cout << "Defense: " << excalibur.getDefense() << "\n";
+    // std::cout << "Effects: ";
+    // for (const auto &e : excalibur.getEffects())
+    // {
+    //     e->displayEffect();
+    // }
+    // std::cout << "\n";
+    // std::cout << "IsConsumable: " << (excalibur.getIsConsumable() ? "Yes" : "No") << "\n";
+    // std::cout << "ItemID: " << excalibur.getItemID() << "\n";
+    // std::cout << "ItemName: " << excalibur.getItemName() << "\n";
+    // std::cout << "Rarity: " << excalibur.getRarity() << "\n";
+    // std::cout << "ScaledStat: " << excalibur.getScaledStat() << "\n";
+    // std::cout << "Type: " << excalibur.getType() << "\n";
+    // excalibur.displayItem();
+
+    // // Armor - Dragon Armor
+    // std::cout << "\n[Armor] Dragon Armor:\n";
+    // std::cout << "BaseStat: " << dragonArmor.getBaseStat() << "\n";
+    // std::cout << "Damage: " << dragonArmor.getDamage() << "\n";
+    // std::cout << "Defense: " << dragonArmor.getDefense() << "\n";
+    // std::cout << "Effects: ";
+    // for (const auto &e : dragonArmor.getEffects())
+    // {
+    //     e->displayEffect();
+    // }
+    // std::cout << "\n";
+    // std::cout << "IsConsumable: " << (dragonArmor.getIsConsumable() ? "Yes" : "No") << "\n";
+    // std::cout << "ItemID: " << dragonArmor.getItemID() << "\n";
+    // std::cout << "ItemName: " << dragonArmor.getItemName() << "\n";
+    // std::cout << "Rarity: " << dragonArmor.getRarity() << "\n";
+    // std::cout << "ScaledStat: " << dragonArmor.getScaledStat() << "\n";
+    // std::cout << "Type: " << dragonArmor.getType() << "\n";
+    // dragonArmor.displayItem();
+
+    // // Armor - Fire Armor
+    // std::cout << "\n[Armor] Fire Armor:\n";
+    // std::cout << "BaseStat: " << fireArmor.getBaseStat() << "\n";
+    // std::cout << "Damage: " << fireArmor.getDamage() << "\n";
+    // std::cout << "Defense: " << fireArmor.getDefense() << "\n";
+    // std::cout << "Effects: ";
+    // for (const auto &e : fireArmor.getEffects())
+    // {
+    //     e->displayEffect();
+    // }
+    // std::cout << "\n";
+    // std::cout << "IsConsumable: " << (fireArmor.getIsConsumable() ? "Yes" : "No") << "\n";
+    // std::cout << "ItemID: " << fireArmor.getItemID() << "\n";
+    // std::cout << "ItemName: " << fireArmor.getItemName() << "\n";
+    // std::cout << "Rarity: " << fireArmor.getRarity() << "\n";
+    // std::cout << "ScaledStat: " << fireArmor.getScaledStat() << "\n";
+    // std::cout << "Type: " << fireArmor.getType() << "\n";
+    // fireArmor.displayItem();
+
+    // // Armor - Foot Armor
+    // std::cout << "\n[Armor] Foot Armor:\n";
+    // std::cout << "BaseStat: " << footArmor.getBaseStat() << "\n";
+    // std::cout << "Damage: " << footArmor.getDamage() << "\n";
+    // std::cout << "Defense: " << footArmor.getDefense() << "\n";
+    // std::cout << "Effects: ";
+    // for (const auto &e : footArmor.getEffects())
+    // {
+    //     e->displayEffect();
+    // }
+    // std::cout << "\n";
+    // std::cout << "IsConsumable: " << (footArmor.getIsConsumable() ? "Yes" : "No") << "\n";
+    // std::cout << "ItemID: " << footArmor.getItemID() << "\n";
+    // std::cout << "ItemName: " << footArmor.getItemName() << "\n";
+    // std::cout << "Rarity: " << footArmor.getRarity() << "\n";
+    // std::cout << "ScaledStat: " << footArmor.getScaledStat() << "\n";
+    // std::cout << "Type: " << footArmor.getType() << "\n";
+    // footArmor.displayItem();
+
+    // // Pendant - Phoenix Pendant
+    // std::cout << "\n[Pendant] Phoenix Pendant:\n";
+    // std::cout << "BaseStat: " << phoenixPendant.getBaseStat() << "\n";
+    // std::cout << "Damage: " << phoenixPendant.getDamage() << "\n";
+    // std::cout << "Defense: " << phoenixPendant.getDefense() << "\n";
+    // std::cout << "Effects: ";
+    // for (auto &e : phoenixPendant.getEffects())
+    // {
+    //     e->displayEffect();
+    // }
+    // std::cout << "\n";
+    // std::cout << "IsConsumable: " << (phoenixPendant.getIsConsumable() ? "Yes" : "No") << "\n";
+    // std::cout << "ItemID: " << phoenixPendant.getItemID() << "\n";
+    // std::cout << "ItemName: " << phoenixPendant.getItemName() << "\n";
+    // std::cout << "Rarity: " << phoenixPendant.getRarity() << "\n";
+    // std::cout << "ScaledStat: " << phoenixPendant.getScaledStat() << "\n";
+    // std::cout << "Type: " << phoenixPendant.getType() << "\n";
+    // phoenixPendant.displayItem();
+    // cout << endl;
+
+    // cout << "=========================TESTING EQUIPMENT==========================================" << endl;
+    Assassin assassin("YANTO");
     Equipment equipment;
-    // std::cout << "\n=== Equip Item ===\n";
-    // equipment.equipItem("ARMOR_BODY", std::move(dragonArmor), necromancer);
-    // // equipment.equipItem("PENDANT", std::move(phoenixPendant), necromancer);
-    // // equipment.equipItem("ARMOR_FOOT", std::move(footArmor), necromancer);
-    // // equipment.equipItem("ARMOR_HEAD", std::move(fireArmor), necromancer);
 
-    // // Cetak kondisi setelah equip
-    // std::cout << "=== Kondisi equip ===\n";
-    // std::cout << necromancer.getName()
-    //           << ": HP=" << necromancer.getHealth()
-    //           << " ATK=" << necromancer.getAtkDmg()
-    //           << " DEF=" << necromancer.getDefense() << "\n";
-
-    // // for (auto effect : excalibur.getEffects())
-    // // {
-    // //     effect->displayEffect();
-    // // }
-    // // for (auto effect : manaPotion.getEffects())
-    // // {
-    // //     effect->displayEffect();
-    // // }
-
-    // cout << "============useitem==================" << endl;
-    // excalibur.useItem(necromancer, dummy);
-    // cout << "====================================" << endl;
-    // manaPotion.useItem(necromancer);
-    // cout << "===========================================" << endl;
-
-    // necromancer.attack(dummy);
-    // dummy.attack(necromancer);
-    // // dummy.displayInfo();
-
-    Inventory<Armor> inv;
-
-    // Tambah item ke inventory
-    //     << "Menambahkan Iron Sword ke (0,0)\n";
-    // if ()
-    // {
-    //     std::cout << "Berhasil menambahkan Battle Axe ke (0,1)" << std::endl;
-    // }
-    // else
-    // {
-    //     std::cout << "Gagal menambahkan Battle Axe ke (0,1)" << std::endl;
-    // }
-
-    // inv.addItem(dragonArmor, 0, 0);
-    // // cout << dragonArmorItem.getStock();
-    inv.addItem(&dragonArmor, 1);
-    inv.addItem(&dragonArmor, 1); // udah di equip
-    inv.addItem(&footArmor, 1);
-    // Tampilkan inventory
-    inv.displayGrid();
-
-    inv.removeItem(&dragonArmor, 3);
-    inv.displayGrid();
-
-    // Tampilkan setelah dipasang
-    // std::cout << "\nSetelah equip:\n";
-    // std::cout << necromancer.getName()
-    //           << ": HP=" << necromancer.getHealth()
-    //           << " ATK=" << necromancer.getAtkDmg()
-    //           << " DEF=" << necromancer.getDefense() << "\n";
-
+    // cout << "==========EQUIP ITEM==========" << endl;
+    // cout << "WEAPON" << endl;
+    // testing equip item tidak sesuai tempatnya
+    // equipment.equipItem("WEAPON", &excalibur, assassin);
+    // equipment.equipItem("WEAPON", &phoenixPendant, assassin);
+    // equipment.equipItem("WEAPON", &manaPotion, assassin);
+    // equipment.equipItem("WEAPON", &fireArmor, assassin);
+    // equipment.equipItem("WEAPON", &dragonArmor, assassin);
+    // equipment.equipItem("WEAPON", &footArmor, assassin);
     // equipment.display();
 
-    // Berserker targetBerserker("TargetDummyBerserker");
-    // targetBerserker.setHealth(2500); // Set a custom health value for the target Berserker
-
-    // targetBerserker.setHealth(10000);
-    // necromancer.attack(targetBerserker);
-    // targetBerserker.displayInfo();
-
-    // targetBerserker.attack(necromancer);
-    // necromancer.displayInfo();
-
-    // Uji unequip
-    // std::cout << "\n=== Unequip Weapon ===\n";
-    // equipment.unequipItem("WEAPON", necromancer);
-    // equipment.unequipItem("ARMOR_BODY", necromancer);
-
-    // std::cout << necromancer.getName()
-    //           << ": HP=" << necromancer.getHealth()
-    //           << " ATK=" << necromancer.getAtkDmg()
-    //           << " DEF=" << necromancer.getDefense() << "\n";
-
-    // inv.addItem(std::move(dragonArmor), 0, 0);
-
-    // inv.displayGrid();
-    // std::cout
-    //     << "\n=== Display Equipment ===\n";
+    // cout << "ARMOR_HEAD" << endl;
+    // equipment.equipItem("ARMOR_HEAD", &excalibur, assassin);
+    // equipment.equipItem("ARMOR_HEAD", &phoenixPendant, assassin);
+    // equipment.equipItem("ARMOR_HEAD", &manaPotion, assassin);
+    // equipment.equipItem("ARMOR_HEAD", &fireArmor, assassin);
+    // equipment.equipItem("ARMOR_HEAD", &dragonArmor, assassin);
+    // // equipment.equipItem("ARMOR_HEAD", &footArmor, assassin);
     // equipment.display();
 
-    // necromancer.attack(targetBerserker);
-    // targetBerserker.displayInfo();
-    // Assassin player("Edge");
+    // cout << "ARMOR_BODY" << endl;
+    // equipment.equipItem("ARMOR_BODY", &excalibur, assassin);
+    // equipment.equipItem("ARMOR_BODY", &phoenixPendant, assassin);
+    // equipment.equipItem("ARMOR_BODY", &manaPotion, assassin);
+    // equipment.equipItem("ARMOR_BODY", &fireArmor, assassin);
+    // equipment.equipItem("ARMOR_BODY", &dragonArmor, assassin);
+    // equipment.equipItem("ARMOR_BODY", &footArmor, assassin);
+    // equipment.display();
 
-    // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -
+    // cout << "ARMOR_FOOT" << endl;
+    // equipment.equipItem("ARMOR_FOOT", &excalibur, assassin);
+    // equipment.equipItem("ARMOR_FOOT", &phoenixPendant, assassin);
+    // equipment.equipItem("ARMOR_FOOT", &manaPotion, assassin);
+    // equipment.equipItem("ARMOR_FOOT", &fireArmor, assassin);
+    // // equipment.equipItem("ARMOR_FOOT", &dragonArmor, assassin);
+    // // equipment.equipItem("ARMOR_FOOT", &footArmor, assassin);
+    // equipment.display();
+
+    // cout << "PENDANT" << endl;
+    // equipment.equipItem("PENDANT", &excalibur, assassin);
+    // equipment.equipItem("PENDANT", &phoenixPendant, assassin);
+    // equipment.equipItem("PENDANT", &manaPotion, assassin);
+    // equipment.equipItem("PENDANT", &fireArmor, assassin);
+    // equipment.equipItem("PENDANT", &dragonArmor, assassin);
+    // equipment.equipItem("PENDANT", &footArmor, assassin);
+    // equipment.display();
+
+    // DEBUG EQUIP ITEM
+    // BELOM DIKELOMPOKIN BERDASARKAN SLOTS YANG BENAR
+    // MASIH BISA PAKE POTION
+    // MASIH BISA KE DOUBLE PAKENYA, KALO DI EQUIP MASIH BISA DI EQUIP ULANG
+
+    // cout << "===========UNEQUIP ITEM==============" << endl;
+    // cout << "WEAPON" << endl;
+    // testing equip item tidak sesuai tempatnya
+    // equipment.unequipItem("WEAPON", assassin);
+    // equipment.unequipItem("WEAPON", assassin);
+    // equipment.display();
+    // equipment.unequipItem("ARMOR_HEAD", assassin);
+    // equipment.unequipItem("ARMOR_HEAD", assassin);
+    // equipment.display();
+    // equipment.unequipItem("ARMOR_BODY", assassin);
+    // equipment.unequipItem("ARMOR_BODY", assassin);
+    // equipment.display();
+    // equipment.unequipItem("ARMOR_FOOT", assassin);
+    // equipment.unequipItem("ARMOR_FOOT", assassin);
+    // equipment.display();
+    // equipment.unequipItem("PENDANT", assassin);
+    // equipment.unequipItem("PENDANT", assassin);
+    // equipment.display();
+
+    // DEBUG UNEQUIP ITEM
+    // NO ERROR
+
+    // cout << "==============================TESTING SHOP ITEM===============================" << endl;
+    // // === TEST GETTERS ===
+    // std::cout << "[GETTERS]" << std::endl;
+    // std::cout << "Mana Potion stock: " << manaPotionShop.getStock() << std::endl;
+    // std::cout << "Excalibur base price: " << excaliburShop.getbasePrice() << std::endl;
+    // std::cout << "Dragon Armor item name: " << dragonArmorShop.getItem()->getItemName() << std::endl;
+
+    // === TEST addStock ===
+    // std::cout << "\n[ADD STOCK]" << std::endl;
+    // manaPotionShop.addStock(5);
+    // std::cout << "New Mana Potion stock: " << manaPotionShop.getStock() << std::endl;
+
+    // // === TEST removeStock ===
+    // std::cout << "\n[REMOVE STOCK]" << std::endl;
+    // excaliburShop.removeStock(3);
+    // std::cout << "Excalibur remaining stock: " << excaliburShop.getStock() << std::endl;
+
+    // // === TEST setStock ===
+    // std::cout << "\n[SET STOCK]" << std::endl;
+    // dragonArmorShop.setStock(15);
+    // std::cout << "Dragon Armor new stock: " << dragonArmorShop.getStock() << std::endl;
+
+    // // === TEST getBuyPrice and getSellPrice ===
+    // std::cout << "\n[PRICING]" << std::endl;
+    // double base = manaPotionShop.getbasePrice();
+    // std::cout << "Buy Price: " << manaPotionShop.getBuyPrice(base) << std::endl;
+    // std::cout << "Sell Price: " << manaPotionShop.getSellPrice(base) << std::endl;
+
+    cout << "==========================TEST INVENTORY=======================" << endl;
+    Inventory<Item> inventory;
+
+    inventory.addItem(&excalibur, 9);
+    inventory.addItem(&footArmor, 3);
+    // inventory.displayGrid();
+    // inventory.removeItem(&excalibur, 0);
+    // inventory.displayGrid();
+    // std::cout << "\n[TEST 1] Tambah item valid\n";
+    // inventory.displayGrid();
+    // inventory.addItem(&excalibur, 10);
+    // inventory.addItem(&manaPotion, 5);
+    // inventory.addItem(&dragonArmor, 1);
+    // inventory.displayGrid();
+
+    // std::cout << "\n[TEST 2] Tambah item dengan stock negatif (harus gagal)\n";
+    // inventory.addItem(&fireArmor, -3);
+
+    // std::cout << "\n[TEST 3] Tambah item yang sama (harus stacking)\n";
+    // inventory.addItem(&excalibur, 2048); // akan stack ke slot sama jika cukup
+
+    // std::cout << "\n[TEST 4] Inventory penuh (simulasi)\n";
+    // for (int i = 0; i < ROWS * COLS; ++i)
+    // {
+    //     inventory.addItem(&footArmor, 1);
+    // }
+
+    // std::cout << "\n[TEST 5] Display inventory grid:\n";
+    // inventory.displayGrid();
+
+    // int stock = manaPotionShop.getStock();
+    // inventory.addItem(manaPotionShop.getItem(), stock);
+    // manaPotionShop.setStock(stock);
+
+    // testing additem minus (done)
+    // testing additem >= 64 (done)
+    // testing removeitem minus (done)
+    // testing removeitem lebih dari stock (done)
+
+    Shop shop;
+    shop.addStock(&manaPotionShop, 10);
+    shop.addStock(&excaliburShop, 5);
+    shop.addStock(&dragonArmorShop, 3);
+    shop.addStock(&dragonArmorShop, 3);
+
+    // Display Shop Items
+    std::cout << "Shop Stock:" << std::endl;
+    shop.displayStock();
+
+    // Create Character and Inventory
+
+    // Testing Buying and Selling items
+    std::cout << "\nBuying items from shop..." << std::endl;
+    shop.buyItem("MNP", assassin, inventory, 5); // Buy 5 Mana Potions
+    shop.buyItem("EXC", assassin, inventory, 2); // Buy 2 Excalibur
+
+    // Show Inventory after buying
+    std::cout << "\nInventory after buying:" << std::endl;
+    inventory.displayGrid();
+
+    // Testing Selling Items
+    std::cout << "\nSelling items back to shop..." << std::endl;
+    shop.sellItem(manaPotion, assassin, inventory, 2); // Sell 2 Mana Potions
+    shop.sellItem(excalibur, assassin, inventory, 1);  // Sell 1 Excalibur
+    shop.sellItem(footArmor, assassin, inventory, 1);
+    // Show Inventory after selling
+    std::cout << "\nInventory after selling:" << std::endl;
+    inventory.displayGrid();
+    cout << endl;
+
+    // Final shop stock after transactions
+    std::cout << "\nFinal Shop Stock:" << std::endl;
+    shop.displayStock();
+
+    // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 }

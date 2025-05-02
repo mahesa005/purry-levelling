@@ -28,8 +28,8 @@ public:
    double getBuyPrice(double basePrice) const;
    double getSellPrice(double basePrice) const;
    Item *getItem() { return item; }
-   void addStock(int stock);
-   void removeStock(int stock);
+   void addStock(int amount);
+   void removeStock(int amount);
    // Menambah item ke inventaris
    // void addItem(Item *item, Character &Character);
    // // Menghapus item dari inventaris berdasarkan ID

@@ -12,8 +12,10 @@ void ShopItem::setStock(int stock)
 {
    this->stock = stock;
 }
+
 double ShopItem::getBuyPrice(double basePrice) const
 {
+   string rarity = item->getRarity(); // Ambil rarity dari item
    if (rarity == "S")
       return basePrice * 50;
    if (rarity == "A")
@@ -36,35 +38,10 @@ double ShopItem::getSellPrice(double basePrice) const
 
 void ShopItem::addStock(int amount)
 {
-   int stock = stock + amount;
+   stock += amount;
 }
+
 void ShopItem::removeStock(int amount)
 {
-   int stock = stock - amount;
+   stock -= amount;
 }
-
-// void ShopItem::addItem(Item *item, Character &character)
-// {
-//    if (item)
-//    {
-//       inventory.push_back(std::move(item));
-//       std::cout << "Item " << inventory.back()->getItemID() << " ditambahkan ke inventaris ShopItem." << std::endl;
-//    }
-// }
-
-// // Menghapus item dari inventaris berdasarkan ID
-// std::unique_ptr<Item> ShopItem::removeItem(const std::string &itemID, Character &character)
-// {
-//    for (auto it = inventory.begin(); it != inventory.end(); ++it)
-//    {
-//       if ((*it)->getItemID() == itemID)
-//       {
-//          std::unique_ptr<Item> item = std::move(*it);
-//          inventory.erase(it);
-//          std::cout << "Item " << itemID << " dihapus dari inventaris ShopItem." << std::endl;
-//          return item;
-//       }
-//    }
-//    std::cout << "Item " << itemID << " tidak ditemukan di inventaris ShopItem!" << std::endl;
-//    return nullptr;
-// }
