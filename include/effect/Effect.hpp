@@ -34,7 +34,8 @@ public:
     void setName(string name);
     void setDescription(string description);
 
-    virtual void apply(Unit &target, Unit &source) = 0;
+    virtual void apply(Unit &target, Unit &source);
+    virtual void apply(Unit &target);
     virtual void remove(Unit &target) = 0;
     void displayEffect();
 };
@@ -170,6 +171,95 @@ public:
     Effect *clone() const override;
 
     void apply(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
+};
+
+class detoxification : public Effect
+{
+
+public:
+    detoxification(); // menghilangkan semua efek negatif
+    ~detoxification();
+    Effect *clone() const override;
+    void apply(Unit &target) override;
+
+    void remove(Unit &target) override;
+};
+
+class dragonsFear : public Effect // mengurangi 50% damage selama 3 turn
+{
+public:
+    dragonsFear();
+    ~dragonsFear();
+    Effect *clone() const override;
+
+    void apply(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
+};
+
+class manaShield : public Effect // meningkatkan defense 50% selama 3 turn, mengurangi mana 20% setiap turn
+{
+public:
+    manaShield();
+    ~manaShield();
+    Effect *clone() const override;
+
+    void apply(Unit &target, Unit &source) override;
+    void remove(Unit &target) override;
+};
+
+class frostBurn : public Effect // Serangan memiliki 30% chance memicu salah satu efek acak: Burn atau Freeze
+{
+public:
+    frostBurn();
+    ~frostBurn();
+    Effect *clone() const override;
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class eternalLife : public Effect //+5% regenerasi HP & MP setiap turn
+{
+public:
+    eternalLife();
+    ~eternalLife();
+    Effect *clone() const override;
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class tearsOfTheMoon : public Effect //+30% health regen
+{
+public:
+    tearsOfTheMoon();
+    ~tearsOfTheMoon();
+    Effect *clone() const override;
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class sebastiansLuckyTooth : public Effect // give 1 chance to revive
+{
+public:
+    sebastiansLuckyTooth();
+    ~sebastiansLuckyTooth();
+    Effect *clone() const override;
+
+    void apply(Unit &target) override;
+    void remove(Unit &target) override;
+};
+
+class kenanRizz : public Effect // debuff every stats of the enemy for 4 turn
+{
+public:
+    kenanRizz();
+    ~kenanRizz();
+    Effect *clone() const override;
+
+    void apply(Unit &target) override;
     void remove(Unit &target) override;
 };
 

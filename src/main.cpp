@@ -2,8 +2,8 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include <thread> 
-#include <chrono> 
+#include <thread>
+#include <chrono>
 
 #include "../include/skill/Skill.hpp"
 #include "../include/unit/Unit.hpp"
@@ -123,10 +123,10 @@ using namespace std;
 //         Goblin goblin(10);
 //         Skeleton skeleton(15);
 //         Orc orc(20);
-    
+
 //         // Menyimpan semua Mob dalam vector
 //         vector<Mob*> mobs = {&slime, &goblin, &skeleton, &orc};
-    
+
 //         // Menampilkan status awal setiap Mob
 //         cout << "-- Status Awal Mob --\n";
 //         for (size_t i = 0; i < mobs.size(); i++) {
@@ -140,26 +140,26 @@ using namespace std;
 //         // for (size_t i = 0; i < activeEffects.size(); i++) {
 //         //     activeEffects[i]->displayEffect();
 //         // }
-    
+
 //         // Tes penggunaan skill oleh setiap Mob
 //         cout << "\n-- Mob Menggunakan Skill --\n";
 //         slime.useSkill(&slime.getSkills().front(), goblin);
 //         goblin.useSkill(&goblin.getSkills().front(), skeleton);
 //         skeleton.useSkill(&skeleton.getSkills().front(), orc);
 //         orc.useSkill(&orc.getSkills().front(), slime);
-    
+
 //         // Tes aksi turn untuk setiap Mob
 //         cout << "\n-- Mob Melakukan Aksi (Turn) --\n";
 //         for (size_t i = 0; i < mobs.size(); i++) {
 //             mobs[i]->turn(*mobs[(i + 1) % mobs.size()]); // Target adalah Mob berikutnya dalam daftar
 //         }
-    
+
 //         // Tes level up untuk setiap Mob
 //         cout << "\n-- Mob Level Up --\n";
 //         for (size_t i = 0; i < mobs.size(); i++) {
 //             mobs[i]->levelUp(mobs[i]->getLevel() + 5); // Naikkan level setiap Mob sebanyak 5
 //         }
-    
+
 //         // Menampilkan status akhir setiap Mob
 //         cout << "\n-- Status Akhir Mob --\n";
 //         for (size_t i = 0; i < mobs.size(); i++) {
@@ -169,43 +169,44 @@ using namespace std;
 //     return 0;
 // }
 
-int main() {
+int main()
+{
     //  // Membuat karakter dan mob
     //  Fighter fighter("SiPetarung");
     //  Slime slime(5);
- 
+
     //  cout << "-- Pertarungan Dimulai --" << endl;
     //  cout << fighter.getName() << " vs " << slime.getName() << endl;
- 
+
     //  // Loop pertarungan
     //  while (fighter.getHealth() > 0 && slime.getHealth() > 0) {
     //      cout << "\n--- Giliran Fighter ---" << endl;
     //      if (fighter.getCurrMana() >= fighter.getSkills().front().getManaCost()) {
     //          fighter.useSkill(&fighter.getSkills().front(), slime);
-             
+
     //      } else {
     //          fighter.attack(slime);
     //      }
- 
+
     //      if (slime.getHealth() <= 0) {
     //          cout << slime.getName() << " telah dikalahkan!" << endl;
     //          break;
     //      }
- 
+
     //      cout << "\n--- Giliran Slime ---" << endl;
     //      slime.turn(fighter);
- 
+
     //      if (fighter.getHealth() <= 0) {
     //          cout << fighter.getName() << " telah dikalahkan!" << endl;
     //          break;
     //      }
- 
+
     //      // Menampilkan status setelah setiap giliran
     //      cout << "\n-- Status Setelah Giliran --" << endl;
     //      cout << fighter.getName() << " HP=" << fighter.getHealth() << " Mana=" << fighter.getCurrMana() << endl;
     //      cout << slime.getName() << " HP=" << slime.getHealth() << " Mana=" << slime.getCurrMana() << endl;
     //  }
- 
+
     //  cout << "\n-- Pertarungan Selesai --" << endl;
     //  if (fighter.getHealth() > 0) {
     //      cout << fighter.getName() << " memenangkan pertarungan!" << endl;
@@ -220,14 +221,14 @@ int main() {
     // {
     //     fighter.getActiveEffects()[i]->displayEffect();
     // }
-    
+
     // cout<< " ========================" << endl;
     // fighter.getActiveEffects()[0]->apply(fighter, slime);
     // for (int i = 0; i < fighter.getActiveEffects().size(); i++)
     // {
     //     fighter.getActiveEffects()[i]->displayEffect();
     // }
-    
+
     // cout<< " ========================" << endl;
     // fighter.getActiveEffects()[0]->apply(fighter, slime);
     // for (int i = 0; i < fighter.getActiveEffects().size(); i++)
@@ -305,11 +306,11 @@ int main() {
 ⠄⠃⠀⢌⠢⣸⣟⣯⣿⢯⣿⢯⣿⢯⣟⣿⢾⣟⣿⣷⡆⠀⠸⣷⡿⣾⢯⣿⣻⢿⡆⢹⣿⣽⢿⣯⣿⣻⣽⡾⣟⣿⡽⣷⣻⡿⣽⡿⣾⣿⠋⣹⣿⣽⡾⣟⣷⡿⣯⣿⢁⣿⣟⣾⣟⣾⢿⣽⡿⣽⣿⣳⡿⣞⣿⣽⣻
 ⠀⠀⠌⡐⣲⡿⣯⢿⡾⣟⣯⣿⢯⣿⣻⣾⣟⣯⣷⢿⡃⠀⠀⢻⣽⣿⣻⢷⣿⣻⣿⡄⠹⠿⣻⣾⢷⣟⣯⣿⢿⣽⣻⣟⣷⣿⣻⣽⠗⠃⣼⣿⣻⣞⣿⢿⣽⣻⣽⠇⣸⣿⢾⣟⣾⢿⣯⣷⢿⣟⣾⣽⣟⣿⣽⣯⢿
 ⠀⡈⢰⡱⣯⣽⣫⢿⡽⣯⣛⣾⢿⣽⡷⣿⢾⣻⣾⢿⡷⠀⠀⠈⢻⣾⣟⣿⡾⣟⣾⣿⡀⢆⡁⡉⠛⢯⣿⠾⣟⣯⣷⡿⣽⣾⠟⡁⠌⣲⣿⣳⣿⣻⣾⢿⣽⣟⡯⢰⣿⣻⣯⣿⢯⣿⣳⣿⣯⣿⣽⡾⣟⣾⣷⣻⣿
-    )" << RESET<< endl;
+    )" << RESET
+         << endl;
     string dungeonClass = "E";
     Dungeon dungeon(fighter, dungeonClass);
     dungeon.startDungeon();
 
-
     return 0;
- }
+}

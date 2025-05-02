@@ -71,6 +71,16 @@ bool Effect::operator==(const Effect &other) const
     return (name == other.name && description == other.description && duration == other.duration && remainingDuration == other.remainingDuration);
 }
 
+void Effect::apply(Unit &target, Unit &source)
+{
+    cout << "[Default Effect Called] " << name << " applied to " << target.getName() << endl;
+}
+
+void Effect::apply(Unit &target)
+{
+    cout << "[Default Effect Called] " << name << " applied to " << target.getName() << endl;
+}
+
 void Effect::displayEffect()
 {
     cout << BOLD << CYAN << "📛 Effect Name: " << RESET << name << endl;
@@ -279,7 +289,7 @@ void infernalCurse::apply(Unit &target, Unit &source)
     }
 }
 
-void infernalCurse::remove(Unit &target) 
+void infernalCurse::remove(Unit &target)
 {
     target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
@@ -308,7 +318,6 @@ void witheringTouch::remove(Unit &target)
     target.removeActiveEffect(this);
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
-
 
 Effect *healByStrength::clone() const
 {

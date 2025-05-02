@@ -1,8 +1,11 @@
 #include "../../../include/unit/mob/Mob.hpp" // Adjusted the path based on the actual location of Mob.hpp
 #include "../../../include/utils/Rng.hpp" 
+#include "../../../include/item/Potion.hpp" // Include the header file for Potion
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <fstream> // Include this header for std::ifstream
+#include <sstream> // Include this header for std::istringstream
 
 
 
@@ -21,7 +24,8 @@ Mob::Mob( // user defined constructor
     int intelligence,
     int ExpDrop,
     float skillProbability
-) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage, strength, agility, intelligence)
+
+) : Unit(name, health, level, max_health,health_rgn,curr_mana,max_mana,mana_rgn,atk_damage,strength, agility, intelligence)
 {
     this->ExpDrop=ExpDrop;
     this->skillProbability=skillProbability;
@@ -33,38 +37,15 @@ Mob::~Mob(){}
 int Mob::getMobExpDrop(){
     return ExpDrop;
 }
-int Mob::getMobskillProbability(){
+float Mob::getMobskillProbability(){
     return skillProbability;
 }
 
 void Mob::setMobExpDrop(int ExpDrop){
     this->ExpDrop=ExpDrop;
 }
-void Mob::setMobskillProbability(int skillProbability){
+void Mob::setMobskillProbability(float skillProbability){
     this->skillProbability=skillProbability;
-}
-
-void Mob::displayMob() const {
-    std::cout << "Name: " << name << std::endl;
-    std::cout << "Level: " << level << std::endl;
-    std::cout << "Health: " << health << " / " << maxHealth << std::endl;
-    std::cout << "Health Regen: " << healthRgn << std::endl;
-    std::cout << "Mana: " << currMana << " / " << maxMana << std::endl;
-    std::cout << "Mana Regen: " << manaRgn << std::endl;
-    std::cout << "Attack Damage: " << atkDamage << std::endl;
-    std::cout << "Strength: " << strength << std::endl;
-    std::cout << "Agility: " << agility << std::endl;
-    std::cout << "Intelligence: " << intelligence << std::endl;
-    std::cout << "Experience Drop: " << ExpDrop << std::endl;
-
-    std::cout << "Skills: ";
-    for (size_t i = 0; i < skills.size(); i++) {
-        std::cout << skills[i].getName();
-        if (i < skills.size() - 1) {
-            std::cout << ", "; 
-        }
-    }
-    std::cout << std::endl;
 }
 
 void Mob::rageEffect() {
@@ -122,11 +103,6 @@ void Mob::turn(Unit& target) {
 }
 
 void Mob::levelUp(int newLevel) {
-    if (newLevel > 100) {
-        std::cout << name << " cannot level up beyond level 100!" << std::endl;
-        return; // Prevent leveling up if level exceeds 100
-    }
-
     // Set new level
     level = newLevel;
 
@@ -160,6 +136,56 @@ void Mob::levelUp(int newLevel) {
     }
 }
 
+void Mob::addLootItem(std::string itemID, float probability) {
+    itemDropProbabilities[itemID] = probability;
+}
+
+void Mob::displayLootProbabilities() const {
+    std::cout << "Loot Probabilities for " << name << ":\n";
+    
+    for (size_t i = 0; i < itemDropProbabilities.size(); ++i) {
+        auto it = std::next(itemDropProbabilities.begin(), i);  // Move the iterator to the i-th element
+        std::cout << "Item: " << it->first << ", Probability: " << it->second << std::endl;
+    }
+}
+
+void Mob::displayInfo() const {
+    displayInfo();
+    std::cout << "Experience Drop: " << ExpDrop << std::endl;
+}
+
+void loadLootFromFile(const std::string& filename, std::vector<Mob*>& mobs) {
+    std::ifstream file(filename);
+    std::string line;
+
+    if (!file.is_open()) {
+        std::cerr << "Failed to open file: " << filename << std::endl;
+        return;
+    }
+
+    while (std::getline(file, line)) {
+        // Skip comments and empty lines
+        if (line.empty() || line[0] == '#') {
+            continue;
+        }
+
+        std::istringstream stream(line);
+        std::string mobName, itemID;
+        float probability;
+
+        // Parse each line to extract mob name, item ID, and probability
+        stream >> mobName >> itemID >> probability;
+
+        // Find the corresponding Mob object and add the item
+        for (auto& mob : mobs) {
+            if (mob->getName() == mobName) {
+                mob->addLootItem(itemID, probability);
+            }
+        }
+    }
+
+    file.close();
+}
 
 // // ==============================================================================================================================
 
@@ -173,12 +199,13 @@ Slime::Slime(int level)
         300,                // curr_mana
         350,                // max_mana
         30,                 // mana_rgn
-        120,                // atk_damage
-        50,                 // strength
-        200,                // agility
-        40,                 // intelligence
+        60,                // atk_damage
+        10,                 // strength
+        60,                // agility
+        30,                 // intelligence
         100,                // ExpDrop
         0.2f                // skillProbability
+
     ) 
 {
     // Add skills
@@ -186,6 +213,9 @@ Slime::Slime(int level)
     Skill Acidic_Corrosion("Acidic Corrosion", 50, 0, 200, 1, acidicCorrosionEffect);
     this->skills.push_back(Acidic_Corrosion);
 
+    std::vector<std::string> potionEffects = {"Health_Regeneration"};
+    Potion manaPotion("MNP", "Mana_Potion", "C", 0.0, potionEffects);
+    
     // Print spawn message
     std::cout << name << " level " << level << " has been spawned!" << std::endl;
 
@@ -206,12 +236,13 @@ Goblin::Goblin(int level)
         150,                // curr_mana
         200,                // max_mana
         15,                 // mana_rgn
-        200,                // atk_damage
-        200,                // strength
-        80,                 // agility
-        50,                 // intelligence
+        70,                // atk_damage
+        40,                // strength
+        20,                 // agility
+        10,                 // intelligence
         150,                // ExpDrop
         0.2f                // skillProbability
+
     ) 
 {
     // Add skills
@@ -238,12 +269,13 @@ Skeleton::Skeleton(int level)
         250,                // curr_mana
         300,                // max_mana
         20,                 // mana_rgn
-        130,                // atk_damage
-        40,                 // strength
-        80,                 // agility
-        200,                // intelligence
+        80,                // atk_damage
+        30,                 // strength
+        10,                 // agility
+        60,                // intelligence
         120,                // ExpDrop
         0.25f               // skillProbability
+
     ) 
 {
     // Add skills
@@ -270,12 +302,13 @@ Orc::Orc(int level)
         100,                // curr_mana
         150,                // max_mana
         10,                 // mana_rgn
-        170,                // atk_damage
-        120,                // strength
-        50,                 // agility
-        40,                 // intelligence
+        65,                // atk_damage
+        40,                // strength
+        20,                 // agility
+        30,                 // intelligence
         200,                // ExpDrop
         0.15f               // skillProbability
+
     ) 
 {
     // Add skills

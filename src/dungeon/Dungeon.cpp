@@ -15,7 +15,6 @@
 Dungeon::Dungeon(Unit &player, string &dungeonClass) : player(player), dungeonClass(dungeonClass)
 {
     float doubleDungeonChance = randomFloat01();
-    cout << "Double Dungeon Chance: " << doubleDungeonChance << endl;
     if (doubleDungeonChance < 0.1)
     {
         isDoubleDungeon = true;

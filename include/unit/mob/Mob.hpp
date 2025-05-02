@@ -3,6 +3,7 @@
 #include "../Unit.hpp"
 #include "../../skill/Skill.hpp"
 #include "../../effect/Effect.hpp"
+#include "../../item/Item.hpp"
 #include <vector>
 #include <string>
 #include <map>
@@ -11,6 +12,7 @@ class Mob : public Unit {
     protected:
         int ExpDrop;
         float skillProbability;
+        std::map<std::string, float> itemDropProbabilities;
 
     public:
 
@@ -33,10 +35,10 @@ class Mob : public Unit {
         virtual ~Mob();
 
         int getMobExpDrop();
-        int getMobskillProbability();
+        float getMobskillProbability();
 
         void setMobExpDrop(int ExpDrop);
-        void setMobskillProbability(int skillProbability);
+        void setMobskillProbability(float skillProbability);
         
         void displayMob() const;
 
@@ -45,8 +47,15 @@ class Mob : public Unit {
         void turn(Unit& target);
         void levelUp(int level);
 
+        void addLootItem(std::string itemID, float probability);
+        void displayLootProbabilities() const ;
+
+
+        void displayInfo() const;
+
 };
 
+void loadLootFromFile(const std::string& filename, std::vector<Mob*>& mobs);
 
 class Slime : public Mob {
     public:

@@ -165,10 +165,6 @@ Chamber::Chamber(Unit &player, string &dungeonClass, bool isBoss, bool isDoubleD
         {
             enemyType = randomIntInRange(1, 4);
             level = randomIntInRange(0, 10);
-            cout << "Level before double dungeon: " << level << endl;
-            if (isDoubleDungeon)
-                level *= 2;
-            cout << "Level after double dungeon: " << level << endl;
             if (enemyType == 1)
             {
                 enemies.push_back(new Goblin(level));
