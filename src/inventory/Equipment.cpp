@@ -29,6 +29,7 @@ void Equipment::equipItem(const std::string &slot, std::unique_ptr<Item> item, U
    }
    // Tambahkan efek item baru ke unit
    item->useItem(unit);
+
    // Ganti item lama
    slots[slot] = std::move(item);
 }
@@ -42,11 +43,27 @@ void Equipment::unequipItem(const std::string &slot, Unit &unit)
       it->second.reset();          // hapus item dari map (unique_ptr)
       std::cout << "Unequipped " << slot << std::endl;
    }
-   // belum masuk ke invent
    else
    {
       std::cout << "No item equipped in slot: " << slot << std::endl;
    }
+}
+
+void Equipment::unequipItem(const std::string &slot, Character &character)
+{
+   if (slots.find(slot) == slots.end() || !slots[slot])
+   {
+      std::cout << "No item equipped in slot: " << slot << std::endl;
+      return;
+   }
+
+   // Menghapus efek dari karakter
+   slots[slot]->unuseItem(character);
+
+   // Lepaskan item
+   slots[slot].reset();
+
+   std::cout << "Unequipped item from slot: " << slot << std::endl;
 }
 
 Item *Equipment::getItem(const std::string &slot) const

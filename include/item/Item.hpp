@@ -8,6 +8,7 @@
 #include <string_view>
 #include "../include/effect/Effect.hpp"
 #include "../include/unit/Unit.hpp"
+#include "../include/unit/character/Character.hpp"
 #include "../include/effect/Effect.hpp"
 
 /*Implemen Item :
@@ -103,15 +104,10 @@ public:
    virtual double getScaledStat() const = 0;
 
    virtual std::unique_ptr<Item> clone() const;
+
+   // virtual void unuseItem(Character &character, Unit &target);
+   // virtual void useItem(Character &character, Unit &target);
+   // virtual void useItem(Character &character) = 0;
+   // virtual void unuseItem(Character &character) = 0;
 };
 #endif
-
-// Damage
-// Level factor = 1 + (AttackerLevel - TargetLevel) * 0.05
-
-// Damage = [(BaseDamage + WeaponDamage) * (1 + BuffMultiplier
-// + EffectMultiplier)] * CriticalMultiplier * RageMultiplier * LevelFactor%
-
-// FinalDamage = Damage * (1 - TargetDamageReduction)
-
-// BaseDamge = %ability * attackvirtual double getScaledStat() const = 0

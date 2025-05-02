@@ -1,173 +1,145 @@
-// #include "../../include/inventory/Inventory.hpp"
-// #include "../../include/item/Item.hpp"
-// #include <iostream>
-// #include <iomanip>
+#include "../../include/inventory/Inventory.hpp"
+#include "../../include/item/Item.hpp"
+#include <iostream>
+#include <iomanip>
 
-// Inventory::Inventory()
-// {
-//    // Initialize all slots as empty
-//    for (int i = 0; i < ROWS; ++i)
-//    {
-//       for (int j = 0; j < COLS; ++j)
-//       {
-//          backpack[i][j] = BackpackSlot();
-//          grid[i][j] = ItemSlot();
-//       }
-//    }
+template <typename T>
+Inventory<T>::Inventory()
+{
+   for (auto &row : grid)
+   {
+      for (auto &slot : row)
+      {
+         slot = std::make_pair(std::unique_ptr<T>(nullptr), 0);
+      }
+   }
+}
 
-//    // Initialize equipped items to nullptr
-//    equippedWeapon = nullptr;
-//    equippedHeadArmor = nullptr;
-//    equippedBodyArmor = nullptr;
-//    equippedLegArmor = nullptr;
-//    equippedPendant = nullptr;
-// }
+template <typename T>
+void Inventory<T>::addItem(std::unique_ptr<T> item, size_t row, size_t col)
+{
+   if (!item)
+   {
+      std::cout << "Cannot add null item" << std::endl;
+      return;
+   }
+   if (row >= ROWS || col >= COLS)
+   {
+      std::cout << "Invalid grid position: (" + std::to_string(row) + ", " + std::to_string(col) + ")" << std::endl;
+      return;
+   }
 
-// bool Inventory::addItem(std::unique_ptr<Item> item, size_t row, size_t col)
-// {
-//    if (row >= ROWS || col >= COLS)
-//    {
-//       std::cout << "Invalid slot position!\n";
-//       return false;
-//    }
+   Slot &slot = grid[row][col];
+   if (!slot.first)
+   {
+      slot.first = std::move(item);
+      slot.second = 1; // 1 diganti stoknya
+      return;
+      std::cout << "item berhasil ditambahkan slot (" << "," << row << "," << ")" << std::endl;
+   }
+   else if (slot.first->getItemID() == item->getItemID() && slot.second < MAX_STACK)
+   {
+      slot.second++; // slot.seconndnya tambahin += stock yang dimasukkin
+      std::cout << "item berhasil ditambahkan slot (" << "," << row << "," << ")" << std::endl;
+   }
+   else
+   {
+      std::cout << "Cannot add item to slot (" + std::to_string(row) + ", " + std::to_string(col) + "): slot occupied or stack limit reached" << std::endl;
+   }
+}
 
-//    // Check if slot is empty
-//    if (!backpack[row][col].item)
-//    {
-//       backpack[row][col].item = std::move(item);
-//       backpack[row][col].quantity = 1;
-//       return true;
-//    }
+template <typename T>
+void Inventory<T>::removeItem(size_t row, size_t col, int count)
+{
+   if (row >= ROWS || col >= COLS)
+   {
+      std::cout << "Invalid grid position: (" + std::to_string(row) + ", " + std::to_string(col) + ")";
+   }
+   if (count <= 0)
+   {
+      std::cout << "Invalid count: " + std::to_string(count);
+   }
 
-//    // If slot contains item, increase quantity if item is the same
-//    if (backpack[row][col].item->getItemID() == item->getItemID() && backpack[row][col].quantity < MAX_STACK)
-//    {
-//       backpack[row][col].quantity++;
-//       return true;
-//    }
+   Slot &slot = grid[row][col];
+   if (!slot.first)
+   {
+      std::cout << "No item at position: (" + std::to_string(row) + ", " + std::to_string(col) + ")";
+   }
+   if (slot.second < count)
+   {
+      std::cout << "Not enough items at position: (" + std::to_string(row) + ", " + std::to_string(col) + ")";
+   }
 
-//    std::cout << "Slot is already occupied or max stack reached!\n";
-//    return false;
-// }
+   slot.second -= count;
+   if (slot.second == 0)
+   {
+      slot.first.reset();
+   }
+}
 
-// Inventory &Inventory::operator+(std::unique_ptr<Item> item)
-// {
-//    for (int i = 0; i < ROWS; ++i)
-//    {
-//       for (int j = 0; j < COLS; ++j)
-//       {
-//          if (!backpack[i][j].item)
-//          {
-//             backpack[i][j].item = std::move(item);
-//             backpack[i][j].quantity = 1;
-//             return *this;
-//          }
-//       }
-//    }
+template <typename T>
+void Inventory<T>::displayGrid() const
+{
+   std::cout << "\n===================[Inventory Grid (4x8)]====================\n";
+   for (size_t row = 0; row < ROWS; ++row)
+   {
+      for (size_t col = 0; col < COLS; ++col)
+      {
+         const auto &slot = grid[row][col];
+         if (slot.first)
+         {
+            std::string display = "[" + slot.first->getItemID() + ":" + std::to_string(slot.second);
+            display += "]";
+            std::cout << std::setw(5) << std::left << display;
+         }
+         else
+         {
+            std::cout << std::setw(5) << std::left << "[Empty]";
+         }
+      }
+      std::cout << "\n";
+   }
+   std::cout << "============================================================\n";
+}
 
-//    throw std::runtime_error("Inventory is full!");
-// }
+template <typename T>
+Inventory<T> &Inventory<T>::operator+(std::unique_ptr<T> item)
+{
+   if (!item)
+   {
+      std::cout << "Cannot add null item";
+   }
 
-// void Inventory::removeItem(size_t row, size_t col, int count)
-// {
-//    if (row >= ROWS || col >= COLS)
-//    {
-//       std::cout << "Invalid slot position!\n";
-//       return;
-//    }
+   for (size_t row = 0; row < ROWS; ++row)
+   {
+      for (size_t col = 0; col < COLS; ++col)
+      {
+         auto &slot = grid[row][col];
+         if (slot.first && slot.first->getItemID() == item->getItemID() && slot.second < MAX_STACK)
+         {
+            slot.second++;
+            return *this;
+         }
+      }
+   }
+   for (size_t row = 0; row < ROWS; ++row)
+   {
+      for (size_t col = 0; col < COLS; ++col)
+      {
+         auto &slot = grid[row][col];
+         if (!slot.first)
+         {
+            slot.first = std::move(item);
+            slot.second = 1;
+            return *this;
+         }
+      }
+   }
 
-//    if (backpack[row][col].item && backpack[row][col].quantity >= count)
-//    {
-//       backpack[row][col].quantity -= count;
-//       if (backpack[row][col].quantity == 0)
-//       {
-//          backpack[row][col].item = nullptr;
-//       }
-//    }
-//    else
-//    {
-//       std::cout << "Not enough quantity to remove!\n";
-//    }
-// }
+   std ::cout << "Inventory is full";
+}
 
-// void Inventory::equipItem(const std::string &itemID)
-// {
-//    for (int i = 0; i < ROWS; ++i)
-//    {
-//       for (int j = 0; j < COLS; ++j)
-//       {
-//          if (backpack[i][j].item && backpack[i][j].item->getItemID() == itemID)
-//          {
-//             std::unique_ptr<Item> item = std::move(backpack[i][j].item);
-
-//             // Equip the item based on its type
-//             if (dynamic_cast<Weapon *>(item.get()))
-//             {
-//                equippedWeapon = std::unique_ptr<Weapon>(dynamic_cast<Weapon *>(item.release()));
-//             }
-//             else if (auto *armor = dynamic_cast<Armor *>(item.get()))
-//             {
-//                if (armor->getArmorType() == "Head")
-//                {
-//                   equippedHeadArmor = std::unique_ptr<Armor>(dynamic_cast<Armor *>(item.release()));
-//                }
-//                else if (armor->getArmorType() == "Body")
-//                {
-//                   equippedBodyArmor = std::unique_ptr<Armor>(dynamic_cast<Armor *>(item.release()));
-//                }
-//                else if (armor->getArmorType() == "Leg")
-//                {
-//                   equippedLegArmor = std::unique_ptr<Armor>(dynamic_cast<Armor *>(item.release()));
-//                }
-//             }
-//             else if (dynamic_cast<Pendant *>(item.get()))
-//             {
-//                equippedPendant = std::unique_ptr<Pendant>(dynamic_cast<Pendant *>(item.release()));
-//             }
-//             else
-//             {
-//                std::cout << "Item cannot be equipped!\n";
-//                return;
-//             }
-
-//             // Remove item from backpack after equipping it
-//             backpack[i][j].item = nullptr;
-//             backpack[i][j].quantity = 0;
-//             grid[i][j] = ItemSlot(); // Reset grid
-//             return;
-//          }
-//       }
-//    }
-
-//    std::cout << "Item not found in inventory!\n";
-// }
-
-// void Inventory::displayGrid() const
-// {
-//    std::cout << "=================== Inventory ===================\n";
-//    for (int i = 0; i < ROWS; ++i)
-//    {
-//       for (int j = 0; j < COLS; ++j)
-//       {
-//          if (backpack[i][j].item)
-//          {
-//             std::cout << "Slot[" << i << "][" << j << "]: " << backpack[i][j].item->getItemName()
-//                       << " (x" << backpack[i][j].quantity << ")\n";
-//          }
-//          else
-//          {
-//             std::cout << "Slot[" << i << "][" << j << "]: Empty\n";
-//          }
-//       }
-//    }
-// }
-
-// void Inventory::displayEquipped() const
-// {
-//    std::cout << "\n===================[ Equipped Item ]====================\n";
-//    std::cout << "Weapon         : " << (equippedWeapon ? equippedWeapon->getItemName() : "-") << "\n";
-//    std::cout << "Armor (Kepala) : " << (equippedHeadArmor ? equippedHeadArmor->getItemName() : "-") << "\n";
-//    std::cout << "Armor (Badan)  : " << (equippedBodyArmor ? equippedBodyArmor->getItemName() : "-") << "\n";
-//    std::cout << "Armor (Kaki)   : " << (equippedLegArmor ? equippedLegArmor->getItemName() : "-") << "\n";
-//    std::cout << "Pendant        : " << (equippedPendant ? equippedPendant->getItemName() : "-") << "\n";
-// }
+template class Inventory<Armor>;
+template class Inventory<Weapon>;
+template class Inventory<Potion>;
+template class Inventory<Pendant>;

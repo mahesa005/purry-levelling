@@ -2,6 +2,7 @@
 #define CHARACTER_HPP
 
 #include "../Unit.hpp"
+#include "../include/unit/character/Character.hpp"
 
 class Character : public Unit
 {
