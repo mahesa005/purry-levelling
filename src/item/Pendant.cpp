@@ -49,7 +49,7 @@ void Pendant::unuseItem(Unit &unit)
    }
 }
 
-std::unique_ptr<Item> Pendant::clone() const
-{
-   return std::make_unique<Pendant>(*this);
-}
+// std::unique_ptr<Item> Pendant::clone() const
+// {
+//    return std::make_unique<Pendant>(*this);
+// }

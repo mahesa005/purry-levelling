@@ -82,7 +82,7 @@ void Armor::unuseItem(Unit &unit)
          effect->remove(unit, unit);
    }
 }
-std::unique_ptr<Item> Armor::clone() const
-{
-   return std::make_unique<Armor>(*this);
-}
+// std::unique_ptr<Item> Armor::clone() const
+// {
+//    return std::make_unique<Armor>(*this);
+// }

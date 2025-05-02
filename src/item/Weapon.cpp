@@ -72,7 +72,7 @@ void Weapon::displayItem() const
    std::cout << "Weapon: " << itemName << " (Damage: " << getScaledStat() << ")" << std::endl;
 }
 
-std::unique_ptr<Item> Weapon::clone() const
-{
-   return std::make_unique<Weapon>(*this);
-}
+// std::unique_ptr<Item> Weapon::clone() const
+// {
+//    return std::make_unique<Weapon>(*this);
+// }

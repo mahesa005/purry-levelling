@@ -25,7 +25,7 @@ public:
    void unuseItem(Unit &unit) override;
    std::string getArmorType() const;
    double getScaledStat() const override;
-   std::unique_ptr<Item> clone() const override;
+   // std::unique_ptr<Item> clone() const override;
 };
 
 #endif

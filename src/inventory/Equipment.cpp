@@ -20,13 +20,20 @@ Equipment::Equipment()
    slots["PENDANT"] = nullptr;
 }
 
-void Equipment::equipItem(const std::string &slot, std::unique_ptr<Item> item, Unit &unit)
+void Equipment::equipItem(const std::string &slot, Item *item, Unit &unit)
 {
    if (slots.find(slot) == slots.end())
    {
       std::cerr << "Invalid slot: " << slot << std::endl;
       return;
    }
+
+   // If there's an item already in this slot, remove its effect
+   if (slots[slot])
+   {
+      slots[slot]->unuseItem(unit);
+   }
+
    // Tambahkan efek item baru ke unit
    item->useItem(unit);
 
@@ -40,7 +47,8 @@ void Equipment::unequipItem(const std::string &slot, Unit &unit)
    if (it != slots.end() && it->second)
    {
       it->second->unuseItem(unit); // hilangkan efek
-      it->second.reset();          // hapus item dari map (unique_ptr)
+      delete it->second;
+      slots.erase(it); // hapus item dari map
       std::cout << "Unequipped " << slot << std::endl;
    }
    else
@@ -51,17 +59,21 @@ void Equipment::unequipItem(const std::string &slot, Unit &unit)
 
 void Equipment::unequipItem(const std::string &slot, Character &character)
 {
-   if (slots.find(slot) == slots.end() || !slots[slot])
+   auto it = slots.find(slot);
+   if (it == slots.end() || !it->second)
    {
       std::cout << "No item equipped in slot: " << slot << std::endl;
       return;
    }
 
-   // Menghapus efek dari karakter
-   slots[slot]->unuseItem(character);
+   // Hapus efek dari karakter
+   it->second->unuseItem(character);
 
-   // Lepaskan item
-   slots[slot].reset();
+   // Hapus item dari memori jika dialokasikan dengan 'new'
+   delete it->second;
+
+   // Hapus entry dari map
+   slots.erase(it);
 
    std::cout << "Unequipped item from slot: " << slot << std::endl;
 }
@@ -71,7 +83,7 @@ Item *Equipment::getItem(const std::string &slot) const
    auto it = slots.find(slot);
    if (it != slots.end() && it->second)
    {
-      return it->second.get();
+      return it->second;
    }
    return nullptr;
 }

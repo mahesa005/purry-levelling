@@ -46,7 +46,7 @@ void Potion::unuseItem(Unit &unit)
    // Potion tidak punya efek yang perlu dibatalkan
 }
 
-std::unique_ptr<Item> Potion::clone() const
-{
-   return std::make_unique<Potion>(*this);
-}
+// std::unique_ptr<Item> Potion::clone() const
+// {
+//    return std::make_unique<Potion>(*this);
+// }

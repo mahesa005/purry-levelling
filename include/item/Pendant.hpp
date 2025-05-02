@@ -15,7 +15,7 @@ public:
    void useItem(Unit &unit) override;
    void unuseItem(Unit &unit) override;
    double getScaledStat() const override;
-   std::unique_ptr<Item> clone() const override;
+   // std::unique_ptr<Item> clone() const override;
 };
 
 #endif

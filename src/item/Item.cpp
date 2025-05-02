@@ -84,11 +84,11 @@ std::vector<Effect *> &Item::getEffects()
    return effects;
 }
 
-std::unique_ptr<Item> Item::clone() const
-{
-   // Kamu bisa ubah ini jadi pure virtual kalau memang class Item abstract
-   throw std::runtime_error("clone() not implemented in base Item");
-}
+// std::unique_ptr<Item> Item::clone() const
+// {
+//    // Kamu bisa ubah ini jadi pure virtual kalau memang class Item abstract
+//    throw std::runtime_error("clone() not implemented in base Item");
+// }
 
 void Item::useItem(Unit &target, Unit &unit)
 {
