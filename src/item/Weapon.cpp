@@ -53,7 +53,7 @@ void Weapon::unuseItem(Unit &unit)
    for (auto effect : getEffects())
    {
       if (effect)
-         effect->remove(unit, unit);
+         effect->remove(unit);
    }
 }
 
@@ -63,7 +63,7 @@ void Weapon::unuseItem(Unit &unit, Unit &target)
    for (auto effect : getEffects())
    {
       if (effect)
-         effect->remove(target, unit);
+         effect->remove(unit);
    }
 }
 

@@ -1,5 +1,5 @@
-// #ifndef INVENTORY_HPP
-// #define INVENTORY_HPP
+#ifndef INVENTORY_HPP
+#define INVENTORY_HPP
 
 #include <string>
 #include "../include/item/Item.hpp"
@@ -39,12 +39,12 @@ public:
    T *getItemBackpack(int row, int col) const { return backpack[row][col]; }
    int getStackCount(int row, int col) const { return stackcount[row][col]; }
 
-//    // operator overloading+
-//    // Exception dan Exception Handling
-//    // Validasi penggunaan Item pada Inventory.
-//    // Validasi Inventory penuh.
-//    // Validasi lainnya jika diperlukan
-//    // Contoh: Generic class atau function untuk meng-handle Item pada Inventory.
-// };
+   // operator overloading+
+   // Exception dan Exception Handling
+   // Validasi penggunaan Item pada Inventory.
+   // Validasi Inventory penuh.
+   // Validasi lainnya jika diperlukan
+   // Contoh: Generic class atau function untuk meng-handle Item pada Inventory.
+};
 
-// #endif
+#endif

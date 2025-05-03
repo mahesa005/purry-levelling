@@ -212,9 +212,6 @@ Slime::Slime(int level)
     Effect* acidicCorrosionEffect = new acidicCorosion();
     Skill Acidic_Corrosion("Acidic Corrosion", 50, 0, 200, 1, acidicCorrosionEffect);
     this->skills.push_back(Acidic_Corrosion);
-
-    std::vector<std::string> potionEffects = {"Health_Regeneration"};
-    Potion manaPotion("MNP", "Mana_Potion", "C", 0.0, potionEffects);
     
     // Print spawn message
     std::cout << name << " level " << level << " has been spawned!" << std::endl;

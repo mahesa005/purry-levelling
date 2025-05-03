@@ -1,7 +1,7 @@
-// #include "../../include/inventory/Inventory.hpp"
-// #include "../../include/item/Item.hpp"
-// #include <iostream>
-// #include <iomanip>
+#include "../../include/inventory/Inventory.hpp"
+#include "../../include/item/Item.hpp"
+#include <iostream>
+#include <iomanip>
 
 template <typename T>
 Inventory<T>::Inventory()

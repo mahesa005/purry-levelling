@@ -79,7 +79,7 @@ void Armor::unuseItem(Unit &unit)
    for (auto effect : getEffects())
    {
       if (effect)
-         effect->remove(unit, unit);
+         effect->remove(unit);
    }
 }
 // std::unique_ptr<Item> Armor::clone() const

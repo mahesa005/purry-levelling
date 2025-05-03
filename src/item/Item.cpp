@@ -105,7 +105,7 @@ void Item::unuseItem(Unit &unit, Unit &target)
    for (auto effect : getEffects())
    {
       if (effect)
-         effect->remove(unit, unit);
+         effect->remove(unit);
    }
 }
 
