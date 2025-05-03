@@ -1,160 +1,212 @@
 #include "../../include/shop/Shop.hpp"
-#include <fstream>
-#include <sstream>
-#include "item/Weapon.hpp"
-#include "item/Armor.hpp"
-#include "item/Potion.hpp"
-#include "item/Pendant.hpp"
+#include "../../include/shop/ShopItem.hpp"
+#include "../../include/item/Armor.hpp"
+#include "../../include/item/Weapon.hpp"
+#include "../../include/item/Pendant.hpp"
+#include "../../include/item/Potion.hpp"
 
 template <typename T>
-Shop<T>::Shop() : stockAmount(0), basePrice(1.0)
+Shop<T>::Shop()
 {
-   // Inisialisasi apapun yang perlu di sini
+   restock();
+   std::cout << "Shop restocked." << std::endl;
 }
 
 template <typename T>
 Shop<T>::~Shop()
 {
-   // Bersihkan memory yang digunakan (kalau ada)
-   for (auto &pair : stock)
-   {
-      for (Item *item : pair.second)
-      {
-         delete item; // Karena pakai raw pointer, harus di-delete
-      }
+   for (auto& item : stocks) {
+      delete item;
    }
-}
-
-template <typename T>
-void Shop<T>::addStock(const std::string &name, Item *item)
-{
-   stock[name].push_back(item);
+   stocks.clear();
 }
 
 template <typename T>
 void Shop<T>::restock()
 {
-   std::cout << "Restocking items..." << std::endl;
-   std::ifstream file("items.txt");
-   if (!file)
-   {
-      std::cerr << "Error: Cannot open items.txt\n";
-      return;
+   for (auto& item : stocks) {
+      delete item;
    }
-
-   std::string line;
-   while (std::getline(file, line))
-   {
-      std::stringstream ss(line);
-      std::string name, rarity;
-      double price;
-      int amount;
-
-      ss >> name >> rarity >> price >> amount;
-
-      for (int i = 0; i < amount; ++i)
-      {
-         Item *newItem = nullptr;
-
-         if (name.find("Sword") != std::string::npos || name.find("Excalibur") != std::string::npos)
-         {
-            newItem = new Weapon(name.substr(0, 3), name, rarity, price, std::vector<Effect*>{new brutalStrike()});
-         }
-         else if (name.find("Armor") != std::string::npos)
-         {
-            newItem = new Armor(name.substr(0, 3), name, rarity, price, std::vector<Effect*>{new witheringTouch()});
-         }
-         else if (name.find("Potion") != std::string::npos)
-         {
-            newItem = new Potion(name.substr(0, 3), name, rarity, price, std::vector<Effect*>{new healByStrength()});
-         }
-         else if (name.find("Pendant") != std::string::npos)
-         {
-            newItem = new Pendant(name.substr(0, 3), name, rarity, price, std::vector<Effect*>{new magicDamagebyIntelligence()});
-         }
-
-         if (newItem)
-         {
-            addStock(name, newItem);
-         }
-      }
-   }
+   stocks.clear();
 }
 
-
-// Display stock
 template <typename T>
 void Shop<T>::displayStock()
 {
-   std::cout << "Shop Stock:\n";
-   for (const auto &pair : stock)
+   std::cout << "\n=== Inventaris Toko ===" << std::endl;
+   if (stocks.empty())
    {
-      std::cout << "Item Name: " << pair.first << "\n";
-      std::cout << "Quantity: " << pair.second.size() << "\n";
-      
-      // Show item price if there are items in stock
-      if (!pair.second.empty()) {
-         Item *item = pair.second[0];
-         std::cout << "Price: " << item->getBuyPrice(basePrice) << " gold\n";
-      }
-      std::cout << "\n";
-   }
-}
-
-// Buying item
-template <typename T>
-std::unique_ptr<Item> Shop<T>::buyItem(std::string_view itemID, double &playerGold)
-{
-   auto it = stock.find(std::string(itemID));
-   if (it == stock.end() || it->second.empty())
-   {
-      std::cout << "Item not available!\n";
-      return nullptr;
-   }
-
-   Item *item = it->second.back();
-   double price = item->getBuyPrice(basePrice);
-   if (playerGold < price)
-   {
-      std::cout << "Not enough gold!\n";
-      return nullptr;
-   }
-
-   playerGold -= price;
-   it->second.pop_back();
-
-   std::cout << "Bought item: " << item->getItemName() << " for " << price << " gold.\n";
-
-   return std::unique_ptr<Item>(item);
-}
-
-// Selling item
-template <typename T>
-void Shop<T>::sellItem(std::unique_ptr<Item> item, double &playerGold)
-{
-   if (!item)
-   {
-      std::cout << "Invalid item.\n";
+      std::cout << "Toko kehabisan stok!" << std::endl;
       return;
    }
 
-   double sellPrice = item->getSellPrice(basePrice);
-   playerGold += sellPrice;
-
-   stock[item->getItemName()].push_back(item.release());
-
-   std::cout << "Sold item for " << sellPrice << " gold.\n";
-}
-
-// Explicit template instantiation (wajib kalau pisah .cpp & .hpp)
-template class Shop<int>;
-
-template<>
-std::vector<std::pair<std::string, int>> Shop<Item>::exportShopData() const {
-   std::vector<std::pair<std::string, int>> data;
-   for (const auto& [name, vec] : stock) {
-      data.emplace_back(name, static_cast<int>(vec.size()));
+   for (size_t i = 0; i < stocks.size(); i++)
+   {
+      ShopItem* shopItem = stocks[i];
+      if (!shopItem) continue;
+      
+      Item* item = shopItem->getItem();
+      if (!item) continue;
+      
+      std::string itemID = item->getItemID();
+      double price = shopItem->getBuyPrice(shopItem->getbasePrice());
+      int stockAmount = shopItem->getStock();
+      
+      std::cout << "ID: " << itemID
+                << " | Harga: " << price
+                << " | Stok: " << stockAmount << std::endl;
    }
-   return data;
+   std::cout << "===================" << std::endl;
 }
+
+template <typename T>
+void Shop<T>::addStock(ShopItem *shopItem, int addedStock)
+{
+   if (!shopItem || !shopItem->getItem()) return;
+   
+   bool found = false;
+   for (auto &existingItem : stocks)
+   {
+      if (!existingItem || !existingItem->getItem()) continue;
+      
+      if (existingItem->getItem()->getItemID() == shopItem->getItem()->getItemID())
+      {
+         existingItem->addStock(addedStock);
+         found = true;
+         return;
+      }
+   }
+   if (!found)
+   {
+      shopItem->setStock(addedStock);
+      stocks.push_back(shopItem);
+   }
+}
+
+template <typename T>
+void Shop<T>::buyItem(std::string itemID, Character &character, Inventory<T> &backpack, int stockAmount)
+{
+   ShopItem *itemToBuy = nullptr;
+   for (auto &item : stocks)
+   {
+      if (!item || !item->getItem()) continue;
+      
+      if (item->getItem()->getItemID() == itemID)
+      {
+         itemToBuy = item;
+         break;
+      }
+   }
+
+   if (!itemToBuy || !itemToBuy->getItem()) 
+   {
+      std::cout << "Item tidak tersedia di toko." << std::endl;
+      return;
+   }
+
+   if (character.getCharacterGold() >= itemToBuy->getBuyPrice(itemToBuy->getbasePrice()))
+   {
+      if (itemToBuy->getStock() > 0)
+      {
+         if (itemToBuy->getStock() < stockAmount) 
+         {
+            std::cout << "Stok tidak cukup. Tersedia: " << itemToBuy->getStock() << std::endl;
+            return;
+         }
+         
+         itemToBuy->setStock(itemToBuy->getStock() - stockAmount);
+         character.setCharacterGold(character.getCharacterGold() - itemToBuy->getBuyPrice(itemToBuy->getbasePrice()));
+         
+         T* typedItem = dynamic_cast<T*>(itemToBuy->getItem());
+         if (typedItem) 
+         {
+            backpack.addItem(typedItem, stockAmount);
+            std::cout << "Purchased " << itemID << " for " << itemToBuy->getBuyPrice(itemToBuy->getbasePrice()) << " gold." << std::endl;
+         } 
+         else 
+         {
+            std::cout << "Error: Item type mismatch." << std::endl;
+         }
+      }
+      else
+      {
+         std::cout << "Sorry, " << itemID << " is out of stock." << std::endl;
+      }
+   }
+   else
+   {
+      std::cout << "Not enough gold or item not available in stock!" << std::endl;
+   }
+}
+
+template <typename T>
+void Shop<T>::sellItem(T &item, Character &character, Inventory<T> &backpack, int stockAmount)
+{
+   if (stockAmount <= 0)
+   {
+      std::cout << "Jumlah yang dijual harus lebih dari 0.\n";
+      return;
+   }
+
+   int totalAvailable = 0;
+   for (int row = 0; row < ROWS; ++row)
+   {
+      for (int col = 0; col < COLS; ++col)
+      {
+         T *slotItem = backpack.getItemBackpack(row, col);
+         if (slotItem && slotItem->getItemID() == item.getItemID())
+         {
+            totalAvailable += backpack.getStackCount(row, col);
+         }
+      }
+   }
+
+   if (totalAvailable < stockAmount)
+   {
+      std::cout << "Item tidak cukup di inventory untuk dijual!\n";
+      return;
+   }
+
+   ShopItem *itemToSell = nullptr;
+   for (auto &stock : stocks)
+   {
+      if (!stock || !stock->getItem()) continue;
+      
+      if (stock->getItem()->getItemID() == item.getItemID())
+      {
+         itemToSell = stock;
+         break;
+      }
+   }
+
+   if (!itemToSell)
+   {
+      try {
+         double basePrice = 100;
+         itemToSell = new ShopItem(basePrice, 0, &item);
+         stocks.push_back(itemToSell);
+      } catch (const std::exception&) {
+         std::cout << "Error saat mencoba menjual item." << std::endl;
+         return;
+      }
+   }
+
+   backpack.removeItem(&item, stockAmount);
+   character.setCharacterGold(character.getCharacterGold() + itemToSell->getSellPrice(itemToSell->getbasePrice()));
+   itemToSell->addStock(stockAmount);
+
+   std::cout << "Sold " << item.getItemID() << " for "
+             << itemToSell->getSellPrice(itemToSell->getbasePrice()) << " gold.\n";
+}
+
+template <typename T>
+std::vector<ShopItem *> &Shop<T>::getShopItem()
+{
+   return stocks;
+}
+
 template class Shop<Item>;
+template class Shop<Weapon>;
+template class Shop<Armor>;
+template class Shop<Potion>;
+template class Shop<Pendant>;

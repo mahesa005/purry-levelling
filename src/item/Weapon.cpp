@@ -1,8 +1,7 @@
 #include "../../include/item/Weapon.hpp"
 
 Weapon::Weapon(std::string itemID, std::string itemName, std::string rarity, double baseStat, std::vector<Effect *> effects)
-: Item(itemID, itemName, "Weapon", rarity, baseStat, false, effects)
-
+    : Item(itemID, itemName, "Weapon", rarity, baseStat, false, effects)
 {
    damage = static_cast<int>(baseStat);
 }
@@ -73,7 +72,7 @@ void Weapon::displayItem() const
    std::cout << "Weapon: " << itemName << " (Damage: " << getScaledStat() << ")" << std::endl;
 }
 
-std::unique_ptr<Item> Weapon::clone() const
-{
-   return std::make_unique<Weapon>(*this);
-}
+// std::unique_ptr<Item> Weapon::clone() const
+// {
+//    return std::make_unique<Weapon>(*this);
+// }

@@ -10,7 +10,7 @@
 #include <memory>
 #include <tuple>
 
-extern Inventory playerInventory;
+extern Inventory<Item> playerInventory;
 extern Equipment playerEquipment;
 extern Shop<Item> gameShop;
 extern std::vector<std::tuple<std::string, std::string, double>> mobLootTable;

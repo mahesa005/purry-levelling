@@ -2,7 +2,8 @@
 #define ARMOR_HPP
 
 #include "Item.hpp"
-#include <string_view>
+#include "../include/unit/Unit.hpp"
+
 enum class ArmorType
 {
    Head,
@@ -24,7 +25,7 @@ public:
    void unuseItem(Unit &unit) override;
    std::string getArmorType() const;
    double getScaledStat() const override;
-   std::unique_ptr<Item> clone() const override;
+   // std::unique_ptr<Item> clone() const override;
 };
 
 #endif

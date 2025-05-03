@@ -1,7 +1,7 @@
 #include "../../include/item/Potion.hpp"
 
 Potion::Potion(std::string itemID, std::string itemName, std::string rarity, double baseStat, std::vector<Effect *> effects)
-   : Item(itemID, itemName, "Potion", rarity, baseStat, true, effects)
+    : Item(itemID, itemName, "Potion", rarity, baseStat, true, effects)
 {
 }
 
@@ -46,7 +46,7 @@ void Potion::unuseItem(Unit &unit)
    // Potion tidak punya efek yang perlu dibatalkan
 }
 
-std::unique_ptr<Item> Potion::clone() const
-{
-   return std::make_unique<Potion>(*this);
-}
+// std::unique_ptr<Item> Potion::clone() const
+// {
+//    return std::make_unique<Potion>(*this);
+// }

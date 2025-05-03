@@ -58,8 +58,14 @@ std::string_view toString(EffectType effect) noexcept
    }
 }
 
-Item::Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseStat, bool isConsumable, const std::vector<Effect *> &effects)
-    : itemID(itemID), itemName(itemName), itemType(itemType), rarity(rarity), baseStat(baseStat), isConsumable(isConsumable), effects(effects), damage(0), defense(0) {}
+Item::Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseStat, bool isConsumable, std::vector<Effect *> effects) : itemID(std::move(itemID)),
+                                                                                                                                                                    itemName(std::move(itemName)),
+                                                                                                                                                                    itemType(std::move(itemType)),
+                                                                                                                                                                    rarity(std::move(rarity)),
+                                                                                                                                                                    baseStat(baseStat),
+                                                                                                                                                                    isConsumable(isConsumable), effects(effects)
+{
+}
 
 Item::~Item()
 {
@@ -78,11 +84,11 @@ std::vector<Effect *> &Item::getEffects()
    return effects;
 }
 
-std::unique_ptr<Item> Item::clone() const
-{
-   // Kamu bisa ubah ini jadi pure virtual kalau memang class Item abstract
-   throw std::runtime_error("clone() not implemented in base Item");
-}
+// std::unique_ptr<Item> Item::clone() const
+// {
+//    // Kamu bisa ubah ini jadi pure virtual kalau memang class Item abstract
+//    throw std::runtime_error("clone() not implemented in base Item");
+// }
 
 void Item::useItem(Unit &target, Unit &unit)
 {
@@ -103,10 +109,7 @@ void Item::unuseItem(Unit &unit, Unit &target)
    }
 }
 
-double Item::getBuyPrice(double baseMultiplier) const {
-   return baseStat;
-}
-
-double Item::getSellPrice(double baseMultiplier) const {
-   return baseStat * 0.5;
+bool Item::operator==(const Item &other) const
+{
+   return (itemID == other.itemID) && (itemName == other.itemName);
 }

@@ -6,19 +6,18 @@
 #include <tuple>
 #include <memory>
 
-class Item;
-class Inventory;
-class Equipment;
-template<typename T>
-class Shop;
+#include "../inventory/Inventory.hpp"     
+#include "../shop/Shop.hpp"               
+#include "../inventory/Equipment.hpp"     
+#include "../item/Item.hpp"               
 
 class FileLoader {
 public:
     static void loadItemMaster(const std::string& filePath, std::vector<std::shared_ptr<Item>>& itemMasterList);
     static void saveItemMaster(const std::string& filePath, const std::vector<std::shared_ptr<Item>>& itemMasterList);
 
-    static void loadInventory(const std::string& filePath, Inventory& inventory);
-    static void saveInventory(const std::string& filePath, const Inventory& inventory);
+    static void loadInventory(const std::string& filePath, Inventory<Item>& inventory);
+    static void saveInventory(const std::string& filePath, const Inventory<Item>& inventory);
 
     static void loadEquipment(const std::string& filePath, Equipment& equipment);
     static void saveEquipment(const std::string& filePath, const Equipment& equipment);

@@ -1,11 +1,9 @@
 #include "../../include/item/Pendant.hpp"
-#include "../../include/effect/Effect.hpp"
 
-
-
-Pendant::Pendant(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<Effect*>& effects)
-    : Item(itemID, itemName, "Pendant", rarity, baseStat, false, effects) {}
-
+Pendant::Pendant(std::string itemID, std::string itemName, std::string rarity, double baseStat, std::vector<Effect *> effects)
+    : Item(itemID, itemName, "Pendant", rarity, baseStat, false, effects)
+{
+}
 Pendant::~Pendant()
 {
 }
@@ -51,7 +49,7 @@ void Pendant::unuseItem(Unit &unit)
    }
 }
 
-std::unique_ptr<Item> Pendant::clone() const
-{
-   return std::make_unique<Pendant>(*this);
-}
+// std::unique_ptr<Item> Pendant::clone() const
+// {
+//    return std::make_unique<Pendant>(*this);
+// }

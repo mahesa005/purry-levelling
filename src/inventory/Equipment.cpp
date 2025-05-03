@@ -13,73 +13,96 @@
 
 Equipment::Equipment()
 {
-   slots["Weapon"] = nullptr;
-   slots["Armor_Head"] = nullptr;
-   slots["Armor_Body"] = nullptr;
-   slots["Armor_Foot"] = nullptr;
-   slots["Pendant"] = nullptr;
+   slots["WEAPON"] = nullptr;
+   slots["ARMOR_HEAD"] = nullptr;
+   slots["ARMOR_BODY"] = nullptr;
+   slots["ARMOR_FOOT"] = nullptr;
+   slots["PENDANT"] = nullptr;
 }
 
-void Equipment::equipItem(std::unique_ptr<Item> item, Unit &unit)
+void Equipment::equipItem(const std::string &slot, Item *item, Unit &unit)
 {
-   if (item->getType() == "Weapon")
+   if (slots.find(slot) == slots.end())
    {
-      slots["Weapon"] = std::move(item);
+      std::cerr << "Invalid slot: " << slot << std::endl;
+      return;
    }
-   else if (item->getType() == "Pendant")
+
+   // If there's an item already in this slot, remove its effect
+   if (slots[slot])
    {
-      slots["Pendant"] = std::move(item);
+      slots[slot]->unuseItem(unit);
    }
-   else if (item->getType() == "Armor")
-   {
-      Armor *armor = dynamic_cast<Armor *>(item.get());
-      if (armor->getArmorType() == "Head")
-      {
-         slots["Armor_Head"] = std::move(item);
-      }
-      else if (armor->getArmorType() == "Body")
-      {
-         slots["Armor_Body"] = std::move(item);
-      }
-      else if (armor->getArmorType() == "Legs")
-      {
-         slots["Armor_Foot"] = std::move(item);
-      }
-   }
+
+   // Tambahkan efek item baru ke unit
+   item->useItem(unit);
+
+   // Ganti item lama
+   slots[slot] = std::move(item);
+   std::cout << "item equiped" << endl;
 }
 
 void Equipment::unequipItem(const std::string &slot, Unit &unit)
 {
-   slots[slot] = nullptr;
+   auto it = slots.find(slot);
+   if (it != slots.end() && it->second)
+   {
+      it->second->unuseItem(unit); // hilangkan efek
+      slots.erase(it);             // hapus item dari map
+      std::cout << "Unequipped " << slot << std::endl;
+   }
+   else
+   {
+      std::cout << "No item equipped in slot: " << slot << std::endl;
+   }
 }
 
-Item* Equipment::getItem(const std::string &slot) const
+// void Equipment::unequipItem(const std::string &slot, Character &character)
+// {
+//    auto it = slots.find(slot);
+//    if (it == slots.end() || !it->second)
+//    {
+//       std::cout << "No item equipped in slot: " << slot << std::endl;
+//       return;
+//    }
+
+//    // Hapus efek dari karakter
+//    it->second->unuseItem(character);
+
+//    // Hapus item dari memori jika dialokasikan dengan 'new'
+//    delete it->second;
+
+//    // Hapus entry dari map
+//    slots.erase(it);
+
+//    std::cout << "Unequipped item from slot: " << slot << std::endl;
+// }
+
+Item *Equipment::getItem(const std::string &slot) const
 {
    auto it = slots.find(slot);
    if (it != slots.end() && it->second)
    {
-      return it->second.get();
+      cout << "kkk";
+      return it->second;
    }
    return nullptr;
 }
 
 void Equipment::display() const
 {
-   std::cout << "WEAPON " << (slots.at("Weapon") ? slots.at("Weapon")->getItemID() : "-") << "\n";
-   std::cout << "ARMOR_HEAD " << (slots.at("Armor_Head") ? slots.at("Armor_Head")->getItemID() : "-") << "\n";
-   std::cout << "ARMOR_BODY " << (slots.at("Armor_Body") ? slots.at("Armor_Body")->getItemID() : "-") << "\n";
-   std::cout << "ARMOR_FOOT " << (slots.at("Armor_Foot") ? slots.at("Armor_Foot")->getItemID() : "-") << "\n";
-   std::cout << "PENDANT " << (slots.at("Pendant") ? slots.at("Pendant")->getItemID() : "-") << "\n";
-}
-
-std::string Equipment::getEquippedItemID(const std::string& slotName) const {
-   if (slots.at(slotName)) {
-       return slots.at(slotName)->getItemID();
-   } else {
-       return "-";
+   std::cout << "=== Equipped Items ===" << std::endl;
+   for (const auto &pair : slots)
+   {
+      std::cout << pair.first << " : ";
+      if (pair.second)
+      {
+         std::cout << pair.second->getItemName();
+      }
+      else
+      {
+         std::cout << "None";
+      }
+      std::cout << std::endl;
    }
-}
-
-void Equipment::setSlot(const std::string& slotName, std::unique_ptr<Item> item) {
-   slots[slotName] = std::move(item);
 }

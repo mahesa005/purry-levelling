@@ -11,7 +11,7 @@
 #include <iostream>
 #include "globals.hpp"
 
-extern Inventory playerInventory;
+extern Inventory<Item> playerInventory;
 extern Equipment playerEquipment;
 extern Shop<Item> gameShop;
 extern std::vector<std::tuple<std::string, std::string, double>> mobLootTable;
@@ -40,10 +40,15 @@ void SaveManager::loadState(const std::string& directoryPath) {
         std::cerr << "[ERROR] Lokasi berkas tidak valid!\n";
         return;
     }
-    FileLoader::loadInventory(directoryPath + "/backpack.txt", playerInventory);
-    FileLoader::loadEquipment(directoryPath + "/equipment.txt", playerEquipment);
-    FileLoader::loadShop(directoryPath + "/shop.txt", gameShop);
-    FileLoader::loadMobLoot(directoryPath + "/mobloot.txt", mobLootTable);
-    FileLoader::loadItemMaster(directoryPath + "/item.txt", itemMasterList);
-    std::cout << "[SUKSES] State permainan berhasil dimuat!\n";
+    
+    try {
+        FileLoader::loadItemMaster(directoryPath + "/item.txt", itemMasterList);
+        FileLoader::loadInventory(directoryPath + "/backpack.txt", playerInventory);
+        FileLoader::loadEquipment(directoryPath + "/equipment.txt", playerEquipment);
+        FileLoader::loadShop(directoryPath + "/shop.txt", gameShop);
+        FileLoader::loadMobLoot(directoryPath + "/mobloot.txt", mobLootTable);
+        std::cout << "[SUKSES] State permainan berhasil dimuat!\n";
+    } catch (const std::exception& e) {
+        std::cerr << "[ERROR] Gagal memuat state: " << e.what() << std::endl;
+    }
 }

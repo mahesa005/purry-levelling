@@ -8,6 +8,7 @@
 #include <string_view>
 #include "../include/effect/Effect.hpp"
 #include "../include/unit/Unit.hpp"
+#include "../include/unit/character/Character.hpp"
 #include "../include/effect/Effect.hpp"
 
 /*Implemen Item :
@@ -68,7 +69,8 @@ protected:
    int damage;
    int defense;
    // vector effect
-   std::vector<Effect *> effects;
+   std::vector<Effect *>
+       effects;
 
 public:
    // construct Item
@@ -77,11 +79,7 @@ public:
    // DRA Dragon_Armor Armor A 200 Damage_Reduction Reflect -
    // MNP Mana_Potion Potion C 0 Mana_Regeneration -
    // PHP Phoenix_Pendant Pendant B 0 Health_Regeneration -
-   Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseStat, bool isConsumable, const std::vector<Effect*>& effects);
-   virtual double getBuyPrice(double baseMultiplier) const;
-   virtual double getSellPrice(double baseMultiplier) const;
-
-
+   Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseStat, bool isConsumable, std::vector<Effect *> effects);
    virtual ~Item();
 
    // Inisialisasi efek berdasarkan rarity
@@ -91,7 +89,6 @@ public:
    std::string getRarity() const { return rarity; }
    bool getIsConsumable() const noexcept { return isConsumable; }
    int getBaseStat() const noexcept { return baseStat; }
-   
    int getDamage() const;
    int getDefense() const;
 
@@ -107,16 +104,12 @@ public:
    virtual void unuseItem(Unit &unit, Unit &target);
    virtual double getScaledStat() const = 0;
 
-   virtual std::unique_ptr<Item> clone() const;
+   bool operator==(const Item &other) const;
+   // virtual std::unique_ptr<Item> clone() const;
+
+   // virtual void unuseItem(Character &character, Unit &target);
+   // virtual void useItem(Character &character, Unit &target);
+   // virtual void useItem(Character &character) = 0;
+   // virtual void unuseItem(Character &character) = 0;
 };
 #endif
-
-// Damage
-// Level factor = 1 + (AttackerLevel - TargetLevel) * 0.05
-
-// Damage = [(BaseDamage + WeaponDamage) * (1 + BuffMultiplier
-// + EffectMultiplier)] * CriticalMultiplier * RageMultiplier * LevelFactor%
-
-// FinalDamage = Damage * (1 - TargetDamageReduction)
-
-// BaseDamge = %ability * attackvirtual double getScaledStat() const = 0

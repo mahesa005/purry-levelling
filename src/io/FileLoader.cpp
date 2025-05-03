@@ -3,21 +3,20 @@
 #include "item/Armor.hpp"
 #include "item/Potion.hpp"
 #include "item/Pendant.hpp"
-#include "inventory/Inventory.hpp"
-#include "inventory/Equipment.hpp"
-#include "shop/Shop.hpp"
 #include "effect/Effect.hpp"
+#include "shop/ShopItem.hpp"
 
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
 #include <iostream>
+#include <memory>
 
 using namespace std;
 
 vector<Effect*> convertToEffects(const vector<string>& names) {
     vector<Effect*> result;
-    for (const string& name : names) {
+    for (const auto& name : names) {
         if (name == "healByStrength") result.push_back(new healByStrength());
         else if (name == "magicDamagebyIntelligence") result.push_back(new magicDamagebyIntelligence());
         else if (name == "lifeStealbyIntelligence") result.push_back(new lifeStealbyIntelligence());
@@ -48,7 +47,7 @@ shared_ptr<Item> parseItemFromLine(const string& line) {
         effectNames.push_back(token);
     }
 
-    vector<Effect*> effects = convertToEffects(effectNames);
+    auto effects = convertToEffects(effectNames);
 
     if (type == "Weapon") return make_shared<Weapon>(id, name, rarity, baseStat, effects);
     if (type == "Armor") return make_shared<Armor>(id, name, rarity, baseStat, effects);
@@ -60,24 +59,19 @@ shared_ptr<Item> parseItemFromLine(const string& line) {
 
 void FileLoader::loadItemMaster(const string& filePath, vector<shared_ptr<Item>>& itemMasterList) {
     ifstream file(filePath);
-    if (!file.is_open()) {
-        throw runtime_error("Gagal membuka item.txt. Pastikan file item.txt ada di direktori yang benar.");
-    }
+    if (!file.is_open()) throw runtime_error("Gagal membuka item.txt.");
 
     itemMasterList.clear();
     string line;
     while (getline(file, line)) {
         if (line.empty() || line[0] == '#') continue;
-
         try {
-            itemMasterList.push_back(parseItemFromLine(line)); 
-        } catch (const runtime_error& e) {
+            itemMasterList.push_back(parseItemFromLine(line));
+        } catch (const exception& e) {
             cerr << "[ERROR] Parsing item gagal: " << e.what() << " pada baris: " << line << endl;
-            continue;
         }
     }
 }
-
 
 void FileLoader::saveItemMaster(const string& filePath, const vector<shared_ptr<Item>>& itemMasterList) {
     ofstream file(filePath);
@@ -85,19 +79,16 @@ void FileLoader::saveItemMaster(const string& filePath, const vector<shared_ptr<
 
     file << "#<Item ID> <Item Name> <Item Type> <Rarity> <Base Stat> <Effects>\n";
     for (const auto& item : itemMasterList) {
-        file << item->getItemID() << " "
-             << item->getItemName() << " "
-             << item->getType() << " "
-             << item->getRarity() << " "
-             << item->getBaseStat();
-        for (const auto& eff : item->getEffects()) {
-            file << " " << eff->getName();
+        file << item->getItemID() << " " << item->getItemName() << " "
+             << item->getType() << " " << item->getRarity() << " " << item->getBaseStat();
+        for (auto* effect : item->getEffects()) {
+            file << " " << effect->getName();
         }
         file << "\n";
     }
 }
 
-void FileLoader::loadInventory(const string& filePath, Inventory& inventory) {
+void FileLoader::loadInventory(const string& filePath, Inventory<Item>& inventory) {
     ifstream file(filePath);
     if (!file.is_open()) throw runtime_error("Gagal membuka backpack.txt");
 
@@ -108,23 +99,22 @@ void FileLoader::loadInventory(const string& filePath, Inventory& inventory) {
         int row, col, qty;
         string itemId;
         if (iss >> row >> col >> itemId >> qty) {
-            inventory.setItemAt(row, col, itemId, qty);
+            auto itemPtr = make_shared<Weapon>(itemId, "Item Name", "C", 10.0, vector<Effect*>());
+            inventory.addItem(itemPtr.get(), qty);
         }
     }
 }
 
-
-void FileLoader::saveInventory(const string& filePath, const Inventory& inventory) {
+void FileLoader::saveInventory(const string& filePath, const Inventory<Item>& inventory) {
     ofstream file(filePath);
     if (!file.is_open()) throw runtime_error("Gagal menyimpan backpack.txt");
 
     file << "#<ROW INDEX> <COL INDEX> <ITEM ID> <TOTAL STACK>\n";
-    for (int i = 0; i < Inventory::getRowCount(); ++i) {
-        for (int j = 0; j < Inventory::getColCount(); ++j) {
-            string id = inventory.getItemIDAt(i, j);
-            int qty = inventory.getTotalStackAt(i, j);
-            if (!id.empty()) {
-                file << i << " " << j << " " << id << " " << qty << "\n";
+    for (int i = 0; i < ROWS; ++i) {
+        for (int j = 0; j < COLS; ++j) {
+            auto item = inventory.getItemBackpack(i, j);
+            if (item) {
+                file << i << " " << j << " " << item->getItemID() << " " << inventory.getStackCount(i, j) << "\n";
             }
         }
     }
@@ -134,11 +124,13 @@ void FileLoader::loadEquipment(const string& filePath, Equipment& equipment) {
     ifstream file(filePath);
     if (!file.is_open()) throw runtime_error("Gagal membuka equipment.txt");
 
-    string slot, itemId;
-    while (file >> slot >> itemId) {
-        if (slot.empty()) throw runtime_error("file structure is invalid");
-        if (itemId != "-") {
-            equipment.setSlot(slot, Inventory::createItemFromID(itemId));
+    string line;
+    while (getline(file, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        istringstream iss(line);
+        string slot, itemId;
+        if (iss >> slot >> itemId && itemId != "-") {
+            auto itemPtr = make_shared<Weapon>(itemId, "Item Name", "C", 10.0, vector<Effect*>());
         }
     }
 }
@@ -147,17 +139,25 @@ void FileLoader::saveEquipment(const string& filePath, const Equipment& equipmen
     ofstream file(filePath);
     if (!file.is_open()) throw runtime_error("Gagal menyimpan equipment.txt");
 
-    vector<string> slots = {"Weapon", "Armor_Head", "Armor_Body", "Armor_Foot", "Pendant"};
+    file << "#<SLOT> <ITEM ID>\n";
+    string slots[] = {"WEAPON", "ARMOR_HEAD", "ARMOR_BODY", "ARMOR_FOOT", "PENDANT"};
     for (const auto& slot : slots) {
-        file << slot << " " << equipment.getEquippedItemID(slot) << "\n";
+        Item* item = equipment.getItem(slot);
+        file << slot << " " << (item ? item->getItemID() : "-") << "\n";
     }
 }
 
 void FileLoader::loadShop(const string& filePath, Shop<Item>& shop) {
     ifstream file(filePath);
-    if (!file.is_open()) {
-        throw runtime_error("Gagal membuka shop.txt. Pastikan file shop.txt ada di direktori yang benar.");
+    if (!file.is_open()) throw runtime_error("Gagal membuka shop.txt");
+
+    for (auto item : shop.getShopItem()) {
+        delete item;
     }
+    shop.restock();
+
+    static vector<shared_ptr<Item>> shopItems;
+    shopItems.clear();
 
     string line;
     while (getline(file, line)) {
@@ -165,46 +165,36 @@ void FileLoader::loadShop(const string& filePath, Shop<Item>& shop) {
 
         istringstream iss(line);
         string name, rarity;
-        double baseStat;
-        int qty;
-
-        if (!(iss >> name >> rarity >> baseStat >> qty)) {
-            cerr << "[ERROR] Format baris tidak valid: " << line << endl;
-            throw runtime_error("file structure is invalid");
-        }
-
-        for (int i = 0; i < qty; ++i) {
-            try {
-                Item *newItem = nullptr;
-                if (name.find("Sword") != string::npos || name.find("Excalibur") != string::npos) {
-                    newItem = new Weapon(name.substr(0, 3), name, rarity, baseStat, {});  
-                } else if (name.find("Armor") != string::npos) {
-                    newItem = new Armor(name.substr(0, 3), name, rarity, baseStat, {});
-                } else if (name.find("Potion") != string::npos) {
-                    newItem = new Potion(name.substr(0, 3), name, rarity, baseStat, {});
-                } else if (name.find("Pendant") != string::npos) {
-                    newItem = new Pendant(name.substr(0, 3), name, rarity, baseStat, {});
-                }
-
-                if (newItem) {
-                    shop.addStock(name, newItem); 
-                }
-            } catch (const exception& e) {
-                cerr << "[ERROR] Gagal menambah stok item: " << e.what() << " pada baris: " << line << endl;
-            }
+        double price;
+        int stock;
+        if (iss >> name >> rarity >> price >> stock) {
+            auto itemPtr = make_shared<Weapon>(name.substr(0, 3), name, rarity, 10.0, vector<Effect*>());
+            shopItems.push_back(itemPtr);
+            ShopItem* shopItem = new ShopItem(price, stock, itemPtr.get());
+            shop.addStock(shopItem, stock);
         }
     }
 }
-
-
 
 void FileLoader::saveShop(const string& filePath, const Shop<Item>& shop) {
     ofstream file(filePath);
     if (!file.is_open()) throw runtime_error("Gagal menyimpan shop.txt");
 
     file << "#<Item Name> <Item Rarity> <Base Price> <Stock>\n";
-    for (const auto& [name, qty] : shop.exportShopData()) {
-        file << name << " Common 100 " << qty << "\n";
+    
+    auto& shopItems = const_cast<Shop<Item>&>(shop).getShopItem();
+    
+    for (auto* item : shopItems) {
+        if (item && item->getItem()) {
+            Item* itemCopy = item->getItem();
+            double basePrice = item->getbasePrice();
+            int stock = item->getStock();
+            
+            file << itemCopy->getItemName() << " "
+                 << itemCopy->getRarity() << " "
+                 << basePrice << " "
+                 << stock << "\n";
+        }
     }
 }
 
@@ -219,9 +209,7 @@ void FileLoader::loadMobLoot(const string& filePath, vector<tuple<string, string
         istringstream iss(line);
         string mob, itemId;
         double prob;
-        if (!(iss >> mob >> itemId >> prob)) {
-            throw runtime_error("file structure is invalid");
-        }
+        if (!(iss >> mob >> itemId >> prob)) throw runtime_error("file structure is invalid");
         mobLootTable.emplace_back(mob, itemId, prob);
     }
 }
