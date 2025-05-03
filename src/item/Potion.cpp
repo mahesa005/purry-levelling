@@ -1,9 +1,12 @@
 #include "../../include/item/Potion.hpp"
 
-Potion::Potion(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &inputEffects)
-    : Item(itemID, itemName, "Potion", rarity, baseStat, true)
+Potion::Potion(std::string itemID, std::string itemName, std::string rarity, double baseStat, std::vector<Effect *> effects)
+    : Item(itemID, itemName, "Potion", rarity, baseStat, true, effects)
 {
-   initializeEffects(inputEffects);
+}
+
+Potion::~Potion()
+{
 }
 
 double Potion::getScaledStat() const
@@ -24,15 +27,26 @@ double Potion::getScaledStat() const
    return baseStat * multiplier;
 }
 
-void Potion::display() const
+void Potion::displayItem() const
 {
    std::cout << "Potion: " << itemName << " (Heals/Mana/Effects)" << std::endl;
 }
 
 void Potion::useItem(Unit &unit)
 {
-   for (const auto &effect : effects)
+   for (auto effect : getEffects())
    {
-      effect->apply(unit, unit);
+      if (effect)
+         effect->apply(unit, unit);
    }
 }
+
+void Potion::unuseItem(Unit &unit)
+{
+   // Potion tidak punya efek yang perlu dibatalkan
+}
+
+// std::unique_ptr<Item> Potion::clone() const
+// {
+//    return std::make_unique<Potion>(*this);
+// }

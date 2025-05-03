@@ -3,97 +3,169 @@
 // #include <iostream>
 // #include <iomanip>
 
-// Inventory::Inventory() {}
+template <typename T>
+Inventory<T>::Inventory()
+{
+   backpack.resize(ROWS, std::vector<T *>(COLS, nullptr));
+   stackcount.resize(ROWS, std::vector<int>(COLS, 0));
+}
+template <typename T>
+void Inventory<T>::addItem(T *item, int stockAmount)
+{
+   if (stockAmount <= 0)
+   {
+      std::cout << "Jumlah stok harus lebih dari 0.\n";
+      return;
+   }
 
-// bool Inventory::addItem(std::unique_ptr<Item> item, size_t row, size_t col)
-// {
-//    if (grid[row][col].itemID == "")
-//    {
-//       grid[row][col] = ItemSlot(item->getItemID(), 1);
-//       return true;
-//    }
-//    if (grid[row][col].itemID == item->getItemID() && grid[row][col].count < MAX_STACK)
-//    {
-//       grid[row][col].count++;
-//       return true;
-//    }
-//    return false; // Inventory slot full or invalid item
-// }
+   int remaining = stockAmount;
 
-// void Inventory::removeItem(size_t row, size_t col, int count)
-// {
-//    if (grid[row][col].count >= count)
-//    {
-//       grid[row][col].count -= count;
-//       if (grid[row][col].count == 0)
-//       {
-//          grid[row][col] = ItemSlot(); // Clear slot
-//       }
-//    }
-//    else
-//    {
-//       std::cerr << "Not enough items to remove!" << std::endl;
-//    }
-// }
+   // Stack ke slot yang sudah isi item yang sama
+   for (int row = 0; row < ROWS && remaining > 0; ++row)
+   {
+      for (int col = 0; col < COLS && remaining > 0; ++col)
+      {
+         if (backpack[row][col] == item && stackcount[row][col] < MAX_STACK)
+         {
+            int space = MAX_STACK - stackcount[row][col];
+            int toAdd = std::min(space, remaining);
+            stackcount[row][col] += toAdd;
+            remaining -= toAdd;
 
-// void Inventory::equipItem(const std::string &itemID)
-// {
-//    // Simplified: You would check for the item ID and assign it to the appropriate slot.
-//    // Example: Equip weapon, armor, pendant
-//    if (itemID == "Weapon")
-//    {
-//       // Equip Weapon logic
-//    }
-//    // Add logic for other item types (Armor, Pendant)
-// }
+            std::cout << "Item stacked " << toAdd << " di slot [" << row << ", " << col << "].\n";
+         }
+      }
+   }
 
-// void Inventory::displayGrid() const
-// {
-//    std::cout << "\n===================[ Penyimpanan ]====================\n";
-//    std::cout << "      ";
-//    for (char c = 'A'; c <= 'H'; ++c)
-//       std::cout << " " << c << "   ";
-//    std::cout << "\n";
+   // Masukkan ke slot selanjutnya kalo sisa
+   for (int row = 0; row < ROWS && remaining > 0; ++row)
+   {
+      for (int col = 0; col < COLS && remaining > 0; ++col)
+      {
+         if (backpack[row][col] == nullptr)
+         {
+            int toAdd = std::min(MAX_STACK, remaining);
+            backpack[row][col] = item;
+            stackcount[row][col] = toAdd;
+            remaining -= toAdd;
 
-//    for (int i = 0; i < ROWS; ++i)
-//    {
-//       std::cout << " +";
-//       for (int j = 0; j < COLS; ++j)
-//       {
-//          std::cout << "-----+";
-//       }
-//       std::cout << "\n";
+            std::cout << "Item ditambahkan " << toAdd << " pada slot kosong [" << row << ", " << col << "].\n";
+         }
+      }
+   }
 
-//       std::cout << std::setw(2) << i + 1 << " |";
-//       for (int j = 0; j < COLS; ++j)
-//       {
-//          if (grid[i][j].itemID != "")
-//          {
-//             std::cout << std::setw(4) << grid[i][j].itemID
-//                       << "(" << std::setw(2) << grid[i][j].count << ")|";
-//          }
-//          else
-//          {
-//             std::cout << "     |";
-//          }
-//       }
-//       std::cout << "\n";
-//    }
+   // Kalau masih sisa, berarti inventory penuh
+   if (remaining > 0)
+   {
+      std::cout << "Inventory penuh. Sisa item " << remaining << " tidak bisa ditambahkan.\n";
+   }
+}
 
-//    std::cout << " +";
-//    for (int j = 0; j < COLS; ++j)
-//    {
-//       std::cout << "-----+";
-//    }
-//    std::cout << "\n";
-// }
+template <typename T>
+void Inventory<T>::removeItem(T *item, int stockAmount)
+{
+   if (stockAmount <= 0)
+   {
+      std::cout << "Jumlah stok harus lebih dari 0.\n";
+      return;
+   }
 
-// void Inventory::displayEquipped() const
-// {
-//    std::cout << "\n===================[ Equipped Item ]====================\n";
-//    std::cout << "Weapon         : " << (equippedWeapon ? equippedWeapon->getItemName() : "-") << "\n";
-//    std::cout << "Armor (Kepala) : " << (equippedHeadArmor ? equippedHeadArmor->getItemName() : "-") << "\n";
-//    std::cout << "Armor (Badan)  : " << (equippedBodyArmor ? equippedBodyArmor->getItemName() : "-") << "\n";
-//    std::cout << "Armor (Kaki)   : " << (equippedLegArmor ? equippedLegArmor->getItemName() : "-") << "\n";
-//    std::cout << "Pendant        : " << (equippedPendant ? equippedPendant->getItemName() : "-") << "\n";
-// }
+   for (int row = 0; row < ROWS; ++row)
+   {
+      for (int col = 0; col < COLS; ++col)
+      {
+         for (int col = 0; col < COLS; ++col)
+         {
+
+            if (backpack[row][col] == item)
+            {
+               if (stackcount[row][col] >= stockAmount)
+               {
+                  stackcount[row][col] -= stockAmount;
+                  std::cout << item->getItemName() << " removed sebanyak " << stockAmount << " di slot ["
+                            << row << "][" << col << "].\n";
+
+                  if (stackcount[row][col] == 0)
+                  {
+                     backpack[row][col] = nullptr;
+                     std::cout << "semua Item di removed dari [" << row << "][" << col << "].\n";
+                  }
+
+                  return;
+               }
+               else
+               {
+                  std::cout << "Ga cukup. Current stock: "
+                            << stackcount[row][col] << std::endl;
+                  return;
+               }
+            }
+         }
+      }
+   }
+   std::cout << "Item ketemu di invent";
+}
+
+template <typename T>
+void Inventory<T>::displayGrid() const
+{
+   std::cout << "\n======================[Inventory]=======================\n";
+   for (int row = 0; row < ROWS; ++row)
+   {
+      for (int col = 0; col < COLS; ++col)
+      {
+         if (backpack[row][col] != nullptr)
+         {
+            std::cout << "[" << backpack[row][col]->getItemID() << ":" << stackcount[row][col] << "]";
+         }
+         else
+         {
+            std::cout << std::setw(5) << std::left << "[Empty]";
+         }
+      }
+      std::cout << "\n";
+   }
+   std::cout << "========================================================\n";
+}
+
+template <typename T>
+Inventory<T> &Inventory<T>::operator+(T *item)
+{
+   // Find the first available slot to add an item
+   for (int i = 0; i < row; ++i)
+   {
+      for (int j = 0; j < col; ++j)
+      {
+         if (backpack[i][j] == nullptr)
+         {
+            addItem(item, 1); // Add a single item to the empty slot
+            return *this;
+         }
+      }
+   }
+   std::cerr << "No available space for new item!" << std::endl;
+   return *this;
+}
+
+template <typename T>
+bool Inventory<T>::isFullStcaked() const
+{
+   // Check if all slots are full and stacked
+   for (int row = 0; row < ROWS; ++row)
+   {
+      for (int col = 0; col < COLS; ++col)
+      {
+         if (backpack[row][col] == nullptr || stackcount[row][col] < MAX_STACK)
+         {
+            return false;
+         }
+      }
+   }
+   return true;
+}
+
+template class Inventory<Armor>;
+template class Inventory<Weapon>;
+template class Inventory<Potion>;
+template class Inventory<Pendant>;
+template class Inventory<Item>;

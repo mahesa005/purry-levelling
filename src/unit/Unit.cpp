@@ -193,10 +193,13 @@ void Unit::addActiveEffect(Effect *effect)
     }
 }
 
-void Unit::removeActiveEffect(Effect* effect) {
+void Unit::removeActiveEffect(Effect *effect)
+{
     bool found = false;
-    for (int i = 0; i < activeEffects.size() && !found; i++) {
-        if (activeEffects[i] == effect) {
+    for (int i = 0; i < activeEffects.size() && !found; i++)
+    {
+        if (activeEffects[i] == effect)
+        {
             found = true;
             activeEffects.erase(activeEffects.begin() + i);
         }
@@ -209,17 +212,19 @@ void Unit::attack(Unit& target) {
     target.takeDamage(damage);
 }
 
-
 // functions for level attribute
-void Unit::setLevel(int level) {
+void Unit::setLevel(int level)
+{
     this->level = level;
 }
 
-int Unit::getLevel() {
+int Unit::getLevel()
+{
     return level;
 }
 
-void Unit::addLevel(int addedLevel) {
+void Unit::addLevel(int addedLevel)
+{
     level += addedLevel;
 }
 
@@ -234,53 +239,69 @@ void Unit::takeDamage(int damage) {
     defense = std::max(defense - damage / 10, 0); 
 }
 
-void Unit::heal() {
-    if (currMana > maxMana * 0.2) {
+void Unit::heal()
+{
+    if (currMana > maxMana * 0.2)
+    {
         currMana -= maxMana * 0.2;
-    } else {
+    }
+    else
+    {
         currMana = 0;
     }
     health = std::min(health + healthRgn, maxHealth);
 }
 
-void Unit::restoreMana() {
+void Unit::restoreMana()
+{
     currMana = std::min(currMana + manaRgn, maxMana);
 }
 
-void Unit::setStrength(int strengthVal) {
+void Unit::setStrength(int strengthVal)
+{
     strength = strengthVal;
 }
-void Unit::setAgility(int agilityVal) {
+void Unit::setAgility(int agilityVal)
+{
     agility = agilityVal;
 }
-void Unit::setIntelligence(int intelligenceVal) {
+void Unit::setIntelligence(int intelligenceVal)
+{
     intelligence = intelligenceVal;
 }
 
-int Unit::getStrength() const {
+int Unit::getStrength() const
+{
     return strength;
 }
 
-int Unit::getAgility() const{
+int Unit::getAgility() const
+{
     return agility;
 }
-int Unit::getIntelligence() const{
+int Unit::getIntelligence() const
+{
     return intelligence;
 }
 
-void Unit::setStunned(bool stunned) {
+void Unit::setStunned(bool stunned)
+{
     isStunned = stunned;
 }
-bool Unit::getStunned() const {
+bool Unit::getStunned() const
+{
     return isStunned;
 }
-void Unit::setDefense(int defense) {
+void Unit::setDefense(int defense)
+{
     this->defense = defense;
 }
-int Unit::getDefense() const {
+int Unit::getDefense() const
+{
     return defense;
 }
-void Unit::displayInfo() const {
+void Unit::displayInfo() const
+{
     std::cout << "Name: " << name << std::endl;
     std::cout << "Health: " << health << " / " << maxHealth << std::endl;
     std::cout << "Level: " << level << std::endl;
@@ -294,11 +315,13 @@ void Unit::displayInfo() const {
     std::cout << "Stunned: " << (isStunned ? "Yes" : "No") << std::endl;
     std::cout << "Defense: " << defense << std::endl;
     std::cout << "Skills: " << std::endl;
-    for (const auto& skill : skills) {
+    for (const auto &skill : skills)
+    {
         std::cout << "  - " << skill.getName() << std::endl;
     }
     std::cout << "Active Effects: " << std::endl;
-    for (const auto& effect : activeEffects) {
+    for (const auto &effect : activeEffects)
+    {
         std::cout << "  - " << effect->getName() << std::endl;
     }
 }

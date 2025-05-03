@@ -58,37 +58,18 @@ std::string_view toString(EffectType effect) noexcept
    }
 }
 
-Item::Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseStat, bool isConsumable) : itemID(std::move(itemID)),
-                                                                                                                                     itemName(std::move(itemName)),
-                                                                                                                                     itemType(std::move(itemType)),
-                                                                                                                                     rarity(std::move(rarity)),
-                                                                                                                                     baseStat(baseStat),
-                                                                                                                                     isConsumable(isConsumable)
+Item::Item(std::string itemID, std::string itemName, std::string itemType, std::string rarity, double baseStat, bool isConsumable, std::vector<Effect *> effects) : itemID(std::move(itemID)),
+                                                                                                                                                                    itemName(std::move(itemName)),
+                                                                                                                                                                    itemType(std::move(itemType)),
+                                                                                                                                                                    rarity(std::move(rarity)),
+                                                                                                                                                                    baseStat(baseStat),
+                                                                                                                                                                    isConsumable(isConsumable), effects(effects)
 {
 }
 
-double Item::getBuyPrice(double basePrice) const
+Item::~Item()
 {
-   if (rarity == "S")
-      return basePrice * 50;
-   if (rarity == "A")
-      return basePrice * 20;
-   if (rarity == "B")
-      return basePrice * 10;
-   if (rarity == "C")
-      return basePrice * 5;
-   if (rarity == "D")
-      return basePrice * 2;
-   if (rarity == "E")
-      return basePrice * 1;
-   return basePrice;
 }
-
-double Item::getSellPrice(double basePrice) const
-{
-   return this->getBuyPrice(basePrice) * 0.7;
-}
-
 int Item::getDamage() const
 {
    return damage;
@@ -98,12 +79,37 @@ int Item::getDefense() const
    return defense;
 }
 
-void Item::initializeEffects(const std::vector<std::string> &inputEffects)
+std::vector<Effect *> &Item::getEffects()
 {
-   for (const auto &effName : inputEffects)
+   return effects;
+}
+
+// std::unique_ptr<Item> Item::clone() const
+// {
+//    // Kamu bisa ubah ini jadi pure virtual kalau memang class Item abstract
+//    throw std::runtime_error("clone() not implemented in base Item");
+// }
+
+void Item::useItem(Unit &target, Unit &unit)
+{
+   for (auto effect : getEffects())
    {
-      if (effName != "-")
+      if (effect)
       {
+         effect->apply(target, unit);
       }
    }
+}
+void Item::unuseItem(Unit &unit, Unit &target)
+{
+   for (auto effect : getEffects())
+   {
+      if (effect)
+         effect->remove(unit, unit);
+   }
+}
+
+bool Item::operator==(const Item &other) const
+{
+   return (itemID == other.itemID) && (itemName == other.itemName);
 }

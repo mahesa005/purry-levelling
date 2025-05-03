@@ -12,8 +12,8 @@ inline float randomFloat01() {
 
 inline int randomIntInRange(int min, int max)
 {
-    static std::random_device rd;                       // Random device untuk seed
-    static std::mt19937 gen(rd());                      // Mersenne Twister engine
+    static std::random_device rd;                   // Random device untuk seed
+    static std::mt19937 gen(rd());                  // Mersenne Twister engine
     std::uniform_int_distribution<> dist(min, max); // Uniform distribution untuk integer [min, max]
     return dist(gen);
 }

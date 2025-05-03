@@ -1,10 +1,13 @@
 #include "../../include/item/Weapon.hpp"
 
-Weapon::Weapon(std::string itemID, std::string itemName, std::string rarity, double baseStat, const std::vector<std::string> &inputEffects)
-    : Item(itemID, itemName, "Weapon", rarity, baseStat, false)
+Weapon::Weapon(std::string itemID, std::string itemName, std::string rarity, double baseStat, std::vector<Effect *> effects)
+    : Item(itemID, itemName, "Weapon", rarity, baseStat, false, effects)
 {
    damage = static_cast<int>(baseStat);
-   initializeEffects(inputEffects);
+}
+
+Weapon::~Weapon()
+{
 }
 
 double Weapon::getScaledStat() const
@@ -28,9 +31,48 @@ double Weapon::getScaledStat() const
 void Weapon::useItem(Unit &unit)
 {
    unit.setAtkDmg(unit.getAtkDmg() + static_cast<int>(getScaledStat()));
+   for (auto effect : getEffects())
+   {
+      if (effect)
+         effect->apply(unit, unit);
+   }
 }
 
-void Weapon::display() const
+void Weapon::useItem(Unit &unit, Unit &target)
+{
+   unit.setAtkDmg(unit.getAtkDmg() + static_cast<int>(getScaledStat()));
+   for (auto effect : getEffects())
+   {
+      effect->apply(target, unit);
+   }
+}
+
+void Weapon::unuseItem(Unit &unit)
+{
+   unit.setAtkDmg(unit.getAtkDmg() - static_cast<int>(getScaledStat()));
+   for (auto effect : getEffects())
+   {
+      if (effect)
+         effect->remove(unit, unit);
+   }
+}
+
+void Weapon::unuseItem(Unit &unit, Unit &target)
+{
+   unit.setAtkDmg(unit.getAtkDmg() - static_cast<int>(getScaledStat()));
+   for (auto effect : getEffects())
+   {
+      if (effect)
+         effect->remove(target, unit);
+   }
+}
+
+void Weapon::displayItem() const
 {
    std::cout << "Weapon: " << itemName << " (Damage: " << getScaledStat() << ")" << std::endl;
 }
+
+// std::unique_ptr<Item> Weapon::clone() const
+// {
+//    return std::make_unique<Weapon>(*this);
+// }

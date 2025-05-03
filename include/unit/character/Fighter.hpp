@@ -11,7 +11,7 @@ private:
 public:
     // constructors
     Fighter(std::string name);
-    
+
     ~Fighter() final override;
 
     // setter and getter for blockChance
@@ -26,7 +26,6 @@ public:
 
     // Fighter display info
     void displayInfo() const override;
-
 };
 
 #endif

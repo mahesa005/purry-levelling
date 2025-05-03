@@ -54,11 +54,13 @@ Berserker::Berserker(std::string name)
 
 Berserker::~Berserker() {}
 
-void Berserker::setRageMultiplier(float multiplier) {
+void Berserker::setRageMultiplier(float multiplier)
+{
     rageMultiplier = multiplier;
 }
 
-float Berserker::getRageMultiplier() {
+float Berserker::getRageMultiplier()
+{
     return rageMultiplier;
 }
 
@@ -72,8 +74,8 @@ void Berserker::attack(Unit& target) {
     std::cout << "Increased Rage Multiplier: " << rageMultiplier << std::endl;
 }
 
-
-void Berserker::levelUp() {
+void Berserker::levelUp()
+{
     level += 1;
     maxHealth += 180;
     healthRgn += 9;
@@ -85,19 +87,22 @@ void Berserker::levelUp() {
     intelligence += 1;
     mastery += 3;
     rageMultiplier += 0.05; // Increase rage multiplier by 5% each level
-    if (level % 5 == 0) {
+    if (level % 5 == 0)
+    {
         rageMultiplier += 0.1; // Increase rage multiplier by 10% every 5 levels
     }
     increaseExpCapacity(); // increase exp cap for every level up
 }
 
-void Berserker::reset() {
-    currentRageMultiplier = rageMultiplier ; // Reset rage multiplier after battle
-    health = maxHealth; // Reset health to max
-    currMana = maxMana; // Reset mana to max
+void Berserker::reset()
+{
+    currentRageMultiplier = rageMultiplier; // Reset rage multiplier after battle
+    health = maxHealth;                     // Reset health to max
+    currMana = maxMana;                     // Reset mana to max
 }
 
-void Berserker::displayInfo() const {
+void Berserker::displayInfo() const
+{
     Character::displayInfo(); // Call the base class displayInfo
     std::cout << "Rage Multiplier: " << rageMultiplier << std::endl;
     std::cout << "Current Rage Multiplier: " << currentRageMultiplier << std::endl;
