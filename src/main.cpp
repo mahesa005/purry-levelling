@@ -30,26 +30,34 @@ using namespace std;
 #include "../include/item/pendant.hpp"
 #include "../include/inventory/Inventory.hpp"
 #include "../include/inventory/Equipment.hpp"
+#include "../include/item/ItemLoader.hpp"
 
 int main()
 {
-    Effect *babi = new acidicCorosion();
-    Effect *keos = new healByStrength();
-    std::vector<Effect *> effectss = {babi, keos};
-    std::vector<Effect *> effects = {keos};
-    Potion manaPotion("MNP", "Mana Potion", "C", 0, effects);
-    ShopItem manaPotionShop(30, 8, &manaPotion);
-    Weapon excalibur("EXC", "Excalibur", "S", 5, effectss);
-    ShopItem excaliburShop(100, 10, &excalibur);
+    std::vector<Item *> items = ItemLoader::loadItemsFromFile("../config/item.txt");
 
-    Armor dragonArmor("DRA", "Dragon Armor", "A", 200, effects);
-    ShopItem dragonArmorShop(180, 1, &dragonArmor);
-    Armor fireArmor("FRI", "Fire Armor", "A", 200, effects);
-    ShopItem fireArmorShop(100, 2, &fireArmor);
-    Armor footArmor("FOT", "Foot Armor", "A", 200, effects);
-    ShopItem footArmorShop(80, 8, &footArmor);
-    Pendant phoenixPendant("PHP", "Phoenix Pendant", "B", 0, effectss);
-    ShopItem phoenixPendantShop(82, 9, &phoenixPendant);
+    for (Item *item : items)
+    {
+        item->displayItem();
+    }
+
+    // Effect *babi = new acidicCorosion();
+    // Effect *keos = new healByStrength();
+    // std::vector<Effect *> effectss = {babi, keos};
+    // std::vector<Effect *> effects = {keos};
+    // Potion manaPotion("MNP", "Mana Potion", "C", 0, effects);
+    // ShopItem manaPotionShop(30, 8, &manaPotion);
+    // Weapon excalibur("EXC", "Excalibur", "S", 5, effectss);
+    // ShopItem excaliburShop(100, 10, &excalibur);
+
+    // Armor dragonArmor("DRA", "Dragon Armor", "A", 200, effects);
+    // ShopItem dragonArmorShop(180, 1, &dragonArmor);
+    // Armor fireArmor("FRI", "Fire Armor", "A", 200, effects);
+    // ShopItem fireArmorShop(100, 2, &fireArmor);
+    // Armor footArmor("FOT", "Foot Armor", "A", 200, effects);
+    // ShopItem footArmorShop(80, 8, &footArmor);
+    // Pendant phoenixPendant("PHP", "Phoenix Pendant", "B", 0, effectss);
+    // ShopItem phoenixPendantShop(82, 9, &phoenixPendant);
 
     // cout << "==============================Testing semua fungsi item====================================" << endl;
     // cout << "=======Potion=======" << endl;
@@ -165,8 +173,8 @@ int main()
     // cout << endl;
 
     // cout << "=========================TESTING EQUIPMENT==========================================" << endl;
-    Assassin assassin("YANTO");
-    Equipment equipment;
+    // Assassin assassin("YANTO");
+    // Equipment equipment;
 
     // cout << "==========EQUIP ITEM==========" << endl;
     // cout << "WEAPON" << endl;
@@ -270,11 +278,11 @@ int main()
     // std::cout << "Buy Price: " << manaPotionShop.getBuyPrice(base) << std::endl;
     // std::cout << "Sell Price: " << manaPotionShop.getSellPrice(base) << std::endl;
 
-    cout << "==========================TEST INVENTORY=======================" << endl;
-    Inventory<Item> inventory;
+    // cout << "==========================TEST INVENTORY=======================" << endl;
+    // Inventory<Item> inventory;
 
-    inventory.addItem(&excalibur, 9);
-    inventory.addItem(&footArmor, 3);
+    // inventory.addItem(&excalibur, 9);
+    // inventory.addItem(&footArmor, 3);
     // inventory.displayGrid();
     // inventory.removeItem(&excalibur, 0);
     // inventory.displayGrid();
@@ -309,40 +317,40 @@ int main()
     // testing removeitem minus (done)
     // testing removeitem lebih dari stock (done)
 
-    Shop shop;
-    shop.addStock(&manaPotionShop, 10);
-    shop.addStock(&excaliburShop, 5);
-    shop.addStock(&dragonArmorShop, 3);
-    shop.addStock(&dragonArmorShop, 3);
+    // Shop shop;
+    // shop.addStock(&manaPotionShop, 10);
+    // shop.addStock(&excaliburShop, 5);
+    // shop.addStock(&dragonArmorShop, 3);
+    // shop.addStock(&dragonArmorShop, 3);
 
-    // Display Shop Items
-    std::cout << "Shop Stock:" << std::endl;
-    shop.displayStock();
+    // // Display Shop Items
+    // std::cout << "Shop Stock:" << std::endl;
+    // shop.displayStock();
 
-    // Create Character and Inventory
+    // // Create Character and Inventory
 
-    // Testing Buying and Selling items
-    std::cout << "\nBuying items from shop..." << std::endl;
-    shop.buyItem("MNP", assassin, inventory, 5); // Buy 5 Mana Potions
-    shop.buyItem("EXC", assassin, inventory, 2); // Buy 2 Excalibur
+    // // Testing Buying and Selling items
+    // std::cout << "\nBuying items from shop..." << std::endl;
+    // shop.buyItem("MNP", assassin, inventory, 5); // Buy 5 Mana Potions
+    // shop.buyItem("EXC", assassin, inventory, 2); // Buy 2 Excalibur
 
-    // Show Inventory after buying
-    std::cout << "\nInventory after buying:" << std::endl;
-    inventory.displayGrid();
+    // // Show Inventory after buying
+    // std::cout << "\nInventory after buying:" << std::endl;
+    // inventory.displayGrid();
 
-    // Testing Selling Items
-    std::cout << "\nSelling items back to shop..." << std::endl;
-    shop.sellItem(manaPotion, assassin, inventory, 2); // Sell 2 Mana Potions
-    shop.sellItem(excalibur, assassin, inventory, 1);  // Sell 1 Excalibur
-    shop.sellItem(footArmor, assassin, inventory, 1);
-    // Show Inventory after selling
-    std::cout << "\nInventory after selling:" << std::endl;
-    inventory.displayGrid();
-    cout << endl;
+    // // Testing Selling Items
+    // std::cout << "\nSelling items back to shop..." << std::endl;
+    // shop.sellItem(manaPotion, assassin, inventory, 2); // Sell 2 Mana Potions
+    // shop.sellItem(excalibur, assassin, inventory, 1);  // Sell 1 Excalibur
+    // shop.sellItem(footArmor, assassin, inventory, 1);
+    // // Show Inventory after selling
+    // std::cout << "\nInventory after selling:" << std::endl;
+    // inventory.displayGrid();
+    // cout << endl;
 
-    // Final shop stock after transactions
-    std::cout << "\nFinal Shop Stock:" << std::endl;
-    shop.displayStock();
+    // // Final shop stock after transactions
+    // std::cout << "\nFinal Shop Stock:" << std::endl;
+    // shop.displayStock();
 
     // -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
 }

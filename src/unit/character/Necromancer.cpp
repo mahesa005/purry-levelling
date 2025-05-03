@@ -4,7 +4,7 @@
 #include <random>
 #include <algorithm>
 
-#include "../../../include/utils/Rng.hpp" 
+#include "../../../include/utils/Rng.hpp"
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"
 #include "../../../include/effect/Effect.hpp"
@@ -34,16 +34,16 @@ Necromancer::Necromancer(std::string name)
     summon = false;            // summon is not active at the start
     summonDuration = 1;        // summon lasts for 1 turn by default
     minions = {};
-    
+
     Effect* lifeSteal = new lifeStealbyIntelligence(); // Create the effect
-    skills.push_back(Skill(   
+    skills.push_back(Skill(
         "Life Steal",
         50,
         0,
         0,
         1.0,
-        lifeSteal 
-    )); 
+        lifeSteal
+    ));
     std::cout << "New Necromancer: " << name << " has been born!" << std::endl;
 }
 
@@ -75,8 +75,6 @@ void Necromancer::resetSummon() { // reset summon
     minions.clear(); // Clear the vector of minions
 }
 
-
-
 void Necromancer::attack(Unit& target) {
     if (!summon) {
         float chance = randomFloat01(); // rng [0.0, 1.0)
@@ -85,11 +83,11 @@ void Necromancer::attack(Unit& target) {
             summonMinion(intelligence, summonDuration, atkDamage);
             target.takeDamage(atkDamage); // Call the base class attack method
             std::cout << getName() << " attacks "  // attack as normal
-                      << target.getName() << " for " 
+                      << target.getName() << " for "
                       << atkDamage << " damage\n";
         } else {
-            std::cout << getName() << " attacks " 
-                      << target.getName() << " for " 
+            std::cout << getName() << " attacks "
+                      << target.getName() << " for "
                       << atkDamage << " damage\n";
             target.takeDamage(atkDamage); // Call the base class attack method
         }
@@ -111,11 +109,11 @@ void Necromancer::attack(Unit& target) {
             //reset summon state
             if (minions.empty()) {
                 summon = false;
-            }            
-        std::cout << getName() << " attacks " 
-                  << target.getName() << " for " 
+            }
+        std::cout << getName() << " attacks "
+                  << target.getName() << " for "
                   << atkDamage << " damage\n";
-        }   
+        }
     }
 
 void Necromancer::levelUp() {

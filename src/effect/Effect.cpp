@@ -1,5 +1,5 @@
 #include "../../include/effect/Effect.hpp"
-#include "../../include/unit/character/Berserker.hpp"
+#include "../../include/unit/character/Berseker.hpp"
 
 Effect::Effect() : name(""), description(""), duration(0), remainingDuration(0) {}
 Effect::Effect(string name, string description, int duration) : name(name), description(description), duration(duration), remainingDuration(duration) {}
