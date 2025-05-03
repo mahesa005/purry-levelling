@@ -51,6 +51,7 @@ void slowPrint(const string& text, int delay = 15) {
     }
 }
 
+// Functions for main menu 
 void tampilkanMenu() {
     cout << "\n========== MENU UTAMA ==========\n";
     cout << "1. Mulai Dungeon\n";
@@ -64,6 +65,7 @@ void tampilkanMenu() {
     cout << "Pilih menu (1-7): ";
 }
 
+// FUnctions for help
 void tampilkanHelp() {
     cout << "\n===== DAFTAR PERINTAH CLI =====\n";
     cout << left << setw(20) << "help" << ": Menampilkan bantuan perintah CLI\n";
@@ -74,6 +76,7 @@ void tampilkanHelp() {
     cout << "================================\n\n";
 }
 
+// Input handling and error handling
 int getValidatedMenuInput() {
     while (true) {
         try {
@@ -116,6 +119,7 @@ bool getYesNoInput(const string& prompt) {
     }
 }
 
+// Fungsi untuk save game
 void prosesSimpan() {
     cout << "> SIMPAN\nMasukkan lokasi berkas state : ";
     string path;
@@ -133,6 +137,7 @@ void prosesSimpan() {
     }
 }
 
+// Fungsi untuk load game
 void prosesMuatAwal() {
     while (true) {
         cout << "> MUAT\nMasukkan lokasi folder berkas state : ";
@@ -153,6 +158,7 @@ void prosesMuatAwal() {
     }
 }
 
+// Fungsi untuk memulai dungeon danmemilih tingkat kesulitan
 void mulaiDungeon() {
     if (!playerCharacter) {
         cout << "[ERROR] Anda harus memilih karakter terlebih dahulu!\n";
@@ -177,6 +183,7 @@ void mulaiDungeon() {
     }
 }
 
+// FUngsi untuk melihat karakter
 void lihatKarakter() {
     if (playerCharacter) {
         playerCharacter->displayInfo();
@@ -190,12 +197,24 @@ void lihatKarakter() {
     else cout << "[CHARACTER] Belum memilih karakter!\n";
 }
 
+// Fungsi untuk melihat inventory
 void bukaInventory() {
     slowPrint("[INVENTORY] Menampilkan isi backpack dan equipment...\n", 10);
     playerInventory.displayGrid();
     playerEquipment.display();
 }
 
+bool isItemAvailableInShop(const string& itemName) {
+    for (auto* item : gameShop.getShopItem()) {
+        if (item && item->getItem() && 
+            item->getItem()->getItemName() == itemName) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Fungsi untuk membuka shop
 void bukaShop() {
     cout << "\n========== SHOP ==========" << endl;
     gameShop.displayStock();
@@ -204,7 +223,7 @@ void bukaShop() {
     
     random_device rd;
     mt19937 gen(rd());
-    uniform_int_distribution<> dis(1, 4);
+    uniform_int_distribution<> dis(1, 4); 
     if (dis(gen) == 1) {
         easterEgg.showHint();
     }
@@ -216,16 +235,21 @@ void bukaShop() {
 
     if (getYesNoInput("\n[SHOP] Ingin membeli item dari toko? (y/n): ")) {
         while (true) {
-            try {
-                string namaItem;
-                cout << "Masukkan nama item yang ingin dibeli: ";
-                cin >> namaItem;
+            string namaItem;
+            cout << "Masukkan nama item yang ingin dibeli: ";
+            cin >> namaItem;
 
-                int stockAmount = 1;
-                
-                bool success = false;
+            if (!isItemAvailableInShop(namaItem)) {
+                cout << "Item '" << namaItem << "' tidak tersedia di toko." << endl;
+                if (!getYesNoInput("Ingin mencoba membeli item lain? (y/n): ")) break;
+                continue;
+            }
+
+            int stockAmount = 1;
+            
+            try {
                 gameShop.buyItem(namaItem, *playerCharacter, playerInventory, stockAmount);
-                break;
+                if (!getYesNoInput("Ingin membeli item lain? (y/n): ")) break;
             } catch (const exception& e) {
                 cerr << "[ERROR] " << e.what() << endl;
                 if (!getYesNoInput("Ingin mencoba membeli item lain? (y/n): ")) break;
@@ -236,31 +260,37 @@ void bukaShop() {
     if (getYesNoInput("\n[SHOP] Ingin menjual item? (y/n): ")) {
         playerInventory.displayGrid();
         playerEquipment.display();
-        int r, c;
+        
         while (true) {
+            int r, c;
+            
+            cout << "Masukkan slot item (row col): ";
             try {
-                cout << "Masukkan slot item (row col): ";
-                r = getUserInputInt();
-                c = getUserInputInt();
+                string input;
+                cin >> r >> c;
+                
                 if (r < 0 || r >= ROWS || c < 0 || c >= COLS) {
                     throw OutOfRangeInputException();
                 }
-                break;
+                
+                Item* item = playerInventory.getItemBackpack(r, c);
+                if (item != nullptr) {
+                    int stockAmount = 1;
+                    gameShop.sellItem(*item, *playerCharacter, playerInventory, stockAmount);
+                    if (!getYesNoInput("Ingin menjual item lain? (y/n): ")) break;
+                } else {
+                    cout << "[SHOP] Slot kosong!\n";
+                    if (!getYesNoInput("Ingin mencoba slot lain? (y/n): ")) break;
+                }
             } catch (const exception& e) {
                 cerr << "[ERROR] " << e.what() << endl;
+                if (!getYesNoInput("Ingin mencoba lagi? (y/n): ")) break;
             }
-        }
-
-        Item* item = playerInventory.getItemBackpack(r, c);
-        if (item != nullptr) {
-            int stockAmount = 1;
-            gameShop.sellItem(*item, *playerCharacter, playerInventory, stockAmount);
-        } else {
-            cout << "[SHOP] Slot kosong!\n";
         }
     }
 }
 
+// Fungsi untuk memilih karakter
 void pilihKarakter() {
     while (true) {
         try {
@@ -310,6 +340,8 @@ void buatDefaultJikaBelumAda(const string& path, const string& content) {
     }
 }
 
+// Fungsi untuk inisialisasi konfigurasi dan memeriksa file yang ada
+// dan membuat file default jika belum ada
 void inisialisasiConfig() {
     filesystem::create_directory("config");
 
@@ -374,6 +406,7 @@ void tampilkanLogo() {
     cout << "   Be the Hero Our World Needs or Perish in the Dungeon\n";
 }
 
+// // Main game entry point
 int main() {
     tampilkanLogo();
 
@@ -400,7 +433,7 @@ int main() {
         else if (input == 6) cout << "[ERROR] Memuat hanya di awal.\n";
         else if (input == 7) {
             cout << "[EXIT] Terima kasih telah bermain!\n";
-            
+             // Random secret message on exit with easter egg hint
             random_device rd;
             mt19937 gen(rd());
             uniform_int_distribution<> dis(1, 2);
