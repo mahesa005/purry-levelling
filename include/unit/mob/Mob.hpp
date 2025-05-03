@@ -51,7 +51,7 @@ class Mob : public Unit {
         void displayLootProbabilities() const ;
 
 
-        void displayInfo() const;
+        void displayInfo() const override;
 
 };
 

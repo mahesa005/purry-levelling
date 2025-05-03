@@ -150,7 +150,7 @@ void Mob::displayLootProbabilities() const {
 }
 
 void Mob::displayInfo() const {
-    displayInfo();
+    Unit::displayInfo();
     std::cout << "Experience Drop: " << ExpDrop << std::endl;
 }
 

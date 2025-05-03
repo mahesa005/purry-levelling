@@ -3,11 +3,10 @@
 
 #include <string>
 
-class SaveManager
-{
+class SaveManager {
 public:
-   static void saveState(const std::string &directoryPath);
-   static void loadState(const std::string &directoryPath);
+    static void saveState(const std::string& directoryPath);
+    static void loadState(const std::string& directoryPath);
 };
 
 #endif
