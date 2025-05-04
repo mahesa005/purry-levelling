@@ -48,7 +48,8 @@ class Mob : public Unit {
         void levelUp(int level);
 
         void addLootItem(std::string itemID, float probability);
-        void displayLootProbabilities() const ;
+        void displayLootProbabilities() const;
+        std::map<std::string, float> getLootProbabilities() const { return itemDropProbabilities; }
 
 
         void displayInfo() const override;

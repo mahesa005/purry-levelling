@@ -144,7 +144,7 @@ void Mob::displayLootProbabilities() const {
     std::cout << "Loot Probabilities for " << name << ":\n";
     
     for (size_t i = 0; i < itemDropProbabilities.size(); ++i) {
-        auto it = std::next(itemDropProbabilities.begin(), i);  // Move the iterator to the i-th element
+        auto it = std::next(itemDropProbabilities.begin(), i);  
         std::cout << "Item: " << it->first << ", Probability: " << it->second << std::endl;
     }
 }

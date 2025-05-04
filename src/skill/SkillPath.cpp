@@ -1,7 +1,11 @@
 #include "../../include/skill/SkillPath.hpp"
+#include "../../include/unit/Unit.hpp"
+#include "../../include/unit/character/Character.hpp"
+
 #include <iostream>
 #include <string>
 #include <algorithm>
+#include <limits>
 
 constexpr const char *RESET = "\033[0m";
 constexpr const char *RED = "\033[31m";
@@ -38,6 +42,11 @@ SkillPathNode::SkillPathNode(const Skill &skill) : learned(false), learnable(fal
 
 SkillPathNode::~SkillPathNode()
 {
+}
+
+Skill SkillPathNode::getSkill() const
+{
+    return skill;
 }
 
 void SkillPathNode::addChild(SkillPathNode *child)
@@ -119,7 +128,7 @@ void SkillPath::displaySkillPath() const
     displayTree(root, "", true);
 }
 
-void SkillPath::learnSkill(vector<Skill *> &skills)
+void SkillPath::learnSkill(Unit &player)
 {
     if (!root)
     {
@@ -129,29 +138,43 @@ void SkillPath::learnSkill(vector<Skill *> &skills)
     displaySkillPath();
     std::cout << "Enter the name of the skill to learn: ";
     std::string skillName;
-    std::cin >> skillName;
+
+    // Bersihkan newline tersisa dari input sebelumnya
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+    getline(std::cin, skillName);
+
     SkillPathNode *node = findNode(skillName);
     if (node)
     {
-        if (node->learnable && !node->learned)
+        if (node->learnable && !node->learned && dynamic_cast<Character*>(&player)->getCharacterExp() >= node->getSkill().getMasteryCost())
         {
             node->learned = true;
+            dynamic_cast<Character*>(&player)->setCharacterExp(dynamic_cast<Character*>(&player)->getCharacterExp() - node->getSkill().getMasteryCost());
             std::cout << "You have learned the skill: " << node->skill.getName() << std::endl;
             for (SkillPathNode *child : node->children)
             {
                 child->learnable = true;
             }
-            skills.push_back(&node->skill);
-            skills.erase(
-                std::remove_if(
-                    skills.begin(),
-                    skills.end(),
-                    [&](Skill *skill)
-                    {
-                        SkillPathNode *node = findNode(skill->getName());
-                        return node && node->allChildrenLearned();
-                    }),
-                skills.end());
+            player.addSkill(node->skill);
+            // skills.erase(
+            //     std::remove_if(
+            //         skills.begin(),
+            //         skills.end(),
+            //         [&](Skill skill)
+            //         {
+            //             SkillPathNode *node = findNode(skill.getName());
+            //             return node && node->allChildrenLearned();
+            //         }),
+            //     skills.end());
+            for (auto skill : player.getSkills())
+            {
+                SkillPathNode *node = findNode(skill.getName());
+                if (node && node->allChildrenLearned())
+                {
+                    player.removeSkill(skill);
+                }
+            }
         }
         else if (node->learned)
         {

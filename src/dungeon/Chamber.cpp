@@ -2,8 +2,7 @@
 #include "../../include/utils/Rng.hpp"
 #include "../../include/utils/inputHandler.hpp"
 #include <iostream>
-#include <thread>
-#include <chrono>
+
 
 #define RESET "\033[0m"
 #define RED "\033[31m"
@@ -284,6 +283,7 @@ vector<Mob *> Chamber::getEnemies()
 
 void Chamber::startChamber()
 {
+    loadLootFromFile("config/mobloot.txt", enemies);
     cout << BOLD << BLUE << "═══════════════════════════════════════════════" << RESET << endl;
     cout << BOLD << MAGENTA << "You have entered a chamber of class " << dungeonClass << RESET << endl;
     cout << BOLD << RED << "⚔ You have encountered " << enemies.size() << " enemies!" << RESET << endl;

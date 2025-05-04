@@ -89,6 +89,12 @@ void Effect::displayEffect()
     cout << CYAN << "🕐 Remaining Duration: " << RESET << remainingDuration << endl;
 }
 
+bool Effect::getOneParam() { return oneParam; }
+void Effect::setOneParam(bool oneparam) {oneParam = oneparam; }
+
+
+
+/*EFFECT FOR PLAYER*/
 healByStrength::healByStrength() : Effect("Heal by Strength", "Heal based on strength", 1) {}
 healByStrength::~healByStrength() {}
 
@@ -161,6 +167,8 @@ void increaseMultiplier::remove(Unit &target)
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
+
+/*EFFECT FOR MOB*/
 acidicCorosion::acidicCorosion() : Effect("Acidic Corrosion", "Slime sprays concentrated acid at the target", 3) {}
 acidicCorosion::~acidicCorosion() {}
 void acidicCorosion::apply(Unit &target, Unit &source)
@@ -319,6 +327,194 @@ void witheringTouch::remove(Unit &target)
     cout << "[Effect] " << name << " removed from " << target.getName() << endl;
 }
 
+
+/*EFFECT FOR ITEM*/
+
+/*Potion*/
+detoxification::detoxification() : Effect("Detoxification", "menghilangkan semua effect", 1) {
+}
+
+detoxification::~detoxification() {
+}
+
+void detoxification::apply(Unit &target) {
+    for (Effect *effect : target.getActiveEffects()) {
+        effect->remove(target);
+    }
+    cout << BOLD << YELLOW << "[✨ Detoxification Activated ✨] " << RESET
+         << CYAN << name << RESET
+         << " has " << GREEN << "cleansed all lingering effects" << RESET <<endl;
+}
+
+void detoxification::remove(Unit &target) {
+    target.removeActiveEffect(this);
+    cout << "[Effect] " << name << " removed from " << target.getName() << endl;
+}
+
+
+/*Armor*/
+dragonsFear::dragonsFear() : Effect("Dragon's Fear", "mengurangi 50% damage selama 3 turn", 3) {
+}
+dragonsFear::~dragonsFear() {
+}
+
+void dragonsFear::apply(Unit &target) {
+    if (remainingDuration == this->duration) {
+        target.addActiveEffect(this);
+    }
+    target.setAtkDmg(target.getAtkDmg() * 0.5);
+    cout << RED << "🐉 [Dragon's Fear] " << name << " applied: -50% Attack Damage to " << target.getName() << RESET << endl;
+    remainingDuration -= 1;
+}
+
+
+void dragonsFear::remove(Unit &target) {
+    target.removeActiveEffect(this);
+    target.setAtkDmg(target.getAtkDmg() * 2); // Restore original damage
+    cout << GREEN << "🐉 [Dragon's Fear] " << name << " removed: Attack Damage restored to original value for " << target.getName() << RESET << endl;
+}
+
+manaShield::manaShield() : Effect("Mana Shield", "meningkatkan defense 50% selama 3 turn, mengurangi mana 20% setiap turn", 3) {
+}
+
+manaShield::~manaShield() {
+}
+
+void manaShield::apply(Unit &target) {
+    if (remainingDuration == this->duration) {
+        target.addActiveEffect(this);
+    }
+    target.setDefense(target.getDefense() * 1.5); // Increase defense by 50%
+    target.setCurrMana(target.getCurrMana() * 0.8); // Decrease mana by 20%
+    cout << BLUE << "🛡️ [Mana Shield] " << name << " applied: +50% Defense to " << target.getName() << RESET << endl;
+    cout << BLUE << "💧 [Mana Shield] " << name << " applied: -20% Mana to " << target.getName() << RESET << endl;
+    remainingDuration -= 1;
+}
+
+void manaShield::remove(Unit &target) {
+    target.removeActiveEffect(this);
+    target.setDefense(target.getDefense() / 1.5); // Restore original defense
+    cout << GREEN << "🛡️ [Mana Shield] " << name << " removed: Defense restored to original value for " << target.getName() << RESET << endl;
+}
+
+
+/*Weapon*/
+frostBurn::frostBurn() : Effect("Frost Burn", "memicu salah satu efek acak: Burn atau Freeze", 1)
+{
+}
+
+frostBurn::~frostBurn() {
+}
+
+void frostBurn::apply(Unit &target) {
+    int randomEffect = rand() % 2;
+    if (randomEffect == 0) {
+        cout << BLUE << "❄️ [Frost] " << name << " applied: Freeze effect on " << target.getName() << RESET << endl;
+        target.setStunned(true); // Apply freeze effect
+    } else {
+        target.setHealth(target.getHealth() - 100); // Apply burn effect
+        cout << RED << "🔥 [Burn] " << name << " applied: -100 HP to " << target.getName() << RESET << endl;
+    }
+}
+
+void frostBurn::remove(Unit &target) {
+    target.removeActiveEffect(this);
+    cout << "[Effect] " << name << " removed from " << target.getName() << endl;
+}
+
+/* Armor/Pendant */
+eternalLife::eternalLife() : Effect("Eternal Life", "memberikan 5% HP & MP selama 5 turn", 5) {
+}
+
+eternalLife::~eternalLife() {
+}
+
+void eternalLife::apply(Unit &target) {
+    if (remainingDuration == this->duration) {
+        target.addActiveEffect(this);
+    }
+    target.setHealth(std::min(static_cast<int>(target.getHealth() * 1.05), target.getMaxHealth())); // Increase health regeneration by 5
+    target.setCurrMana(std::min(static_cast<int>(target.getCurrMana() * 1.05), target.getMaxMana())); // Increase mana regeneration by 5
+    cout << GREEN << "🌱 [Eternal Life] " << name << " applied: +5% HP & MP to " << target.getName() << RESET << endl;
+    remainingDuration -= 1;
+}
+
+void eternalLife::remove(Unit &target) {
+    target.removeActiveEffect(this);
+    cout << "[Effect] " << name << " removed from " << target.getName() << endl;
+}
+
+/*POTION*/
+tearsOfTheMoon::tearsOfTheMoon() : Effect("Tears of the Moon", "memberikan 30% HP", 1) {
+}
+tearsOfTheMoon::~tearsOfTheMoon() {
+}
+
+void tearsOfTheMoon::apply(Unit &target) {
+    target.setHealth(std::min(static_cast<int>(target.getHealth() * 1.30), target.getMaxHealth())); // Increase health regeneration by 30
+    cout << BLUE << "🌙 [Tears of the Moon] " << name << " applied: +30% HP to " << target.getName() << RESET << endl;
+}
+
+void tearsOfTheMoon::remove(Unit &target) {
+    target.removeActiveEffect(this);
+    cout << "[Effect] " << name << " removed from " << target.getName() << endl;
+}
+
+
+/*Pendant*/
+sebastiansLuckyTooth::sebastiansLuckyTooth() : Effect("Sebastian's Lucky Tooth", "memberikan 1 kesempatan untuk revive", 1) {
+    setOneParam(true);
+}
+sebastiansLuckyTooth::~sebastiansLuckyTooth() {
+}
+
+void sebastiansLuckyTooth::apply(Unit &target) {
+    if (remainingDuration == this->duration) {
+        target.addActiveEffect(this);
+        remainingDuration -= 1;
+    }
+    if (target.getHealth() < 0) {
+        target.setHealth(target.getMaxHealth());
+        cout << GREEN << "🍀 [Sebastian's Lucky Tooth] " << name << " applied: Revived " << target.getName() << RESET << endl;
+    }
+}
+
+void sebastiansLuckyTooth::remove(Unit &target) {
+    target.removeActiveEffect(this);
+    cout << "[Effect] " << name << " removed from " << target.getName() << endl;
+}
+
+
+
+/*CLONE FUNC*/
+Effect *detoxification::clone() const
+{
+    return new detoxification(*this);
+}
+Effect *dragonsFear::clone() const
+{
+    return new dragonsFear(*this);
+}
+Effect *manaShield::clone() const
+{
+    return new manaShield(*this);
+}
+Effect *frostBurn::clone() const
+{
+    return new frostBurn(*this);
+}
+Effect *eternalLife::clone() const
+{
+    return new eternalLife(*this);
+}
+Effect *tearsOfTheMoon::clone() const
+{
+    return new tearsOfTheMoon(*this);
+}
+Effect *sebastiansLuckyTooth::clone() const
+{
+    return new sebastiansLuckyTooth(*this);
+}
 Effect *healByStrength::clone() const
 {
     return new healByStrength(*this);

@@ -16,7 +16,9 @@
 #include "../include/dungeon/Chamber.hpp"
 #include "../include/dungeon/Dungeon.hpp"
 #include "../include/utils/inputHandler.hpp"
-#include "../include/easter-egg/EasterEgg.hpp"  
+#include "../include/easter-egg/EasterEgg.hpp"
+#include "../include/skill/SkillEffectConfig.hpp"
+#include "../include/skill/SkillPath.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -44,6 +46,8 @@ vector<tuple<string, string, double>> mobLootTable;
 vector<shared_ptr<Item>> itemMasterList;
 Character* playerCharacter = nullptr;
 
+extern vector<SkillPath *> skillPaths;
+
 void slowPrint(const string& text, int delay = 15) {
     for (char c : text) {
         cout << c << flush;
@@ -58,9 +62,10 @@ void tampilkanMenu() {
     cout << "2. Lihat Karakter\n";
     cout << "3. Inventory\n";
     cout << "4. Shop\n";
-    cout << "5. Simpan Permainan\n";
-    cout << "6. Muat Permainan\n";
-    cout << "7. Keluar\n";
+    cout << "5. Skill\n";
+    cout << "6. Simpan Permainan\n";
+    cout << "7. Muat Permainan\n";
+    cout << "8. Keluar\n";
     cout << "================================\n";
     cout << "Pilih menu (1-7): ";
 }
@@ -97,7 +102,7 @@ int getValidatedMenuInput() {
 
             try {
                 int number = stoi(input);
-                if (number < 1 || number > 7) throw OutOfRangeInputException();
+                if (number < 1 || number > 8) throw OutOfRangeInputException();
                 return number;
             } catch (const std::invalid_argument&) {
                 throw runtime_error("Invalid input");
@@ -408,7 +413,11 @@ void tampilkanLogo() {
 
 // // Main game entry point
 int main() {
+    skillPathConfig();
     tampilkanLogo();
+
+    SkillPath* currSkillPath = nullptr;
+
 
     if (getYesNoInput("Apakah Anda ingin memuat state? (y/n): ")) {
         prosesMuatAwal();
@@ -423,15 +432,27 @@ int main() {
         }
     }
 
+    for (auto &skillPath : skillPaths)
+    {
+        if (skillPath->getRoot()->getSkill().getName() == playerCharacter->getSkills()[0].getName())
+        {
+            currSkillPath = skillPath;
+            break;
+        }
+    }
+
     while (true) {
         int input = getValidatedMenuInput();
         if (input == 1) mulaiDungeon();
         else if (input == 2) lihatKarakter();
         else if (input == 3) bukaInventory();
         else if (input == 4) bukaShop();
-        else if (input == 5) prosesSimpan();
-        else if (input == 6) cout << "[ERROR] Memuat hanya di awal.\n";
-        else if (input == 7) {
+        else if (input == 5){
+            currSkillPath->learnSkill(*playerCharacter); 
+        }
+        else if (input == 6) prosesSimpan();
+        else if (input == 7) cout << "[ERROR] Memuat hanya di awal.\n";
+        else if (input == 8) {
             cout << "[EXIT] Terima kasih telah bermain!\n";
              // Random secret message on exit with easter egg hint
             random_device rd;
@@ -448,6 +469,6 @@ int main() {
         else if (input == 9) tampilkanMenu();
     }
 
-    delete playerCharacter;
+    // delete playerCharacter;
     return 0;
 }

@@ -1,1 +1,25 @@
 #<Mob> <ITEM ID> <PROBABILITY>
+Slime Health_Armor 0.1
+Slime Mana_Pendant 0.2
+Slime Healing_Potion 0.3
+Goblin Steel_Sword 0.2
+Goblin Agility_Pendant 0.15
+Goblin Mana_Potion 0.25
+Skeleton Bone_Armor 0.25
+Skeleton Strength_Pendant 0.2
+Skeleton Healing_Potion 0.3
+Orc Iron_Armor 0.3
+Orc Strength_Pendant 0.2
+Orc Mana_Potion 0.2
+Ogre Pulverizer_Sword 0.15
+Ogre Iron_Armor 0.25
+Ogre Healing_Potion 0.3
+Dark_Knight Exquisite_Cloak 0.25
+Dark_Knight Soul_Pendant 0.2
+Dark_Knight Mana_Potion 0.15
+DemonLord Infernal_Armor 0.1
+DemonLord Dark_Pendant 0.2
+DemonLord Mana_Potion 0.25
+Lich Lich_Robe 0.2
+Lich Soul_Pendant 0.3
+Lich Healing_Potion 0.25

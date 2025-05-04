@@ -1,5 +1,8 @@
 #include "../../include/dungeon/Dungeon.hpp"
 #include "../../include/utils/Rng.hpp"
+#include "../../include/io/SaveManager.hpp"
+#include "../../include/inventory/Inventory.hpp"
+#include "../../include/globals.hpp"
 
 #define RESET "\033[0m"
 #define RED "\033[31m"
@@ -11,6 +14,9 @@
 #define WHITE "\033[37m"
 #define BOLD "\033[1m"
 #define UNDERLINE "\033[4m"
+
+extern std::vector<std::shared_ptr<Item>> itemMasterList;
+extern Inventory<Item> playerInventory;
 
 Dungeon::Dungeon(Unit &player, string &dungeonClass) : player(player), dungeonClass(dungeonClass)
 {
@@ -196,6 +202,31 @@ void Dungeon::receipt()
         static_cast<Character *>(&player)->addCharacterGold(totalGold);
     }
     cout << BOLD << BLUE << "═══════════════════════════════════════════════" << RESET << endl;
+    cout << BOLD << MAGENTA << "Item Gained:  "<< RESET << endl;
+    for (auto enemy : defeatedEnemies)
+    {
+        float lootChance = randomFloat01();
+        float  chance = 0;
+        for(auto item : enemy->getLootProbabilities())
+        {
+            chance += item.second;
+            if (lootChance < chance)
+            {
+                cout << GREEN << "You have gained " << item.first << RESET << endl;
+                for (auto &items : itemMasterList){
+                    if (items->getItemID() == item.first)
+                    {
+                        playerInventory.addItem(items.get(),1);
+                        cout << GREEN << "You have gained " << items->getItemName()<< RESET << endl;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    player.setHealth(player.getMaxHealth());
+    player.setCurrMana(player.getMaxMana());
     cout << MAGENTA << "press any key to continue..." << RESET << endl;
     cin.ignore();
 }

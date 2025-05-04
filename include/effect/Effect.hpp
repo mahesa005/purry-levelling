@@ -13,7 +13,7 @@ class Effect
 protected:
     string name;
     string description;
-    bool buff;
+    bool oneParam = false;
     int duration;
     int remainingDuration;
 
@@ -24,6 +24,8 @@ public:
     Effect(const Effect &other);
     Effect &operator=(const Effect &other);
     bool operator==(const Effect &other) const;
+    bool getOneParam();
+    void setOneParam(bool oneparam);
     virtual Effect *clone() const = 0; // Pure virtual clone
     string getName() const;
     string getDescription() const;
@@ -182,7 +184,6 @@ public:
     ~detoxification();
     Effect *clone() const override;
     void apply(Unit &target) override;
-
     void remove(Unit &target) override;
 };
 
@@ -193,7 +194,7 @@ public:
     ~dragonsFear();
     Effect *clone() const override;
 
-    void apply(Unit &target, Unit &source) override;
+    void apply(Unit &target) override;
     void remove(Unit &target) override;
 };
 
@@ -204,7 +205,7 @@ public:
     ~manaShield();
     Effect *clone() const override;
 
-    void apply(Unit &target, Unit &source) override;
+    void apply(Unit &target) override;
     void remove(Unit &target) override;
 };
 
@@ -246,17 +247,6 @@ class sebastiansLuckyTooth : public Effect // give 1 chance to revive
 public:
     sebastiansLuckyTooth();
     ~sebastiansLuckyTooth();
-    Effect *clone() const override;
-
-    void apply(Unit &target) override;
-    void remove(Unit &target) override;
-};
-
-class kenanRizz : public Effect // debuff every stats of the enemy for 4 turn
-{
-public:
-    kenanRizz();
-    ~kenanRizz();
     Effect *clone() const override;
 
     void apply(Unit &target) override;

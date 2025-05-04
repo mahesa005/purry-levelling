@@ -15,7 +15,7 @@ protected:
     vector<Chamber *> chambers;
     vector<Mob *> defeatedEnemies;
     string dungeonClass;
-    bool isCompleted;
+    bool isCompleted = true;
     bool isDoubleDungeon = false;
 public:
     Dungeon(Unit &player, string &dungeonClass);
