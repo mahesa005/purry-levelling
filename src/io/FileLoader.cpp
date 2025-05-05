@@ -16,19 +16,46 @@ using namespace std;
 
 vector<Effect*> convertToEffects(const vector<string>& names) {
     vector<Effect*> result;
-    for (const auto& name : names) {
-        if (name == "healByStrength") result.push_back(new healByStrength());
-        else if (name == "magicDamagebyIntelligence") result.push_back(new magicDamagebyIntelligence());
-        else if (name == "lifeStealbyIntelligence") result.push_back(new lifeStealbyIntelligence());
-        else if (name == "increaseMultiplier") result.push_back(new increaseMultiplier());
-        else if (name == "acidicCorosion") result.push_back(new acidicCorosion());
-        else if (name == "sneakyStab") result.push_back(new sneakyStab());
-        else if (name == "boneShard") result.push_back(new boneShard());
-        else if (name == "brutalStrike") result.push_back(new brutalStrike());
-        else if (name == "pulverize") result.push_back(new pulverize());
-        else if (name == "soulSiphon") result.push_back(new soulSiphon());
-        else if (name == "infernalCurse") result.push_back(new infernalCurse());
-        else if (name == "witheringTouch") result.push_back(new witheringTouch());
+    for (const auto &name : names)
+    {
+        if (name == "healByStrength")
+            result.push_back(new healByStrength());
+        else if (name == "magicDamagebyIntelligence")
+            result.push_back(new magicDamagebyIntelligence());
+        else if (name == "lifeStealbyIntelligence")
+            result.push_back(new lifeStealbyIntelligence());
+        else if (name == "increaseMultiplier")
+            result.push_back(new increaseMultiplier());
+        else if (name == "acidicCorosion")
+            result.push_back(new acidicCorosion());
+        else if (name == "sneakyStab")
+            result.push_back(new sneakyStab());
+        else if (name == "boneShard")
+            result.push_back(new boneShard());
+        else if (name == "brutalStrike")
+            result.push_back(new brutalStrike());
+        else if (name == "pulverize")
+            result.push_back(new pulverize());
+        else if (name == "soulSiphon")
+            result.push_back(new soulSiphon());
+        else if (name == "infernalCurse")
+            result.push_back(new infernalCurse());
+        else if (name == "witheringTouch")
+            result.push_back(new witheringTouch());
+        else if (name == "detoxification")
+            result.push_back(new detoxification());
+        else if (name == "dragonsFear")
+            result.push_back(new dragonsFear());
+        else if (name == "manaShield")
+            result.push_back(new manaShield());
+        else if (name == "frostBurn")
+            result.push_back(new frostBurn());
+        else if (name == "eternalLife")
+            result.push_back(new eternalLife());
+        else if (name == "tearsOfTheMoon")
+            result.push_back(new tearsOfTheMoon());
+        else if (name == "sebastiansLuckyTooth")
+            result.push_back(new sebastiansLuckyTooth());
     }
     return result;
 }

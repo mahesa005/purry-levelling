@@ -32,17 +32,53 @@ void Shop::displayStock()
       std::cout << "Toko kehabisan stok!" << std::endl;
       return;
    }
+   std::string selectedType;
+   std::cout << "\n=== Pilih Tipe Item yang Ingin Dilihat ===" << std::endl;
+   std::cout << "1. Weapon\n" ;std::cout << "2. Armor\n" ;std::cout << "3. Pendant\n" ;std::cout << "4. Potion\n" ;std::cout << "Masukkan pilihan: ";
+   int pilihan;
+   std::cin >> pilihan;
 
-   for (const auto shopItem : stocks)
+   switch (pilihan)
    {
-      shopItem->getItem();
-      int stockAmount = shopItem->getStock();
-      std::cout
-          << "ID: " << shopItem->getItem()->getItemID()
-          << " | Harga: " << shopItem->getBuyPrice(shopItem->getbasePrice())
-          << " | Stok: " << shopItem->getStock() << std::endl;
+   case 1:
+      selectedType = "Weapon";
+      break;
+   case 2:
+      selectedType = "Armor";
+      break;
+   case 3:
+      selectedType = "Pendant";
+      break;
+   case 4:
+      selectedType = "Consumable";
+      break;
+   default:
+      std::cout << "Pilihan tidak valid." << std::endl;
+      return;
    }
-   std::cout << "===================" << std::endl;
+
+   std::cout << "\n=== Daftar Item Tipe: " << selectedType << " ===" << std::endl;
+   bool found = false;
+   for (const auto &shopItem : stocks)
+   {
+      if (shopItem->getItem()->getType() == selectedType)
+      {
+         found = true;
+         std::cout
+             << "ID: " << shopItem->getItem()->getItemID()
+             << " | Nama: " << shopItem->getItem()->getItemName()
+             << " | Harga: " << shopItem->getBuyPrice(shopItem->getbasePrice())
+             << " | Stok: " << shopItem->getStock()
+             << std::endl;
+      }
+   }
+
+   if (!found)
+   {
+      std::cout << "Tidak ada item dengan tipe tersebut di toko." << std::endl;
+   }
+
+   std::cout << "==============================" << std::endl;
 }
 
 void Shop::addStock(ShopItem *shopItem, int addedStock)
