@@ -1,456 +1,88 @@
-#<Item ID> <Item Name> <Item Type> <Rarity> <Base Atk> <Effect 1> <Effect 2> <Effect 3>
-EXC Excalibur Weapon S 500 - - -
-DRA Dragon_Armor Armor A 200 - - -
-MNP Mana_Potion Potion C 0 - - -
-PHP Phoenix_Pendant Pendant B 0 - - -
-BGS Bronze_Gladius
-BDG Bronze_Daggers
-THC Thorned_Club
-DEX DoubleEdged_Axe
-SSS SteelSerrated_Sword
-
-ASK Abyssal_Skewers
-ASS Abyssal_Spellscythe
-ABT Abyssal_Talons
-AWH Abyssal_Warhammers
-ADS Adventurer_Sword
-ADF Adventurer_Staff
-AKS Akuma_Soulreaver
-AKW Akuma_Wraithbringer
-AWC Amethyst_CrescentSpellblade
-AME Amethyst_Spelldagger
-AMS Amethyst_Spellscythe
-AES Ancient_ElderStaff
-ALA Ancient_LavaAxe
-ARG Ancient_RuinsGreatsword
-ANG Angelic_Staff
-APT Apothecary_Staff
-APS Apprentice_Staff
-AQE Aquatic_Executioner
-AQS Aquatic_Scimitars
-ARC Arcane_Greatstaff
-AQA Aquatic_Spear
-ARO Arcane_OrbStaff
-AQD Aquatic_Defender
-ARB Arclight_Battlestaff
-AGS Azerite_Greatstaff
-BGS Banished_Greatsword
-Beast_Cleaver
-
-Beastmaster_SpellScythe
-
-Beastmaster_WarScythe
-
-Bioforged_CogSpellblade
-
-Bioforged_Greataxe
-
-Bioforged Greatsword
-
-
-Bioforged Quickblade
-
-
-Blacksteel Greatsword
-Blazing Star
-
-Blessed Lightpost
-
-Bloodthirster
-
-Bluefire Staff
-
-Bone Scythe
-
-Bronze Dagger
-
-Bronze Longsword
-
-Fangheart
-Toothspire 
-CAA Captains_Anchor
-CFS Celestial_FireStaff
-CHD Champions_Destiny
-CHF Champions_Fury
-CHJ Champions_Judgement
-CHO Champions_Oath
-CDO Coldstone_Axes
-CDB Coldstone_Blades
-CDC Coldstone_Cleaver
-CDG Coldstone_Glaive
-CDS Coldstone_Greatstaff
-CDC Coldstone_Spellscythe
-CDW Coldstone_Sword
-CTC Cracked_ToothCleaver
-CRK Crimson_Kris
-CSB Crimson_Spellblade
-CRG Crystalized_Greatsword
-CSS Crystalline_ShardStaff
-CUB Cultist_Blade
-DIB Dark_IceBlades
-DPS Dark_PriestStaff
-DGX Darkstone_Greatsword
-DAG Daybreak_AndGildensong
-DLG Demon_LordsGreatstaff
-DGXB Demonic_Greatsword
-DSX Demonic_Spellblade
-DFX Desert_Fury
-DMX Desert_Mirage
-DWX Desert_Wrath
-DGXC Devilish_Greataxe
-DEB Diamond_EncrustedBlade
-DFM Dracani_FlangedMace
-DGL Dracani_GildedLance
-DGS Dracani_GildedStaff
-DGSB Dracani_GildedSword
-DRG Dracani_RoyalGlaive
-DSXB Dracani_Spellclaws
-DSB Dragon_SlayerBlade
-DCS Dragon_ClawScythe
-DAD Dual_AncientDaggers
-DAS Dual_ArcaneSlicers
-DASB Dual_ArcaneSpelldaggers
-DBD Dual_BioforgedDrills
-DBS Dual_BioforgedSpelldaggers
-DBM Dual_Bladed_MageDaggers
-DCD Dual_CrimsonDaggers
-DCK Dual_CrystalizedKnives
-DCX Dual_Cutlasses
-DEM Dual_ElegantMageFans
-DFB Dual_FistBlades
-DFS Dual_FlatbladeSlicers
-DFBB Dual_FrozenBlades
-DFBC Dual_FusionBlades
-DGB Dual_GodforgedBlades
-DHB Dual_HellfireBlades
-DHS Dual_HextechSpelldaggers
-DID Dual_InfernalDaggers
-DIS Dual_InfernalScimitars
-DISB Dual_InfernoSlicers
-DJD Dual_JadeDaggers
-DMF Dual_MagmaFangs
-DMS Dual_MagmaShields
-DNV Dual_NatureVines
-DOF Dual_OceanFists
-DPA Dual_PhantomAxes
-DPD Dual_PhantomDaggers
-DPDB Dual_PhantomDefenders
-DPDC Dual_PhoenixDaggers
-DPC Dual_PirateCutlasses
-DRS Dual_RazorSlicers
-DRA Dual_RoyalAxes
-DSS Dual_SamuraiSickles
-DSSB Dual_SamuraiStars
-DSSC Dual_SapphireSlicers
-DSK Dual_SerratedKnives
-DSBB Dual_SinisterBlades
-DSBC Dual_SolarBlades
-DTD Dual_ToxicDaggers
-ESX Eagle_Staff
-EMX Earth_Maul
-ESXB Earth_Staff
-EWX Earth_Wand
-EMXB Egg_Maul
-ESXC Egg_Staff
-EGX Eldenbark_Greatstaff
-EGXB Eldenbark_Greatsword
-EVW Elder_VoidWand
-ECX Eldritch_Cleavers
-EMXC Eldritch_Mace
-ETX Eldritch_Trident
-EWL Eldritch_WarLance
-ESD Electron_SpellDagger
-ESXD Elementalist_Staff
-ESXE Elven_Staff
-ECB Empowered_CrystalBlade
-EDG Enchanted_DemonicGreataxe
-ESA Enchanted_SeaAxes
-ESDB Enchanted_SeaDaggers
-ESDC EnchantedSerpentDaggers
-ESDD Enchanted_ShardDualBlade
-ESS Enchanted_ShardSpelldagger
-ESSB Enchanted_ShardStaff
-ESW Enchanted_ShardWarAxe
-ESXF Enchanted_Sword
-ESDE Energized_SpellDagger
-EGXC Ethereal_Greataxe
-Fallen's Battlestaff
-Fallen's Blade
-Fallen's Halberd
-Fallen's Spellblades
-Fire and Ice Staff
-Flame Staff
-Forest Vine Hatchet
-Forest Vine Spellblade
-Frost Giant Greataxe
-Frost Maul
-Frostshard Battle Axe
-Frostshard Greatstaff
-Frostshard Hammer
-Frostshard Lance
-Frostshard Trident
-Frostshard Twinblades
-Frostwarden
-Frosty Staff
-Frozen Greatsword
-Frozen Lord's Greatsword
-Frozen Spelldaggers
-Fungal Lance
-Fungal Pike
-Fungal Staff
-Fungal Warhammer
-Fusion Greatsword
-Fusion Magic Keyblade
-Galactic Dual Blades
-Galactic Pike
-Ghostly Greataxe
-Ghoul Slayer
-Giant Royal Axe
-Gildenscale Oath And Aegis
-Glacial Greatsword
-Goblin Cleaver
-Godforged Greatstaff
-Godsword
-Golden Kopesh
-Grand Claymore
-Granite Maul
-Greater Dark Scythe
-Greater Prophet Staff
-Gungnir
-Hardened Ice Sword
-Heavenly Greatsword
-Hellstone Greataxe
-Hextech Greataxe
-Hextech Katana
-Hextech Overloaded Staff
-Hextech Polearm
-Hextech Wired Spellblade
-High Priest Battleaxe
-Hofund
-Holy Grail
-Holy Staff
-Holy Sun Staff
-Holy Wand
-Honorable Greatsword
-Hope's Triumph
-Ice Enhanced Sword
-Ice Greatspear
-Ice Infused Slicer
-Ice Queen's Wand
-Ice Reaver
-Ice Sickles
-Ice Spellblade
-Ice Wand
-Iceblade
-Industrial Spellscythe
-Infernal Elemental Sword
-Infernal Sun Staff
-Inventor's Greatsword
-Inventor's Spellblade
-Iron Longsword
-Jade Spelldagger
-Jigoku Club And Shield
-Jigoku Shuriblade
-Jigoku Twin Katanas
-Jigoku Twin Warfans
-King's Greatsword
-King's Spellblade
-Kraken Slayer
-Laevateinn
-Lava King's Spell Daggers
-Lava King's Warscythe
-Lava Shard Staff
-Lava Spellblade
-Lava Tendril Pike
-Luminous Greatstaff
-Mage's Spellbook
-Magic Mallet
-Magic Trident
-Magma Infused Staff
-Magma Infused Waraxe
-Mana Infused Spellblade
-Mighty Flatblade
-Mighty Frozen Greatsword
-Mighty Fusion Maul
-Mighty Fusion Spellblade
-Mjolnir
-Molten Blade
-Molten Greataxe
-Molten Maul
-Moon Crystal Spell Blade
-Moonlight Staff
-Mossy Greatsword
-Nature Scythe
-Nature Spellblade
-Norse Blade
-Norse Greataxe
-Northern Runic Blade
-Northern Spellstaff
-Novice Wand
-Oathsworn Halberd
-Oathsworn Hammer
-Oathsworn Spellblade
-Oathsworn Spellscythe
-Oathsworn Staff And Tome
-Oathsworn Sword And Shield
-Ocean Dweller's Mageblade
-Ocean Pearl Staff
-Ocean Splitter
-Oceanic Greatsword
-Oni's Bell Staff
-Oni's Dadao
-Oni's Kanabo
-Oni's Naginata
-Onyx Empowered Greatsword
-Onyx Hammer
-Onyx Spell Scythe
-Onyx Staff
-Oracle's Ascendance
-Oracle's Gaze
-Oracle's Revelation
-Oracle's Wisdom
-Overgrown War Scythe
-Overlord's Manablade
-Overlord's Rageblade
-Phoenix Greatstaff
-Pink Pearl Spellscythe
-Plasma Infused Cutlass
-Plasma Spellblade
-Plasma Twin Spellblade
-Poison Spear
-Pulverizer
-Quicksilver_Twinblade
-Quicksilver_Trident
-Quantum_Daggers
-Queen's_Lance
-Reinforced Ice Blade
-Reinforced Steel Sword
-Rogue's Rapier
-Royal Crimson Greatsword
-Royal Katana
-Royal Slicer
-Ruby Greatsword
-Ruby Staff
-Runic Hammer
-Runic Mace
-Runic Pike
-Runic Spellscythe
-Sakura Greatstaff
-Sakura Katana
-Sapphire Greatstaff
-Sapphire Spell Dagger
-Sapphire Spellspear
-Sapphire Stone Wand
-Sea King's Greatstaff
-Sea King's Trident
-Sea Serpent's Wings
-Sea Staff
-Seafarer's Lost Blade
-Seafarer's Magic Device
-Seishin Cleaver
-Seishin Club
-Seishin Crescent
-Seishin Staff
-Serpent Pike
-Serpent Scimitars
-Sharktooth Blade
-Shattered Magma Blade
-Snow Elemental Staff
-Snowy Greatstaff
-Solar Essence Staff
-Solar Greatsword
-Solar Katana
-Solar Staff
-Soulstealer Greatsword
-
-Spiked Club
-
-Staff of Heat
-
-Staff of the Gods
-
-Staff of the North
-
-Starter Wand
-
-Steel Serrated Sword
-
-Steel Strongsword
-
-Stone Scythe
-
-Stone Strongsword
-
-Sunken Blade
-
-Sunlight Staff
-
-Templar Blade
-
-Timelost Greatsword
-
-Timelost Spellbook
-
-Timelost Warhammer
-
-Titan's Greataxe
-
-Toxic Spellscythe
-
-Toxic Warspear
-
-Tribal Staff
-
-Twin Bladed Slicer
-
-Twisted Wood Greatstaff
-
-Twisted Wood Greatsword
-
-Vampiric Greatstaff
-
-Viking Hatchets
-
-Viking Sceptre
-
-Viking Shield
-
-Violet Spellblade
-
-Void Greatsword
-
-Void Spell Blade
-Void Spell Dagger
-
-Voidborn's Embrace
-
-Voidborn's Malice
-
-Voidfallen's Effigy & Edict
-
-Voidspire & Abyssal Veil
-
-Volcanic Greatsword
-
-Water Elemental Spellblade
-
-Winterborne 
-XEN Xenolith_Blade 
-XER Xeric_Spellstaff 
-XAR Xarion's_Glaive 
-XFD Xenfire_Dagger 
-YSW Ysera's_Wand 
-YAB Yawning_Abyss_Blade 
-YMT Ymir's_Trident 
-YGS Yggdrasil_Staff 
-ZCL Zephyr_Cleavers 
-ZWA Zircon_Waraxe 
-ZFL Zaltor's_Flame 
-ZSB Zodiac_Spellbow 
-
-MSB Mahesa_ScoliosisBrace Armor S 1000
-ITF Ian_Toothfang Pendant S 
-IVS Ian_IvoryShard Pendant S 
-FVB Farrel_VertiBoots Armor S 
-KOS Kenan_Oddseed Pendant S
-NLB Natalia_Luminbloom Weapon S
+SOC Soulfire_Charm Pendant A 0 tearsOfTheMoon
+DRT Dreadfang_Talisman Pendant A 0
+SHL Shadowstitch_Locket Pendant C 0
+MOT Moonfang_Talisman Pendant B 0
+LIL Lifespark_Locket Pendant C 0 
+DEC Deathwhisper_Charm Pendant S 0
+CES Celestial_Shard Pendant C 0 tearsOfTheMoon
+NEA Netherloop_Amulet Pendant B 0
+DAP Dawnseal_Pendant Pendant C 0
+DUT Duskvein_Talisman Pendant D 0
+WIC Wildroot_Charm Pendant C 0 - - -
+SPA Spellthirst_Amulet Pendant E 0 - - -
+MAS Manatide_Locket Pendant D 0
+SOP Stormshard_Pendant Pendant E 0 - - -
+VOM Voidspark_Charm Pendant C 0
+SOU Soultide_Medallion Pendant B 0
+PUR Purgefire_Elixir Potion A 0 detoxification
+CLT Cleansing_Tears Potion B 0
+NUE Nullroot_Extract Potion C 0
+CUB Cursebreak_Balm Potion D 0
+HXI Hexbane_Infusion Potion S 0 detoxification
+THD Thunderbrew_Draught Potion E 0
+EMO Embercore_Oil Potion E 0 - - -
+GIA Giantsmight_Extract Potion C 0
+RAB Ragefire_Brew Potion D 0
+SED Serpentgrace_Draught Potion B 0
+LIT Lifewell_Tonic Potion B 0
+VOE Voidroot_Extract Potion B 0
+ARP Arcanum_Brew Potion C 0
+SPD Spellspring_Draught Potion B 0
+ASD Astral_Dew Potion A 0
+SOS Sorcerer_Sip Potion S 0
+DRE Dragonblood_Elixir Potion D 0
+PHT Phoenix_Tears Potion D 0
+MOS Moonwhisper_Salve Potion C 0
+STV Starheal_Vial Potion A 0 
+WIG Windstrider_Greaves Armor E 30 - - -
+TIB Tidewalker_Boots Armor E 12 - - -
+VOS Voidtouched_Sandals Armor C 32 manaShield - -
+LNS Lightninghoof_Spurs Armor B 31 tearsOfTheMoon - -
+DCP Dragonhide_Plating Armor A 145 manaShield tearsOfTheMoon -
+TTC Titanforged_Cuirass Armor B 89 tearsOfTheMoon - -
+SHC Shadowweave_Cloak Armor C 42  - - -
+PXB Phoenixfeather_Robe Armor S 270 eternalLife sebastiansLuckyTooth tearsOfTheMoon
+GCM Glacierplate_Mantle Armor A 135 manaShield eternalLife tearsOfTheMoon
+SKA Skybreaker_Armor Armor C 54  - - -
+VEC Venomspine_Cuirass Armor B 65 manaShield - -
+NEV Necroshroud_Vest Armor C 34  - - -
+SOV Solar_Visage Armor B 45 manaShield - -
+ABC Abyssal_Cowl Armor C 67 - - -
+FRH Frostbite_Helm Armor D 32 - - -
+EMH Emberhorn_Headdress Armor E 20 - - -
+RUG Runic_Greathelm Armor E 29 - - -
+STC Stormsurge_Circlet Armor C 65 kenanRizz - -
+PHM Phoenixcrest_Helm Armor B 56 kenanRizz - -
+MSB Mahesa_ScoliosisBrace Armor S 500 tearsOfTheMoon eternalLife detoxification
+ITF Ian_Toothfang Pendant S 0 acidicCorosion eternalLife sebastiansLuckyTooth
+IVS Ian_IvoryShard Pendant S 0 sebastiansLuckyTooth tearsOfTheMoon kenanRizz
+FVB Farrel_VertiBoots Armor S 367 eternalLife manaShield tearsOfTheMoon
+KOS Kenan_Oddseed Pendant S 0 kenanRizz eternalLife tearsOfTheMoon
+NLB Natalia_Luminbloom Weapon S 56 dragonsFear detoxification pulverize
+ASS Abyssal_Spellscythe Weapon S 200 brutalStrike lifeStealbyIntelligence witheringTouch
+ABT Abyssal_Talons Weapon B 60 dragonsFear dragonsFear - -
+AWH Abyssal_Warhammers Weapon C 31  - - -
+ADS Adventurer_Sword Weapon D 52 - - -
+ADF Adventurer_Staff Weapon D 54 - - -
+AME Amethyst_Spelldagger Weapon B 76 kenanRizz - -
+AMS Amethyst_Spellscythe Weapon B 79 dragonsFear - -
+AES Ancient_ElderStaff Weapon C 89  - - -
+ALA Ancient_LavaAxe Weapon A 129 dragonsFear frostBurn -
+AQA Aquatic_Spear Weapon B 70 frostBurn dragonsFear -
+CHF Champions_Fury Weapon E 20 - - -
+CHJ Champions_Judgement Weapon E 20 - - -
+DGX Darkstone_Greatsword Weapon D 33 - - -
+DFB Dual_FrozenBlades Weapon D 32 frostBurn - -
+DFB Dual_FusionBlades Weapon D 39 - - -
+ISW Ice_Sickles Weapon C 59 - - -
+ICW Ice_Spellblade Weapon C 55 - - -
+IWP Ice_Wand Weapon C 54 frostBurn - -
+QTW Quicksilver_Twinblade Weapon D 34 - - -
+QSW Quicksilver_Trident Weapon D 43 - - -
+POS Poison_Spear Weapon B 67 dragonsFear - -
+VOG Void_Greatsword Weapon B 45 frostBurn - -
+VOB VoidSpell_Blade Weapon B 60 dragonsFear - -
+VOD VoidSpell_Dagger Weapon A 134 frostBurn sebastiansLuckyTooth -
+VOE Voidborn_Embrace Weapon S 150 eternalLife detoxification tearsOfTheMoon
+VOM Voidborn_Malice Weapon S 223 eternalLife detoxification tearsOfTheMoon
+ZSB Zodiac_Spellbow Weapon S 250 eternalLife detoxification tearsOfTheMoon

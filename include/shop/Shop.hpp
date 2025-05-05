@@ -29,6 +29,7 @@ public:
    void buyItem(std::string itemID, Character &character, Inventory<Item> &backpack, int stockAmount);
    void sellItem(Item &item, Character &character, Inventory<Item> &backpack, int stockAmount);
    std::vector<ShopItem *> &getShopItem();
+
    // Item Grouping
    // Wait
 };

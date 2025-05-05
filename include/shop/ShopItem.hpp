@@ -24,7 +24,7 @@ public:
    ~ShopItem();
    double getbasePrice() { return basePrice; }
    int getStock() { return stock; };
-   void setStock(int stock);
+   void setStock(int s);
    double getBuyPrice(double basePrice) const;
    double getSellPrice(double basePrice) const;
    Item *getItem() { return item; }

@@ -8,9 +8,9 @@ ShopItem::~ShopItem()
 {
 }
 
-void ShopItem::setStock(int stock)
+void ShopItem::setStock(int s)
 {
-   this->stock = stock;
+   this->stock = s;
 }
 
 double ShopItem::getBuyPrice(double basePrice) const
