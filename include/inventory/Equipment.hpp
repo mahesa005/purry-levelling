@@ -4,7 +4,7 @@
 #include <memory>
 #include <string>
 #include <map>
-#include "../item/item.hpp"
+#include "../item/Item.hpp"
 #include "../shop/ShopItem.hpp"
 #include "../unit/Unit.hpp"
 #include "../unit/character/Character.hpp"
