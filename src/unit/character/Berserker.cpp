@@ -23,7 +23,7 @@ Berserker::Berserker(std::string name)
         2550,            // health
         1,               // level
         2550,            // max_health
-        80,              // health_rgn
+        750,              // health_rgn
         250,             // curr_mana
         250,             // max_mana
         12,              // mana_rgn
@@ -78,7 +78,7 @@ void Berserker::levelUp()
 {
     level += 1;
     maxHealth += 180;
-    healthRgn += 9;
+    healthRgn += 50;
     maxMana += 50;
     manaRgn += 5;
     atkDamage += 18;

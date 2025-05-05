@@ -13,7 +13,7 @@ Assassin::Assassin(std::string name)
       2300,            // health
       1,               // level
       2300,            // max_health
-      70,              // health_rgn
+      600,              // health_rgn
       600,             // curr_mana
       600,             // max_mana
       50,              // mana_rgn
@@ -77,7 +77,7 @@ void Assassin::attack(Unit& target) {
 void Assassin::levelUp() {
     level += 1;
     maxHealth += 150;
-    healthRgn += 5;
+    healthRgn += 35;
     maxMana += 100;
     manaRgn += 10;
     atkDamage += 15;

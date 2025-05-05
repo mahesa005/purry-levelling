@@ -15,7 +15,7 @@ Fighter::Fighter(std::string name)
       2700,            // health
       1,               // level
       2700,            // max_health
-      85,              // health_rgn
+      700,              // health_rgn
       300,             // curr_mana
       300,             // max_mana
       15,              // mana_rgn
@@ -63,7 +63,7 @@ void Fighter::takeDamage(int damage) {
 void Fighter:: levelUp() {
     level += 1;
     maxHealth += 200;
-    healthRgn += 10;
+    healthRgn += 40;
     maxMana += 50;
     manaRgn += 5;
     atkDamage += 20;

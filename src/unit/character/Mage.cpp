@@ -10,7 +10,7 @@
 
 Mage::Mage(std::string name)
 : Character(
-    name, 2000,1,2000,60,
+    name, 2000,1,2000,660,
     1500,1500,120,
     180,
     10,20,100,
@@ -61,7 +61,7 @@ void Mage::attack(Unit& target) {
 void Mage::levelUp() {
     level += 1;
     maxHealth += 100;
-    healthRgn += 5;
+    healthRgn += 40;
     maxMana += 150;
     manaRgn += 15;
     atkDamage += 10;

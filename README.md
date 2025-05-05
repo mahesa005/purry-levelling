@@ -31,33 +31,12 @@
 - 🎨 **Warna dan Styling Terminal**: Menambahkan drama dalam pertarungan!
 - 🌈 **EasterEgg** dan efek unik setiap Boss.
 
-## 📁 Struktur Proyek
-
-```
-src/
-├── main.cpp
-├── unit/
-│   ├── Unit.hpp / Unit.cpp
-│   ├── Character.hpp / Character.cpp
-│   └── mob/Mob.hpp / Mob.cpp
-├── skill/
-├── effect/
-├── item/
-├── dungeon/
-├── shop/
-├── inventory/
-include/
-config/
-docs/
-Makefile
-```
-
 ## 🔧 Cara Menjalankan
 
 ### 💻 Compile dengan Makefile (Linux/WSL)
 ```bash
 make
-./purry
+make run
 ```
 
 ### 📦 Dependencies

@@ -17,7 +17,7 @@ Necromancer::Necromancer(std::string name)
           2200, // health
           1,    // level
           2200, // max_health
-          65,   // health_rgn
+          550,   // health_rgn
           1300, // curr_mana
           1300, // max_mana
           100,  // mana_rgn
@@ -106,7 +106,7 @@ void Necromancer::levelUp()
 {
     level += 1;
     maxHealth += 110;
-    healthRgn += 6;
+    healthRgn += 35;
     maxMana += 130;
     manaRgn += 12;
     atkDamage += 12;
