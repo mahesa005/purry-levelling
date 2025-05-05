@@ -1,4 +1,4 @@
-#include "../../include/item/Weapon.hpp"
+#include "item/Weapon.hpp"
 
 Weapon::Weapon(std::string itemID, std::string itemName, std::string rarity, double baseStat, std::vector<Effect *> effects)
     : Item(itemID, itemName, "Weapon", rarity, baseStat, false, effects)

@@ -2,7 +2,7 @@
 #define ARMOR_HPP
 
 #include "Item.hpp"
-#include "../include/unit/Unit.hpp"
+#include "unit/Unit.hpp"
 
 enum class ArmorType
 {

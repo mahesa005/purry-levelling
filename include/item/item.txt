@@ -434,22 +434,22 @@ Volcanic Greatsword
 
 Water Elemental Spellblade
 
-Winterborne
-XEN Xenolith_Blade
-XER Xeric_Spellstaff
-XAR Xarion's_Glaive
-XFD Xenfire_Dagger
-YSW Ysera's_Wand
-YAB Yawning_Abyss_Blade
-YMT Ymir's_Trident
-YGS Yggdrasil_Staff
-ZCL Zephyr_Cleavers
-ZWA Zircon_Waraxe
-ZFL Zaltor's_Flame
-ZSB Zodiac_Spellbow
+Winterborne 
+XEN Xenolith_Blade 
+XER Xeric_Spellstaff 
+XAR Xarion's_Glaive 
+XFD Xenfire_Dagger 
+YSW Ysera's_Wand 
+YAB Yawning_Abyss_Blade 
+YMT Ymir's_Trident 
+YGS Yggdrasil_Staff 
+ZCL Zephyr_Cleavers 
+ZWA Zircon_Waraxe 
+ZFL Zaltor's_Flame 
+ZSB Zodiac_Spellbow 
 
-MSB Mahesa_ScoliosisBrace Armor S 
-ITF Ian_Toothfang Pendant S
+MSB Mahesa_ScoliosisBrace Armor S 1000
+ITF Ian_Toothfang Pendant S 
 IVS Ian_IvoryShard Pendant S 
 FVB Farrel_VertiBoots Armor S 
 KOS Kenan_Oddseed Pendant S

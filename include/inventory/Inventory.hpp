@@ -4,10 +4,10 @@
 #include <string>
 #include "../include/item/Item.hpp"
 #include "../include/shop/ShopItem.hpp"
-#include "../include/item/Armor.hpp"
-#include "../include/item/Weapon.hpp"
-#include "../include/item/Pendant.hpp"
-#include "../include/item/Potion.hpp"
+#include "include/item/Armor.hpp"
+#include "include/item/Weapon.hpp"
+#include "include/item/Pendant.hpp"
+#include "include/item/Potion.hpp"
 #include <array>
 #include <optional>
 #include <memory>
