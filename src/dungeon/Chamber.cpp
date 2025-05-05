@@ -433,7 +433,6 @@ void Chamber::startChamber()
                         {
                             if(effect->getOneParam()){
                                 effect->apply(*enemies[target - 1]);
-                                enemies[target - 1]->displayInfo();
                             }
                             else{
                                 effect->apply(*enemies[target - 1], player);

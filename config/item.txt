@@ -1,9 +1,88 @@
-#<Item ID> <Item Name> <Item Type> <Rarity> <Base Atk> <Effect 1> <Effect 2> <Effect 3>
-MSB Mahesa_ScoliosisBrace Armor S 1000 - - -
+SOC Soulfire_Charm Pendant A 0 tearsOfTheMoon
+DRT Dreadfang_Talisman Pendant A 0
+SHL Shadowstitch_Locket Pendant C 0
+MOT Moonfang_Talisman Pendant B 0
+LIL Lifespark_Locket Pendant C 0 
+DEC Deathwhisper_Charm Pendant S 0
+CES Celestial_Shard Pendant C 0 tearsOfTheMoon
+NEA Netherloop_Amulet Pendant B 0
+DAP Dawnseal_Pendant Pendant C 0
+DUT Duskvein_Talisman Pendant D 0
+WIC Wildroot_Charm Pendant C 0 - - -
+SPA Spellthirst_Amulet Pendant E 0 - - -
+MAS Manatide_Locket Pendant D 0
+SOP Stormshard_Pendant Pendant E 0 - - -
+VOM Voidspark_Charm Pendant C 0
+SOU Soultide_Medallion Pendant B 0
+PUR Purgefire_Elixir Potion A 0 detoxification
+CLT Cleansing_Tears Potion B 0
+NUE Nullroot_Extract Potion C 0
+CUB Cursebreak_Balm Potion D 0
+HXI Hexbane_Infusion Potion S 0 detoxification
+THD Thunderbrew_Draught Potion E 0
+EMO Embercore_Oil Potion E 0 - - -
+GIA Giantsmight_Extract Potion C 0
+RAB Ragefire_Brew Potion D 0
+SED Serpentgrace_Draught Potion B 0
+LIT Lifewell_Tonic Potion B 0
+VOE Voidroot_Extract Potion B 0
+ARP Arcanum_Brew Potion C 0
+SPD Spellspring_Draught Potion B 0
+ASD Astral_Dew Potion A 0
+SOS Sorcerer_Sip Potion S 0
+DRE Dragonblood_Elixir Potion D 0
+PHT Phoenix_Tears Potion D 0
+MOS Moonwhisper_Salve Potion C 0
+STV Starheal_Vial Potion A 0 
+WIG Windstrider_Greaves Armor E 30 - - -
+TIB Tidewalker_Boots Armor E 12 - - -
+VOS Voidtouched_Sandals Armor C 32 manaShield - -
+LNS Lightninghoof_Spurs Armor B 31 tearsOfTheMoon - -
+DCP Dragonhide_Plating Armor A 145 manaShield tearsOfTheMoon -
+TTC Titanforged_Cuirass Armor B 89 tearsOfTheMoon - -
+SHC Shadowweave_Cloak Armor C 42  - - -
+PXB Phoenixfeather_Robe Armor S 270 eternalLife sebastiansLuckyTooth tearsOfTheMoon
+GCM Glacierplate_Mantle Armor A 135 manaShield eternalLife tearsOfTheMoon
+SKA Skybreaker_Armor Armor C 54  - - -
+VEC Venomspine_Cuirass Armor B 65 manaShield - -
+NEV Necroshroud_Vest Armor C 34  - - -
+SOV Solar_Visage Armor B 45 manaShield - -
+ABC Abyssal_Cowl Armor C 67 - - -
+FRH Frostbite_Helm Armor D 32 - - -
+EMH Emberhorn_Headdress Armor E 20 - - -
+RUG Runic_Greathelm Armor E 29 - - -
+STC Stormsurge_Circlet Armor C 65 kenanRizz - -
+PHM Phoenixcrest_Helm Armor B 56 kenanRizz - -
+MSB Mahesa_ScoliosisBrace Armor S 500 tearsOfTheMoon eternalLife detoxification
 ITF Ian_Toothfang Pendant S 0 acidicCorosion eternalLife sebastiansLuckyTooth
-IVS Ian_IvoryShard Pendant S 0 sebastiansLuckyTooth tearsOfTheMoon -
-FVB Farrel_VertiBoots Armor S 867 - - -
-KOS Kenan_Oddseed Pendant S 0 - - -
-NLB Natalia_Luminbloom Weapon S 56 - - -
-ASS Abyssal_Spellscythe Weapon S 300 brutalStrike lifeStealbyIntelligence witheringTouch
-ABT Abyssal_Talons Weapon B 400 dragonsFear detoxification pulverize
+IVS Ian_IvoryShard Pendant S 0 sebastiansLuckyTooth tearsOfTheMoon kenanRizz
+FVB Farrel_VertiBoots Armor S 367 eternalLife manaShield tearsOfTheMoon
+KOS Kenan_Oddseed Pendant S 0 kenanRizz eternalLife tearsOfTheMoon
+NLB Natalia_Luminbloom Weapon S 56 dragonsFear detoxification pulverize
+ASS Abyssal_Spellscythe Weapon S 200 brutalStrike lifeStealbyIntelligence witheringTouch
+ABT Abyssal_Talons Weapon B 60 dragonsFear dragonsFear - -
+AWH Abyssal_Warhammers Weapon C 31  - - -
+ADS Adventurer_Sword Weapon D 52 - - -
+ADF Adventurer_Staff Weapon D 54 - - -
+AME Amethyst_Spelldagger Weapon B 76 kenanRizz - -
+AMS Amethyst_Spellscythe Weapon B 79 dragonsFear - -
+AES Ancient_ElderStaff Weapon C 89  - - -
+ALA Ancient_LavaAxe Weapon A 129 dragonsFear frostBurn -
+AQA Aquatic_Spear Weapon B 70 frostBurn dragonsFear -
+CHF Champions_Fury Weapon E 20 - - -
+CHJ Champions_Judgement Weapon E 20 - - -
+DGX Darkstone_Greatsword Weapon D 33 - - -
+DFB Dual_FrozenBlades Weapon D 32 frostBurn - -
+DFB Dual_FusionBlades Weapon D 39 - - -
+ISW Ice_Sickles Weapon C 59 - - -
+ICW Ice_Spellblade Weapon C 55 - - -
+IWP Ice_Wand Weapon C 54 frostBurn - -
+QTW Quicksilver_Twinblade Weapon D 34 - - -
+QSW Quicksilver_Trident Weapon D 43 - - -
+POS Poison_Spear Weapon B 67 dragonsFear - -
+VOG Void_Greatsword Weapon B 45 frostBurn - -
+VOB VoidSpell_Blade Weapon B 60 dragonsFear - -
+VOD VoidSpell_Dagger Weapon A 134 frostBurn sebastiansLuckyTooth -
+VOE Voidborn_Embrace Weapon S 150 eternalLife detoxification tearsOfTheMoon
+VOM Voidborn_Malice Weapon S 223 eternalLife detoxification tearsOfTheMoon
+ZSB Zodiac_Spellbow Weapon S 250 eternalLife detoxification tearsOfTheMoon
