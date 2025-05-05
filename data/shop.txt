@@ -1,0 +1,7 @@
+#<Item Name> <Item Rarity> <Base Price> <Stock>
+Mahesa_ScoliosisBrace S 8000 1
+Ian_Toothfang S 500 2
+Farrel_VertiBoots S 6936 1
+Kenan_Oddseed S 0 1
+Natalia_Luminbloom S 560 1
+Abyssal_Spellscythe S 3500 3

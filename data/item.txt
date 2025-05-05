@@ -1,0 +1,9 @@
+#<Item ID> <Item Name> <Item Type> <Rarity> <Base Stat> <Effects>
+MSB Mahesa_ScoliosisBrace Armor S 1000
+ITF Ian_Toothfang Pendant S 0 Acidic Corrosion
+IVS Ian_IvoryShard Pendant S 0
+FVB Farrel_VertiBoots Armor S 867
+KOS Kenan_Oddseed Pendant S 0
+NLB Natalia_Luminbloom Weapon S 56
+ASS Abyssal_Spellscythe Weapon S 300 Brutal Strike Stun Life Steal by Intelligence Withering Touch
+ABT Abyssal_Talons Weapon B 400 Pulverize

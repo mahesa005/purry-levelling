@@ -202,6 +202,65 @@ void prosesSimpan()
     }
 }
 
+void pilihKarakter()
+{
+    while (true)
+    {
+        try
+        {
+            cout << "Pilih karakter:\n1. Fighter\n2. Mage\n3. Necromancer\n4. Berserker\n5. Assassin\nPilihan: ";
+            int p = getUserInputInt();
+            if (p < 1 || p > 5)
+                throw OutOfRangeInputException();
+
+            cout << "Masukkan nama karakter: ";
+            string n;
+            cin >> n;
+
+            bool isSpecialName = easterEgg.checkSpecialName(n);
+
+            switch (p)
+            {
+            case 1:
+                playerCharacter = new Fighter(n);
+                break;
+            case 2:
+                playerCharacter = new Mage(n);
+                break;
+            case 3:
+                playerCharacter = new Necromancer(n);
+                break;
+            case 4:
+                playerCharacter = new Berserker(n);
+                break;
+            case 5:
+                playerCharacter = new Assassin(n);
+                break;
+            }
+
+            cout << "Karakter " << playerCharacter->getName() << " telah dipilih!\n";
+
+            easterEgg.setPlayerCharacter(playerCharacter);
+
+            if (isSpecialName)
+            {
+                cout << "[RECOGNIZED NAME] Sistem mengenali identitasmu...\n";
+                cout << "Agent P sends his regards.\n";
+                cout << "250 Gold telah diterima!\n";
+                playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 250);
+            }
+
+            easterEgg.checkBirthday();
+
+            break;
+        }
+        catch (const exception &e)
+        {
+            cerr << "[ERROR] " << e.what() << endl;
+        }
+    }
+}
+
 // Fungsi untuk load game
 void prosesMuatAwal()
 {
@@ -254,6 +313,7 @@ void prosesMuatAwal()
             FileLoader::loadEquipment(path + "/equipment.txt", playerEquipment);
             FileLoader::loadMobLoot(path + "/mobloot.txt", mobLootTable);
             slowPrint("Game dimulai!\n", 10);
+            pilihKarakter(); // Meminta pemilihan karakter setelah memuat state
             return; // Berhasil dimuat, keluar dari fungsi
         }
         catch (const exception &e)
@@ -649,64 +709,7 @@ void bukaShop()
 }
 
 // Fungsi untuk memilih karakter
-void pilihKarakter()
-{
-    while (true)
-    {
-        try
-        {
-            cout << "Pilih karakter:\n1. Fighter\n2. Mage\n3. Necromancer\n4. Berserker\n5. Assassin\nPilihan: ";
-            int p = getUserInputInt();
-            if (p < 1 || p > 5)
-                throw OutOfRangeInputException();
 
-            cout << "Masukkan nama karakter: ";
-            string n;
-            cin >> n;
-
-            bool isSpecialName = easterEgg.checkSpecialName(n);
-
-            switch (p)
-            {
-            case 1:
-                playerCharacter = new Fighter(n);
-                break;
-            case 2:
-                playerCharacter = new Mage(n);
-                break;
-            case 3:
-                playerCharacter = new Necromancer(n);
-                break;
-            case 4:
-                playerCharacter = new Berserker(n);
-                break;
-            case 5:
-                playerCharacter = new Assassin(n);
-                break;
-            }
-
-            cout << "Karakter " << playerCharacter->getName() << " telah dipilih!\n";
-
-            easterEgg.setPlayerCharacter(playerCharacter);
-
-            if (isSpecialName)
-            {
-                cout << "[RECOGNIZED NAME] Sistem mengenali identitasmu...\n";
-                cout << "Agent P sends his regards.\n";
-                cout << "250 Gold telah diterima!\n";
-                playerCharacter->setCharacterGold(playerCharacter->getCharacterGold() + 250);
-            }
-
-            easterEgg.checkBirthday();
-
-            break;
-        }
-        catch (const exception &e)
-        {
-            cerr << "[ERROR] " << e.what() << endl;
-        }
-    }
-}
 
 void buatDefaultJikaBelumAda(const string &path, const string &content)
 {
