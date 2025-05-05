@@ -342,7 +342,9 @@ void Chamber::startChamber()
         Armor *armor = dynamic_cast<Armor *>(playerEquipment.getArmorBody());
         Armor *armorLegs = dynamic_cast<Armor *>(playerEquipment.getArmorFoot());
         Armor *armorHead = dynamic_cast<Armor *>(playerEquipment.getArmorHead());
-        if (armor == nullptr && armorLegs == nullptr && armorHead == nullptr)
+        Pendant *pendant = dynamic_cast<Pendant *>(playerEquipment.getPendant());
+
+        if (armor == nullptr && armorLegs == nullptr && armorHead == nullptr && pendant == nullptr)
         {
         }
         else{
@@ -371,6 +373,16 @@ void Chamber::startChamber()
         if (armorHead != nullptr)
         {
             for (auto effect : armorHead->getEffects())
+            {
+                if (effect->getOneParam())
+                {
+                    effect->apply(player);
+                }
+            }
+        }
+        if (pendant != nullptr)
+        {
+            for (auto effect : pendant->getEffects())
             {
                 if (effect->getOneParam())
                 {
