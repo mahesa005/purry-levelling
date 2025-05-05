@@ -4,7 +4,7 @@
 #include <random>
 #include <algorithm>
 
-#include "../../../include/utils/Rng.hpp" 
+#include "../../../include/utils/Rng.hpp"
 #include "../../../include/unit/character/Character.hpp"
 #include "../../../include/skill/Skill.hpp"
 #include "../../../include/effect/Effect.hpp"
@@ -34,16 +34,16 @@ Necromancer::Necromancer(std::string name)
     summon = false;            // summon is not active at the start
     summonDuration = 1;        // summon lasts for 1 turn by default
     minions = {};
-    
+
     Effect* lifeSteal = new lifeStealbyIntelligence(); // Create the effect
-    skills.push_back(Skill(   
+    skills.push_back(Skill(
         "Life Steal",
         50,
         0,
         0,
         1.0,
-        lifeSteal 
-    )); 
+        lifeSteal
+    ));
     std::cout << "New Necromancer: " << name << " has been born!" << std::endl;
 }
 
@@ -75,8 +75,6 @@ void Necromancer::resetSummon() { // reset summon
     minions.clear(); // Clear the vector of minions
 }
 
-
-
 void Necromancer::attack(Unit& target) {
     int damage = calculateBaseDamage();
     if (!summon) {
@@ -84,38 +82,13 @@ void Necromancer::attack(Unit& target) {
         if (chance < summonChance) {
             summon = true; // Summon a minion
             summonMinion(intelligence, summonDuration, damage);
-            target.takeDamage(damage); // Call the base class attack method
-            std::cout << getName() << " attacks "  // attack as normal
-                      << target.getName() << " for " 
-                      << damage << " damage\n";
+            Character::attack(target); // Call the base class attack method
         } else {
-            std::cout << getName() << " attacks " 
-                      << target.getName() << " for " 
-                      << damage << " damage\n";
-            target.takeDamage(damage); // Call the base class attack method
+            Character::attack(target); // Call the base class attack method
         }
     }
-    else if (summon) {
-            // Attack with each minion, decrement its timer:
-            for (auto* m : minions) {
-                m->attack(target);
-                m->setTurnsLeft(m->getTurnsLeft() - 1);
-            }
-           // If *any* minion has expired, blow them all away via resetSummon()
-            bool anyExpired = std::any_of(
-                minions.begin(), minions.end(),
-                [](Minion* m){ return m->getTurnsLeft() <= 0; }
-            );
-            if (anyExpired) {
-                resetSummon();       // deletes every Minion* and clears the vector
-            }
-            //reset summon state
-            if (minions.empty()) {
-                summon = false;
-            }            
-        std::cout << getName() << " attacks " 
-                  << target.getName() << " for " 
-                  << damage << " damage\n";
+    else if (summon) {           
+        Character::attack(target); // Call the base class attack method
         }   
     }
 
@@ -156,4 +129,23 @@ void Necromancer::displayInfo() const {
     std::cout << "Summon Chance: " << summonChance * 100 << "%" << std::endl;
     std::cout << "Summon Active: " << (summon ? "Yes" : "No") << std::endl;
     std::cout << "Number of Minions: " << minions.size() << std::endl;
+}
+
+void Necromancer::minionAttack(Unit& target) {
+    for (auto* m : minions) {
+        m->Minion::attack(target);
+        m->setTurnsLeft(m->getTurnsLeft() - 1);
+    }
+   // If *any* minion has expired, blow them all away via resetSummon()
+    bool anyExpired = std::any_of(
+        minions.begin(), minions.end(),
+        [](Minion* m){ return m->getTurnsLeft() <= 0; }
+    );
+    if (anyExpired) {
+        resetSummon();       // deletes every Minion* and clears the vector
+    }
+    //reset summon state
+    if (minions.empty()) {
+        summon = false;
+    }
 }

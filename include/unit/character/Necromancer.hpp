@@ -36,6 +36,8 @@ public:
 
     // Necromancer display info
     void displayInfo() const override;
+
+    void minionAttack(Unit& target);
 };
 
 
