@@ -144,16 +144,24 @@ void prosesMuatAwal() {
         string path;
         cin >> path;
         try {
+            // Memeriksa apakah folder ada
+            if (!filesystem::exists(path)) {
+                throw runtime_error("Folder doesn't exist");
+            }
+            
             FileLoader::loadItemMaster(path + "/item.txt", itemMasterList);
             FileLoader::loadShop(path + "/shop.txt", gameShop);
             FileLoader::loadInventory(path + "/backpack.txt", playerInventory);
             FileLoader::loadEquipment(path + "/equipment.txt", playerEquipment);
             FileLoader::loadMobLoot(path + "/mobloot.txt", mobLootTable);
-            slowPrint("// game dimulai\n", 10);
+            slowPrint("Game Dimulai!\n", 10);
             break;
         } catch (const exception& e) {
             cerr << "[ERROR] " << e.what() << endl;
-            if (!getYesNoInput("[ERROR] Ingin mencoba lagi? (y/n): ")) break;
+            if (!getYesNoInput("Apakah Anda ingin memuat state? (y/n): ")) {
+                cout << "Melanjutkan dengan inisialisasi default...\n";
+                break;
+            }
         }
     }
 }
