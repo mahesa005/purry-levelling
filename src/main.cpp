@@ -523,12 +523,14 @@ void bukaInventory()
             }
 
             playerEquipment.equipItem(slot, selectedItem->getItem(), *playerCharacter);
+            playerInventory.removeItem(selectedItem->getItem(), 1);
         }
         else if (pilihan == 2)
         {
             std::string slot;
             std::cout << "Masukkan nama slot yang ingin di-unequip (WEAPON, ARMOR_HEAD, ARMOR_BODY, ARMOR_FEET, PENDANT): ";
             std::cin >> slot;
+            playerInventory.addItem(playerEquipment.getItem(slot), 1);
             playerEquipment.unequipItem(slot, *playerCharacter);
         }
         else if (pilihan == 3)

@@ -17,7 +17,7 @@ Mage::Mage(std::string name)
     0,0,0
   )
 {
-    extraMana = 0.1f;
+    extraMana = 20;
     Effect* magicDamage = new magicDamagebyIntelligence(); // Create the effect
     skills.push_back(
       Skill(
@@ -63,17 +63,17 @@ void Mage::levelUp() {
     maxHealth += 100;
     healthRgn += 40;
     maxMana += 150;
-    manaRgn += 15;
+    manaRgn += 30;
     atkDamage += 10;
     strength += 1;
     agility += 2;
     intelligence += 6; // Intelligence gets the most increase
     mastery += 3;
     if (level % 5 == 0) {
-        extraMana += 4;
+        extraMana += 50;
     }
     else {
-        extraMana += 2;   
+        extraMana += 20;   
     }
     increaseExpCapacity(); // increase exp cap for every level up
 }
