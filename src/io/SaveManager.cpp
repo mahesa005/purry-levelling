@@ -45,7 +45,7 @@ void SaveManager::loadState(const std::string& directoryPath) {
         FileLoader::loadItemMaster(directoryPath + "/item.txt", itemMasterList);
         FileLoader::loadInventory(directoryPath + "/backpack.txt", playerInventory);
         FileLoader::loadEquipment(directoryPath + "/equipment.txt", playerEquipment);
-        FileLoader::loadShop(directoryPath + "/shop.txt", gameShop);
+        FileLoader::loadShop(directoryPath + "/shop.txt", gameShop,itemMasterList);
         FileLoader::loadMobLoot(directoryPath + "/mobloot.txt", mobLootTable);
         std::cout << "[SUKSES] State permainan berhasil dimuat!\n";
     } catch (const std::exception& e) {

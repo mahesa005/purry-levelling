@@ -22,7 +22,7 @@ public:
     static void loadEquipment(const std::string& filePath, Equipment& equipment);
     static void saveEquipment(const std::string& filePath, const Equipment& equipment);
 
-    static void loadShop(const std::string& filePath, Shop& shop);
+    static void loadShop(const std::string &filePath, Shop &shop, vector<shared_ptr<Item>> &itemMasterList);
     static void saveShop(const std::string& filePath, const Shop& shop);
 
     static void loadMobLoot(const std::string& filePath, std::vector<std::tuple<std::string, std::string, double>>& mobLootTable);

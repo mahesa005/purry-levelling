@@ -308,7 +308,7 @@ void prosesMuatAwal()
 
             // Memuat file
             FileLoader::loadItemMaster(path + "/item.txt", itemMasterList);
-            FileLoader::loadShop(path + "/shop.txt", gameShop);
+            FileLoader::loadShop(path + "/shop.txt", gameShop, itemMasterList);
             FileLoader::loadInventory(path + "/backpack.txt", playerInventory);
             FileLoader::loadEquipment(path + "/equipment.txt", playerEquipment);
             FileLoader::loadMobLoot(path + "/mobloot.txt", mobLootTable);
@@ -769,7 +769,7 @@ void inisialisasiConfig()
     try
     {
         FileLoader::loadItemMaster("config/item.txt", itemMasterList);
-        FileLoader::loadShop("config/shop.txt", gameShop);
+        FileLoader::loadShop("config/shop.txt", gameShop, itemMasterList);
         FileLoader::loadInventory("config/backpack.txt", playerInventory);
         FileLoader::loadEquipment("config/equipment.txt", playerEquipment);
         FileLoader::loadMobLoot("config/mobloot.txt", mobLootTable);

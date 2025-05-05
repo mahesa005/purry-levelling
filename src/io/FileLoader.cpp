@@ -174,7 +174,8 @@ void FileLoader::saveEquipment(const string& filePath, const Equipment& equipmen
     }
 }
 
-void FileLoader::loadShop(const string& filePath, Shop& shop) {
+void FileLoader::loadShop(const string &filePath, Shop &shop, vector<shared_ptr<Item>> &itemMasterList)
+{
     ifstream file(filePath);
     if (!file.is_open()) throw runtime_error("Gagal membuka shop.txt");
 
@@ -195,10 +196,38 @@ void FileLoader::loadShop(const string& filePath, Shop& shop) {
         double price;
         int stock;
         if (iss >> name >> rarity >> price >> stock) {
-            auto itemPtr = make_shared<Weapon>(name.substr(0, 3), name, rarity, 10.0, vector<Effect*>());
-            shopItems.push_back(itemPtr);
-            ShopItem* shopItem = new ShopItem(price, stock, itemPtr.get());
-            shop.addStock(shopItem, stock);
+            string type;
+            for(auto& item : itemMasterList) {
+                if (item->getItemName() == name) {
+                    type = item->getType();
+                    break;
+                }
+            }
+            if (type == "Weapon") {
+                auto itemPtr = make_shared<Weapon>(name.substr(0, 3), name, rarity, 10.0, vector<Effect*>());
+                shopItems.push_back(itemPtr);
+                ShopItem* shopItem = new ShopItem(price, stock, itemPtr.get());
+
+                shop.addStock(shopItem, stock);
+            } else if (type == "Armor") {
+                auto itemPtr = make_shared<Armor>(name.substr(0, 3), name, rarity, 10.0, vector<Effect*>());
+                shopItems.push_back(itemPtr);
+                ShopItem* shopItem = new ShopItem(price, stock, itemPtr.get());
+
+                shop.addStock(shopItem, stock);
+            } else if (type == "Potion") {
+                auto itemPtr = make_shared<Potion>(name.substr(0, 3), name, rarity, 10.0, vector<Effect*>());
+                shopItems.push_back(itemPtr);
+                ShopItem* shopItem = new ShopItem(price, stock, itemPtr.get());
+
+                shop.addStock(shopItem, stock);
+            } else if (type == "Pendant") {
+                auto itemPtr = make_shared<Pendant>(name.substr(0, 3), name, rarity, 10.0, vector<Effect*>());
+                shopItems.push_back(itemPtr);
+                ShopItem* shopItem = new ShopItem(price, stock, itemPtr.get());
+
+                shop.addStock(shopItem, stock);
+            }
         }
     }
 }
