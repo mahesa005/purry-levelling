@@ -108,14 +108,28 @@ int getValidatedMenuInput() {
     }
 }
 
+// Fungsi untuk mendapatkan input yes or no dari pengguna
 bool getYesNoInput(const string& prompt) {
-    char answer;
     while (true) {
-        cout << prompt;
-        cin >> answer;
-        if (answer == 'y' || answer == 'Y') return true;
-        if (answer == 'n' || answer == 'N') return false;
-        cout << "[ERROR] Input tidak valid. Harap masukkan 'y' atau 'n'.\n";
+        cout << prompt << flush;  
+        
+        string line;
+        getline(cin, line);
+        
+        // Handle empty input
+        if (line.empty()) {
+            cout << "[ERROR] Input tidak valid. Harap masukkan 'y' atau 'n'." << endl;
+            continue;
+        }
+        
+        char firstChar = line[0];
+        if (firstChar == 'y' || firstChar == 'Y') {
+            return true;
+        } else if (firstChar == 'n' || firstChar == 'N') {
+            return false;
+        } else {
+            cout << "[ERROR] Input tidak valid. Harap masukkan 'y' atau 'n'." << endl;
+        }
     }
 }
 
@@ -140,33 +154,73 @@ void prosesSimpan() {
 // Fungsi untuk load game
 void prosesMuatAwal() {
     while (true) {
-        cout << "> MUAT\nMasukkan lokasi folder berkas state : ";
+        cout << "Masukkan lokasi folder berkas state : ";
         string path;
         cin >> path;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');  // Membersihkan buffer input
+        
         try {
-            // Memeriksa apakah folder ada
+            // Periksa apakah direktori ada
             if (!filesystem::exists(path)) {
-                throw runtime_error("Folder doesn't exist");
+                cout << "[ERROR] Folder tidak ada" << endl;
+                
+                // Loop untuk menanyakan y/n
+                bool jawabanValid = false;
+                while (!jawabanValid) {
+                    cout << "Apakah Anda ingin memuat state? (y/n): ";
+                    char jawaban;
+                    cin >> jawaban;
+                    cin.ignore(numeric_limits<streamsize>::max(), '\n');  
+                    
+                    if (jawaban == 'y' || jawaban == 'Y') {
+                        jawabanValid = true;
+                        // Lanjut untuk meminta folder lagi
+                    } else if (jawaban == 'n' || jawaban == 'N') {
+                        jawabanValid = true;
+                        cout << "Melanjutkan dengan inisialisasi default..." << endl;
+                        return; // Keluar dari fungsi
+                    } else {
+                        cout << "[ERROR] Input tidak valid. Harap masukkan 'y' atau 'n'." << endl;
+                    }
+                }
+
+                continue;
             }
             
+            // Memuat file
             FileLoader::loadItemMaster(path + "/item.txt", itemMasterList);
             FileLoader::loadShop(path + "/shop.txt", gameShop);
             FileLoader::loadInventory(path + "/backpack.txt", playerInventory);
             FileLoader::loadEquipment(path + "/equipment.txt", playerEquipment);
             FileLoader::loadMobLoot(path + "/mobloot.txt", mobLootTable);
-            slowPrint("Game Dimulai!\n", 10);
-            break;
+            slowPrint("Game dimulai!\n", 10);
+            return; // Berhasil dimuat, keluar dari fungsi
         } catch (const exception& e) {
             cerr << "[ERROR] " << e.what() << endl;
-            if (!getYesNoInput("Apakah Anda ingin memuat state? (y/n): ")) {
-                cout << "Melanjutkan dengan inisialisasi default...\n";
-                break;
+            
+            bool jawabanValid = false;
+            while (!jawabanValid) {
+                cout << "Apakah Anda ingin memuat state? (y/n): ";
+                char jawaban;
+                cin >> jawaban;
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');  
+                
+                if (jawaban == 'y' || jawaban == 'Y') {
+                    jawabanValid = true;
+                    // Lanjut untuk meminta folder lagi
+                } else if (jawaban == 'n' || jawaban == 'N') {
+                    jawabanValid = true;
+                    cout << "Melanjutkan dengan inisialisasi default..." << endl;
+                    return; // Keluar dari fungsi
+                } else {
+                    cout << "[ERROR] Input tidak valid. Harap masukkan 'y' atau 'n'." << endl;
+                }
             }
         }
     }
 }
 
-// Fungsi untuk memulai dungeon danmemilih tingkat kesulitan
+// Fungsi untuk memulai dungeon dan memilih tingkat kesulitan
 void mulaiDungeon() {
     if (!playerCharacter) {
         cout << "[ERROR] Anda harus memilih karakter terlebih dahulu!\n";
@@ -395,7 +449,7 @@ void inisialisasiConfig() {
         FileLoader::loadInventory("config/backpack.txt", playerInventory);
         FileLoader::loadEquipment("config/equipment.txt", playerEquipment);
         FileLoader::loadMobLoot("config/mobloot.txt", mobLootTable);
-        slowPrint("Game dimulai\n", 10);
+        slowPrint("Game dimulai!\n", 10);
     } catch (const exception& e) {
         cerr << "[ERROR] " << e.what() << endl;
         return;
