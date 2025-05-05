@@ -44,7 +44,7 @@ Ogre::Ogre(int level)
 {
     // Add skills
     Effect* pulverizeEffect = new pulverize();
-    Skill Pulverize("Pulverize", 100, 0, 650, 0.9, pulverizeEffect); 
+    Skill Pulverize("Pulverize", 100, 0, 155, 0.9, pulverizeEffect); 
     this->skills.push_back(Pulverize);
 
     // Print spawn message
@@ -76,7 +76,7 @@ DarkKnight::DarkKnight(int level)
 {
     // Add skills
     Effect* soulSiphonEffect = new soulSiphon();
-    Skill Soul_Siphon("Soul Siphon", 120, 0, 600, 0.8, soulSiphonEffect); 
+    Skill Soul_Siphon("Soul Siphon", 120, 0, 125, 0.8, soulSiphonEffect); 
     this->skills.push_back(Soul_Siphon);
 
     // Print spawn message
@@ -110,7 +110,7 @@ DemonLord::DemonLord(int level)
 {
     // Add skills
     Effect* infernalCurseEffect = new infernalCurse();
-    Skill Infernal_Curse("Infernal Curse", 150, 0, 700, 1, infernalCurseEffect);
+    Skill Infernal_Curse("Infernal Curse", 150, 0, 135, 1, infernalCurseEffect);
     this->skills.push_back(Infernal_Curse);
 
     // Print spawn message
@@ -143,7 +143,7 @@ Lich::Lich(int level)
 {
     // Add skills
     Effect* witheringTouchEffect = new witheringTouch();
-    Skill Withering_Touch("Withering Touch", 150, 0, 500, 1, witheringTouchEffect);
+    Skill Withering_Touch("Withering Touch", 150, 0, 115, 1, witheringTouchEffect);
     this->skills.push_back(Withering_Touch);
 
     // Print spawn message

@@ -266,7 +266,7 @@ void Chamber::checkDead()
     {
         if ((*it)->getHealth() <= 0)
         {
-            cout << (*it)->getName() << " has been defeated!" << endl;
+            cout << BOLD << RED << "☠️ " << (*it)->getName() << " meets their end. One less threat in this cursed realm..." << RESET << endl;
             defeatedEnemies.push_back(*it);
             it = enemies.erase(it);
         }
@@ -509,10 +509,9 @@ void Chamber::startChamber()
                     for (int i = 0; i < enemies.size(); i++)
                     {
                         cout << "--------------------------------------------------" << endl;
-                        cout << " [" << i + 1 << "] " << enemies[i]->getName()
-                             << " - " << RED << "HP: " << enemies[i]->getHealth() << RESET << endl;
                         enemies[i]->displayInfo();
                     }
+
                 }
                 else if (choice == 7)
                 {

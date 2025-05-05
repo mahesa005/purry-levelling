@@ -7,7 +7,13 @@
 #include <fstream> // Include this header for std::ifstream
 #include <sstream> // Include this header for std::istringstream
 
-
+#define RED "\033[1;31m"
+#define GREEN "\033[1;32m"
+#define YELLOW "\033[1;33m"
+#define BLUE "\033[1;34m"
+#define MAGENTA "\033[1;35m"
+#define CYAN "\033[1;36m"
+#define RESET "\033[0m"
 
 Mob::Mob( // user defined constructor
     std::string name,
@@ -89,15 +95,15 @@ void Mob::turn(Unit& target) {
     float randomValue = randomFloat01();
 
     if (randomValue < 0.05) {
-        std::cout << name << " decides to heal itself!" << std::endl;
+        std::cout << BLUE << name << " channels its inner force to restore its vitality!" << RESET << std::endl;
         heal();
     } 
     else if (randomValue < skillProbability) {
-        std::cout << name << " decides to use skill " << skills[0].getName() << "!" << std::endl;
+        std::cout << MAGENTA << name << " prepares a devastating skill: " << skills[0].getName() << "!" << RESET << std::endl;
         useSkill(&skills[0], target); 
     }
     else {
-        std::cout << name << " decides to attack!" << std::endl;
+        std::cout << RED << name << " lunges forward with a brutal attack!" << RESET << std::endl;
         attack(target);
     }
 }
@@ -210,7 +216,7 @@ Slime::Slime(int level)
 {
     // Add skills
     Effect* acidicCorrosionEffect = new acidicCorosion();
-    Skill Acidic_Corrosion("Acidic Corrosion", 50, 0, 200, 1, acidicCorrosionEffect);
+    Skill Acidic_Corrosion("Acidic Corrosion", 50, 0, 65, 1, acidicCorrosionEffect);
     this->skills.push_back(Acidic_Corrosion);
     
     // Print spawn message
@@ -244,7 +250,7 @@ Goblin::Goblin(int level)
 {
     // Add skills
     Effect* sneakyStabEffect = new sneakyStab();
-    Skill Sneaky_Stab("Sneaky Stab", 60, 0, 250 ,1, sneakyStabEffect); 
+    Skill Sneaky_Stab("Sneaky Stab", 60, 0, 75 ,1, sneakyStabEffect); 
     this->skills.push_back(Sneaky_Stab);
 
     // Print spawn message
@@ -277,7 +283,7 @@ Skeleton::Skeleton(int level)
 {
     // Add skills
     Effect* boneShardEffect = new boneShard();
-    Skill Bone_Shard("Bone Shard", 80, 0, 350, 1, boneShardEffect); 
+    Skill Bone_Shard("Bone Shard", 80, 0, 85, 1, boneShardEffect); 
     this->skills.push_back(Bone_Shard);
 
     // Print spawn message
@@ -310,7 +316,7 @@ Orc::Orc(int level)
 {
     // Add skills
     Effect* brutalStrikeEffect = new brutalStrike();
-    Skill Brutal_Strike("Brutal Strike", 70, 0, 370, 0.5, brutalStrikeEffect);
+    Skill Brutal_Strike("Brutal Strike", 70, 0, 70, 0.5, brutalStrikeEffect);
     this->skills.push_back(Brutal_Strike);
 
     // Print spawn message
