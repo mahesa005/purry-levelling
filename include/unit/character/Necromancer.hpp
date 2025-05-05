@@ -4,17 +4,18 @@
 #include "Character.hpp"
 #include "Minion.hpp"
 
-class Necromancer : public Character {
+class Necromancer : public Character
+{
 private:
-    float summonChance; // Necromancer specific attributes
-    bool summon; // boolean to check if summon is active
-    int summonDuration; // summon duration in turns
-    vector<Minion*> minions; // vector of minions
+    float summonChance;       // Necromancer specific attributes
+    bool summon;              // boolean to check if summon is active
+    int summonDuration;       // summon duration in turns
+    vector<Minion *> minions; // vector of minions
 
 public:
     // constructors
     Necromancer(std::string name);
-    
+
     ~Necromancer() final override;
 
     // setter and getter for summonChance
@@ -22,7 +23,7 @@ public:
     float getSummonChance();
 
     // necromancerTakeDamage
-    void attack(Unit& target) override;
+    void attack(Unit &target) override;
 
     // necromancerLevelUp
     void levelUp() override;
@@ -36,8 +37,11 @@ public:
 
     // Necromancer display info
     void displayInfo() const override;
+
+    void minionAttack(Unit &target);
+
+    // get summon state
+    bool getSummonState();
 };
-
-
 
 #endif

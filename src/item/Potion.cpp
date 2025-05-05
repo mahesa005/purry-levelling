@@ -36,8 +36,7 @@ void Potion::useItem(Unit &unit)
 {
    for (auto effect : getEffects())
    {
-      if (effect)
-         effect->apply(unit, unit);
+      if (effect) effect->apply(unit);
    }
 }
 

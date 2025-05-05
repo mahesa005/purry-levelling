@@ -38,6 +38,7 @@ public:
    bool isFullStcaked() const;
    T *getItemBackpack(int row, int col) const { return backpack[row][col]; }
    int getStackCount(int row, int col) const { return stackcount[row][col]; }
+   T *useInventoryItem();
 
    // operator overloading+
    // Exception dan Exception Handling

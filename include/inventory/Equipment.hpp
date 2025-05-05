@@ -12,18 +12,20 @@
 class Equipment
 {
 private:
-   Item *item;
    std::map<std::string, Item *> slots; // Slot: "Weapon", "Armor", "Pendant"
-   std::string itemID;
 
 public:
    Equipment();
    ~Equipment() = default;
    void equipItem(const std::string &slot, Item *item, Unit &unit);
-   // void equipItem(const std::string &slot, Item *item, Character &Character);
    void unequipItem(const std::string &slot, Unit &unit);
-   // void unequipItem(const std::string &slot, Character &character);
    Item *getItem(const std::string &slot) const;
+   Item *getWeapon() const;
+   Item *getArmorHead() const { return slots.at("ARMOR_HEAD"); }
+   Item *getArmorBody() const { return slots.at("ARMOR_BODY"); }
+   Item *getArmorFoot() const { return slots.at("ARMOR_FOOT"); }
+   Item *getPendant() const { return slots.at("PENDANT"); }
+   
    void display() const;
 };
 

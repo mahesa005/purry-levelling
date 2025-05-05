@@ -147,10 +147,13 @@ void SkillPath::learnSkill(Unit &player)
     SkillPathNode *node = findNode(skillName);
     if (node)
     {
-        if (node->learnable && !node->learned && dynamic_cast<Character*>(&player)->getCharacterExp() >= node->getSkill().getMasteryCost())
+        if (node->learnable && !node->learned && dynamic_cast<Character*>(&player)->getCharacterMastery() >= node->getSkill().getMasteryCost())
         {
             node->learned = true;
-            dynamic_cast<Character*>(&player)->setCharacterExp(dynamic_cast<Character*>(&player)->getCharacterExp() - node->getSkill().getMasteryCost());
+            cout << "before: " << dynamic_cast<Character*>(&player)->getCharacterMastery() << endl;
+            dynamic_cast<Character*>(&player)->setCharacterExp(dynamic_cast<Character*>(&player)->getCharacterMastery() - node->getSkill().getMasteryCost());
+            cout<< "mastery cost: " << node->getSkill().getMasteryCost() << endl;   
+            cout << "after: " << dynamic_cast<Character*>(&player)->getCharacterMastery() << endl;
             std::cout << "You have learned the skill: " << node->skill.getName() << std::endl;
             for (SkillPathNode *child : node->children)
             {
@@ -179,6 +182,9 @@ void SkillPath::learnSkill(Unit &player)
         else if (node->learned)
         {
             std::cout << "You have already learned the skill: " << node->skill.getName() << std::endl;
+        }
+        else if (dynamic_cast<Character *>(&player)->getCharacterMastery() >= node->getSkill().getMasteryCost()){
+            std::cout << "You don't have enough mastery to learn this skill." << std::endl;
         }
         else
         {

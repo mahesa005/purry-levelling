@@ -1,6 +1,8 @@
 #include "../../include/dungeon/Chamber.hpp"
 #include "../../include/utils/Rng.hpp"
 #include "../../include/utils/inputHandler.hpp"
+#include "../../include/inventory/Equipment.hpp"
+#include "../../include/inventory/Inventory.hpp"
 #include <iostream>
 
 
@@ -14,6 +16,10 @@
 #define WHITE "\033[37m"
 #define BOLD "\033[1m"
 #define UNDERLINE "\033[4m"
+
+extern string path;
+extern Equipment playerEquipment;
+extern Inventory<Item> playerInventory;
 
 using namespace std;
 
@@ -283,21 +289,107 @@ vector<Mob *> Chamber::getEnemies()
 
 void Chamber::startChamber()
 {
-    loadLootFromFile("config/mobloot.txt", enemies);
+    if (path == "")
+    {
+        path = "config/";
+    }
+    loadLootFromFile(path + "mobloot.txt", enemies);
     cout << BOLD << BLUE << "═══════════════════════════════════════════════" << RESET << endl;
     cout << BOLD << MAGENTA << "You have entered a chamber of class " << dungeonClass << RESET << endl;
     cout << BOLD << RED << "⚔ You have encountered " << enemies.size() << " enemies!" << RESET << endl;
     cout << BOLD << BLUE << "═══════════════════════════════════════════════" << RESET << endl;
+    cout << BOLD << GREEN << "You have " << player.getHealth() << " HP!" << RESET << endl;
+    cout << BOLD << BLUE << "═══════════════════════════════════════════════" << RESET << endl;
+    for (auto enemy : enemies)
+    {
+        bool isBoss = (enemy->getName() == "Ogre" || enemy->getName() == "DemonLord" ||
+                       enemy->getName() == "DarkKnight" || enemy->getName() == "Lich");
 
+        if (isBoss)
+        {
+            cout << BOLD << RED << "⚠️  A POWERFUL PRESENCE APPROACHES... ⚠️\n"
+                 << RESET;
+            cout << BOLD << MAGENTA << "💀 BOSS ENCOUNTER 💀\n"
+                 << RESET;
+            cout << BOLD << WHITE << "Prepare yourself for the wrath of "
+                 << enemy->getName() << "!" << RESET << endl;
+        }
+        else
+        {
+            cout << BOLD << GREEN << "A wild " << enemy->getName() << " has appeared!" << RESET << endl;
+        }
+
+        cout << CYAN << "Name  : " << RESET << enemy->getName() << " (Level " << enemy->getLevel() << ")" << endl;
+        cout << RED << "HP    : " << enemy->getHealth() << RESET << endl;
+        cout << YELLOW << "Status: Has been Spawned\n" << RESET;
+        cout << BOLD << BLUE << "═══════════════════════════════════════════════\n"<< RESET;
+    }
+
+    int enemyIndex = 0;
+    
+    
     while (true)
     {
+        if (enemyIndex >= enemies.size())
+        {
+            enemyIndex = 0;
+        }
         cout << CYAN << "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" << RESET << endl;
         cout << BOLD << GREEN << "🎮 Your Turn" << RESET << endl;
         effectsApplied();
+        cout << BOLD << BLUE << "═══════════════════════════════════════════════" << RESET << endl;
+        
+        Armor *armor = dynamic_cast<Armor *>(playerEquipment.getArmorBody());
+        Armor *armorLegs = dynamic_cast<Armor *>(playerEquipment.getArmorFoot());
+        Armor *armorHead = dynamic_cast<Armor *>(playerEquipment.getArmorHead());
+        if (armor == nullptr && armorLegs == nullptr && armorHead == nullptr)
+        {
+        }
+        else{
+            cout << BOLD << MAGENTA << "Current Equipment Effect: " << RESET << endl;
+        }
+        if (armor != nullptr)
+        {
+            for (auto effect : armor->getEffects())
+            {
+                if (effect->getOneParam())
+                {
+                    effect->apply(player);
+                }
+            }
+        }
+        if (armorLegs != nullptr)
+        {
+            for (auto effect : armorLegs->getEffects())
+            {
+                if (effect->getOneParam())
+                {
+                    effect->apply(player);
+                }
+            }
+        }
+        if (armorHead != nullptr)
+        {
+            for (auto effect : armorHead->getEffects())
+            {
+                if (effect->getOneParam())
+                {
+                    effect->apply(player);
+                }
+            }
+        }
+        
         if (!player.getStunned())
         {
             while (true)
             {
+                Necromancer *necromancer = dynamic_cast<Necromancer *>(&player);
+
+                if (necromancer != nullptr && necromancer->getSummonState())
+                {
+                    cout << BOLD << MAGENTA << "Current Minion Attack " << RESET << endl;
+                    necromancer->minionAttack(*enemies[enemyIndex]);
+                }
                 cout << YELLOW << "Select your action:" << RESET << endl;
                 cout << BOLD << " [1] " << RESET << "Attack" << endl;
                 cout << BOLD << " [2] " << RESET << "Use Skill" << endl;
@@ -321,6 +413,21 @@ void Chamber::startChamber()
 
                     int target = getPlayerInput(1, enemies.size());
                     player.attack(*enemies[target - 1]);
+                    Item *item = playerEquipment.getWeapon();
+                    if (item != nullptr)
+                    {
+                        Weapon *weapon = dynamic_cast<Weapon *>(item);
+                        for(auto effect : weapon->getEffects())
+                        {
+                            if(effect->getOneParam()){
+                                effect->apply(*enemies[target - 1]);
+                                enemies[target - 1]->displayInfo();
+                            }
+                            else{
+                                effect->apply(*enemies[target - 1], player);
+                            }
+                        }
+                    }
                     break;
                 }
                 else if (choice == 2)
@@ -349,7 +456,40 @@ void Chamber::startChamber()
                 else if (choice == 3)
                 {
                     cout << GREEN << "→ You chose to use an item!" << RESET << endl;
-                    // implementasi item
+                    cout << CYAN << "Choose your item:" << RESET << endl;
+                    playerInventory.displayGrid();
+                    int row, col;
+                    std::cout << "Pilih item yang ingin digunakan (row col): ";
+                    std::cin >> row >> col;
+                    if (row < 0 || row >= ROWS || col < 0 || col >= COLS)
+                    {
+                        cout << RED << "⛔ Invalid slot selected!" << RESET << endl;
+                        continue;
+                    }
+                    if (playerInventory.getItemBackpack(row, col) == nullptr)
+                    {
+                        cout << RED << "⛔ Slot is empty!" << RESET << endl;
+                        continue;
+                    }
+                    
+                    Potion *tempPotion = dynamic_cast<Potion *>(playerInventory.getItemBackpack(row, col));
+
+                    if (tempPotion == nullptr)
+                    {
+                        cout << RED << "⛔ No item selected!" << RESET << endl;
+                        continue;
+                    }
+                    for(auto effect : tempPotion->getEffects())
+                    {
+                        if (effect->getOneParam())
+                        {
+                            effect->apply(player);
+                        }
+                        else
+                        {
+                            effect->apply(*enemies[enemyIndex], player);
+                        }
+                    }
                     break;
                 }
                 else if (choice == 4)
@@ -412,10 +552,18 @@ void Chamber::startChamber()
 
         cout << CYAN << "\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" << RESET << endl;
         effectsApplied();
-        cout << RED << "💢 Enemy turn!" << RESET << endl;
-
-        int enemyIndex = randomIntInRange(0, enemies.size() - 1);
-        enemies[enemyIndex]->turn(player);
+        
+        if (enemies[enemyIndex]->getStunned())
+        {
+            cout << RED << enemies[enemyIndex]->getName() << " is stunned and skips this turn!" << RESET << endl;
+            enemies[enemyIndex]->setStunned(false);
+        }
+        else
+        {
+            cout << RED << "💢 Enemy turn!" << RESET << endl;
+            enemies[enemyIndex]->turn(player);
+        }
+        enemyIndex++;
 
         if (!playerLives())
         {
@@ -456,6 +604,8 @@ int Chamber::getPlayerInput(int min, int max)
     }
 }
 
+
+
 void Chamber::effectsApplied()
 {
     if (!player.getActiveEffects().empty())
@@ -463,11 +613,24 @@ void Chamber::effectsApplied()
         cout << BOLD << YELLOW << "Current Player Active Effects:" << RESET << endl;
         for (auto effect : player.getActiveEffects())
         {
+            if (effect->getOneParam())
+            {
+                effect->apply(player);
+            }
+            else
+            {
             for (auto enemy : enemies)
             {
                 if (enemy->getSkills().front().getEffect() == effect)
                 {
-                    effect->apply(player, *enemy);
+                    if (effect->getOneParam())
+                    {
+                        effect->apply(player);
+                    }
+                    else
+                    {
+                        effect->apply(player, *enemy);
+                    }
                     if (effect->getRemainingDuration() == 0)
                     {
                         effect->remove(player);
@@ -478,13 +641,21 @@ void Chamber::effectsApplied()
             {
                 if (enemy->getSkills().front().getEffect() == effect)
                 {
-                    effect->apply(player, *enemy);
+                    if (effect->getOneParam())
+                    {
+                        effect->apply(player);
+                    }
+                    else
+                    {
+                        effect->apply(player, *enemy);
+                    }
                     if (effect->getRemainingDuration() == 0)
                     {
                         effect->remove(player);
                     }
                 }
             }
+        }
         }
     }
     bool printed = false;
@@ -499,7 +670,14 @@ void Chamber::effectsApplied()
             }
             for (auto effect : enemy->getActiveEffects())
             {
-                effect->apply(*enemy, player);
+                if (effect->getOneParam())
+                {
+                    effect->apply(*enemy);
+                }
+                else
+                {
+                    effect->apply(*enemy, player);
+                }
                 if (effect->getDuration() == 0)
                 {
                     effect->remove(*enemy);

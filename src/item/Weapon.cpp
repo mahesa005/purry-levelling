@@ -31,30 +31,16 @@ double Weapon::getScaledStat() const
 void Weapon::useItem(Unit &unit)
 {
    unit.setAtkDmg(unit.getAtkDmg() + static_cast<int>(getScaledStat()));
-   for (auto effect : getEffects())
-   {
-      if (effect)
-         effect->apply(unit, unit);
-   }
 }
 
 void Weapon::useItem(Unit &unit, Unit &target)
 {
    unit.setAtkDmg(unit.getAtkDmg() + static_cast<int>(getScaledStat()));
-   for (auto effect : getEffects())
-   {
-      effect->apply(target, unit);
-   }
 }
 
 void Weapon::unuseItem(Unit &unit)
 {
    unit.setAtkDmg(unit.getAtkDmg() - static_cast<int>(getScaledStat()));
-   for (auto effect : getEffects())
-   {
-      if (effect)
-         effect->remove(unit);
-   }
 }
 
 void Weapon::unuseItem(Unit &unit, Unit &target)

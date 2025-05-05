@@ -36,9 +36,11 @@ void Shop::displayStock()
    for (const auto shopItem : stocks)
    {
       shopItem->getItem();
-      std::cout << "ID: " << shopItem->getItem()->getItemID()
-                << " | Harga: " << shopItem->getBuyPrice(shopItem->getbasePrice())
-                << " | Stok: " << shopItem->getStock() << std::endl;
+      int stockAmount = shopItem->getStock();
+      std::cout
+          << "ID: " << shopItem->getItem()->getItemID()
+          << " | Harga: " << shopItem->getBuyPrice(shopItem->getbasePrice())
+          << " | Stok: " << shopItem->getStock() << std::endl;
    }
    std::cout << "===================" << std::endl;
 }
@@ -72,26 +74,32 @@ void Shop::buyItem(std::string itemID, Character &character, Inventory<Item> &ba
          itemToBuy = item;
       }
    }
+   if (!itemToBuy)
+   {
+      std::cout << "Item tidak ditemukan di stok!\n";
+      return;
+   }
 
-   // If item is found and the character has enough money
-   if (itemToBuy && character.getCharacterGold() >= itemToBuy->getBuyPrice(itemToBuy->getbasePrice()))
+   int totalPrice = itemToBuy->getBuyPrice(itemToBuy->getbasePrice()) * stockAmount;
+
+   if (itemToBuy->getStock() < stockAmount)
    {
-      if (itemToBuy->getStock() > 0)
-      {
-         itemToBuy->setStock(itemToBuy->getStock() - stockAmount);
-         character.setCharacterGold(character.getCharacterGold() - itemToBuy->getBuyPrice(itemToBuy->getbasePrice()));
-         backpack.addItem(itemToBuy->getItem(), stockAmount);
-         std::cout << "Purchased " << itemID << " for " << itemToBuy->getBuyPrice(itemToBuy->getbasePrice()) << " gold." << std::endl;
-      }
-      else
-      {
-         std::cout << "Sorry, " << itemID << " is out of stock." << std::endl;
-      }
+      std::cout << itemID << "is out of stock, Stock avail: " << itemToBuy->getStock() << "\n";
+      return;
    }
-   else
+
+   if (character.getCharacterGold() < totalPrice)
    {
-      std::cout << "Not enough gold or item not available in stock!" << std::endl;
+      std::cout << "Not enough gold or item not available in stock! need " << totalPrice << " gold.\n";
+      return;
    }
+
+   // Eksekusi pembelian
+   itemToBuy->setStock(itemToBuy->getStock() - stockAmount);
+   character.setCharacterGold(character.getCharacterGold() - totalPrice);
+   backpack.addItem(itemToBuy->getItem(), stockAmount);
+
+   std::cout << "Purchased" << stockAmount << " " << itemID << " for " << totalPrice << " gold.\n";
    // cek ada itemnya apa ga di stock
    // cek gold karakter cukup apa ga
    // kurangin stocknnya

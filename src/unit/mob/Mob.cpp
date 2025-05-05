@@ -214,7 +214,7 @@ Slime::Slime(int level)
     this->skills.push_back(Acidic_Corrosion);
     
     // Print spawn message
-    std::cout << name << " level " << level << " has been spawned!" << std::endl;
+    
 
     // Level up to the specified level
     levelUp(level);
@@ -248,7 +248,7 @@ Goblin::Goblin(int level)
     this->skills.push_back(Sneaky_Stab);
 
     // Print spawn message
-    std::cout << name << " level " << level << " has been spawned!" << std::endl;
+    
 
     // Level up to the specified level
     levelUp(level);
@@ -281,7 +281,7 @@ Skeleton::Skeleton(int level)
     this->skills.push_back(Bone_Shard);
 
     // Print spawn message
-    std::cout << name << " level " << level << " has been spawned!" << std::endl;
+    
 
     // Level up to the specified level
     levelUp(level);
@@ -314,7 +314,7 @@ Orc::Orc(int level)
     this->skills.push_back(Brutal_Strike);
 
     // Print spawn message
-    std::cout << name << " level " << level << " has been spawned!" << std::endl;
+    
 
     // Level up to the specified level
     levelUp(level);

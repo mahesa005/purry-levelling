@@ -48,8 +48,7 @@ Ogre::Ogre(int level)
     this->skills.push_back(Pulverize);
 
     // Print spawn message
-    std::cout << "BOSSMOB " << name << " LEVEL " << level << " HAS BEEN SPAWNED!" << std::endl;
-
+    
     // Level up to the specified level
     levelUp(level);
 }
@@ -81,8 +80,7 @@ DarkKnight::DarkKnight(int level)
     this->skills.push_back(Soul_Siphon);
 
     // Print spawn message
-    std::cout << "BOSSMOB " << name << " LEVEL " << level << " HAS BEEN SPAWNED!" << std::endl;
-
+    
     // Level up to the specified level
     levelUp(level);
 }
@@ -116,8 +114,7 @@ DemonLord::DemonLord(int level)
     this->skills.push_back(Infernal_Curse);
 
     // Print spawn message
-    std::cout << "BOSSMOB " << name << " LEVEL " << level << " HAS BEEN SPAWNED!" << std::endl;
-
+    
     // Level up to the specified level
     levelUp(level);
 }
@@ -150,8 +147,7 @@ Lich::Lich(int level)
     this->skills.push_back(Withering_Touch);
 
     // Print spawn message
-    std::cout << "BOSSMOB " << name << " LEVEL " << level << " HAS BEEN SPAWNED!" << std::endl;
-
+    
     // Level up to the specified level
     levelUp(level);
 }

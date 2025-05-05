@@ -28,10 +28,10 @@ void Equipment::equipItem(const std::string &slot, Item *item, Unit &unit)
       return;
    }
 
-   // If there's an item already in this slot, remove its effect
-   if (slots[slot])
+   if (slots[slot] != nullptr)
    {
-      slots[slot]->unuseItem(unit);
+      std::cout << "Slot \"" << slot << "\" sudah terisi. Unequip dulu sebelum equip item baru." << std::endl;
+      return;
    }
 
    // Tambahkan efek item baru ke unit
@@ -42,67 +42,57 @@ void Equipment::equipItem(const std::string &slot, Item *item, Unit &unit)
    std::cout << "item equiped" << endl;
 }
 
-void Equipment::unequipItem(const std::string &slot, Unit &unit)
-{
-   auto it = slots.find(slot);
-   if (it != slots.end() && it->second)
+   Item *Equipment::getWeapon() const
    {
-      it->second->unuseItem(unit); // hilangkan efek
-      slots.erase(it);             // hapus item dari map
-      std::cout << "Unequipped " << slot << std::endl;
-   }
-   else
-   {
-      std::cout << "No item equipped in slot: " << slot << std::endl;
-   }
-}
-
-// void Equipment::unequipItem(const std::string &slot, Character &character)
-// {
-//    auto it = slots.find(slot);
-//    if (it == slots.end() || !it->second)
-//    {
-//       std::cout << "No item equipped in slot: " << slot << std::endl;
-//       return;
-//    }
-
-//    // Hapus efek dari karakter
-//    it->second->unuseItem(character);
-
-//    // Hapus item dari memori jika dialokasikan dengan 'new'
-//    delete it->second;
-
-//    // Hapus entry dari map
-//    slots.erase(it);
-
-//    std::cout << "Unequipped item from slot: " << slot << std::endl;
-// }
-
-Item *Equipment::getItem(const std::string &slot) const
-{
-   auto it = slots.find(slot);
-   if (it != slots.end() && it->second)
-   {
-      cout << "kkk";
-      return it->second;
-   }
-   return nullptr;
-}
-
-void Equipment::display() const
-{
-   std::cout << "=== Equipped Items ===" << std::endl;
-   for (const auto &pair : slots)
-   {
-      std::cout << pair.first << " : ";
-      if (pair.second)
+      auto it = slots.find("WEAPON");
+      if (it != slots.end() && it->second)
       {
-         std::cout << pair.second->getItemName();
+         return it->second;
+      }
+      // cout << "No weapon equipped." << std::endl;
+      return nullptr;
+   }
+
+   void Equipment::unequipItem(const std::string &slot, Unit &unit)
+   {
+      auto it = slots.find(slot);
+      if (it != slots.end() && it->second)
+      {
+         it->second->unuseItem(unit); // hilangkan efek
+         slots.erase(it);             // hapus item dari map
+         std::cout << "Unequipped " << slot << std::endl;
       }
       else
       {
-         std::cout << "None";
+         std::cout << "No item equipped in slot: " << slot << std::endl;
       }
-      std::cout << std::endl;
    }
-}
+
+   Item *Equipment::getItem(const std::string &slot) const
+   {
+      auto it = slots.find(slot);
+      if (it != slots.end() && it->second)
+      {
+         cout << "kkk";
+         return it->second;
+      }
+      return nullptr;
+   }
+
+   void Equipment::display() const
+   {
+      std::cout << "=== Equipped Items ===" << std::endl;
+      for (const auto &pair : slots)
+      {
+         std::cout << pair.first << " : ";
+         if (pair.second)
+         {
+            std::cout << pair.second->getItemName();
+         }
+         else
+         {
+            std::cout << "None";
+         }
+         std::cout << std::endl;
+      }
+   }

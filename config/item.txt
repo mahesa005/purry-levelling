@@ -1,5 +1,9 @@
 #<Item ID> <Item Name> <Item Type> <Rarity> <Base Atk> <Effect 1> <Effect 2> <Effect 3>
-EXC Excalibur Weapon S 500 Critical_Strike -
-DRA Dragon_Armor Armor A 200 Damage_Reduction Reflect -
-MNP Mana_Potion Potion C 0 Mana_Regeneration -
-PHP Phoenix_Pendant Pendant B 0 Health_Regeneration - 
+MSB Mahesa_ScoliosisBrace Armor S 1000 - - -
+ITF Ian_Toothfang Pendant S 0 acidicCorosion eternalLife sebastiansLuckyTooth
+IVS Ian_IvoryShard Pendant S 0 sebastiansLuckyTooth tearsOfTheMoon -
+FVB Farrel_VertiBoots Armor S 867 - - -
+KOS Kenan_Oddseed Pendant S 0 - - -
+NLB Natalia_Luminbloom Weapon S 56 - - -
+ASS Abyssal_Spellscythe Weapon S 300 brutalStrike lifeStealbyIntelligence witheringTouch
+ABT Abyssal_Talons Weapon B 400 dragonsFear detoxification pulverize

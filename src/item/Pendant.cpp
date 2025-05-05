@@ -33,20 +33,10 @@ void Pendant::displayItem() const
 
 void Pendant::useItem(Unit &unit)
 {
-   for (auto effect : getEffects())
-   {
-      if (effect)
-         effect->apply(unit, unit);
-   }
 }
 
 void Pendant::unuseItem(Unit &unit)
 {
-   for (auto effect : getEffects())
-   {
-      if (effect)
-         effect->remove(unit);
-   }
 }
 
 // std::unique_ptr<Item> Pendant::clone() const

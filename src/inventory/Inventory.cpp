@@ -147,6 +147,39 @@ Inventory<T> &Inventory<T>::operator+(T *item)
    return *this;
 }
 
+// template <typename T>
+// T *Inventory<T>::useInventoryItem()
+// {
+//    displayGrid();
+//    int row, col;
+//    std::cout << "Pilih item yang ingin digunakan (row col): ";
+//    std::cin >> row >> col;
+//    if (row < 0 || row >= ROWS || col < 0 || col >= COLS)
+//    {
+//       std::cout << "Invalid slot selected.\n";
+//       return null;
+//    }
+//    if (backpack[row][col] == nullptr)
+//    {
+//       std::cout << "Slot kosong.\n";
+//       return;
+//    }
+//    if (stackcount[row][col] <= 0)
+//    {
+//       std::cout << "No items in this slot.\n";
+//       return;
+//    }
+//    Potion *potion = dynamic_cast<Potion *>(backpack[row][col]);
+//    if (potion)
+//    {
+//       removeItem(potion, 1); // Remove one item from the inventory
+//    }
+//    else
+//    {
+//       std::cout << "The selected item is not a potion.\n";
+//    }
+// }
+
 template <typename T>
 bool Inventory<T>::isFullStcaked() const
 {

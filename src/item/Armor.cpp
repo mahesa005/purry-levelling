@@ -67,20 +67,10 @@ void Armor::displayItem() const
 void Armor::useItem(Unit &unit)
 {
    unit.setDefense(unit.getDefense() + static_cast<int>(getScaledStat()));
-   for (auto effect : getEffects())
-   {
-      if (effect)
-         effect->apply(unit, unit);
-   }
 }
 void Armor::unuseItem(Unit &unit)
 {
    unit.setDefense(unit.getDefense() - static_cast<int>(getScaledStat()));
-   for (auto effect : getEffects())
-   {
-      if (effect)
-         effect->remove(unit);
-   }
 }
 // std::unique_ptr<Item> Armor::clone() const
 // {

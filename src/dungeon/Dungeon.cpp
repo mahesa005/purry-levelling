@@ -16,6 +16,7 @@
 #define UNDERLINE "\033[4m"
 
 extern std::vector<std::shared_ptr<Item>> itemMasterList;
+extern std::vector<std::tuple<std::string, std::string, double>> mobLootTable;
 extern Inventory<Item> playerInventory;
 
 Dungeon::Dungeon(Unit &player, string &dungeonClass) : player(player), dungeonClass(dungeonClass)
@@ -212,7 +213,6 @@ void Dungeon::receipt()
             chance += item.second;
             if (lootChance < chance)
             {
-                cout << GREEN << "You have gained " << item.first << RESET << endl;
                 for (auto &items : itemMasterList){
                     if (items->getItemID() == item.first)
                     {
@@ -225,8 +225,8 @@ void Dungeon::receipt()
         }
     }
 
-    player.setHealth(player.getMaxHealth());
-    player.setCurrMana(player.getMaxMana());
+    Character *playerCharacter = static_cast<Character *>(&player);
+    playerCharacter->reset();
     cout << MAGENTA << "press any key to continue..." << RESET << endl;
     cin.ignore();
 }

@@ -1,7 +1,9 @@
 #<Item Name> <Item Rarity> <Base Price> <Stock>
-Excalibur S 5000 1
-Dragon_Armor A 3000 2
-Mana_Potion C 500 10
-Phoenix_Pendant B 2000 3
-Healing_Potion D 300 15
-Iron_Sword E 150 5
+Mahesa_ScoliosisBrace S 8000 1
+Ian_Toothfang S 500 1
+Ian_IvoryShard S 250 1
+Farrel_VertiBoots S 6936 1
+Kenan_Oddseed S 0 1
+Natalia_Luminbloom S 560 1
+Abyssal_Spellscythe S 3500 1
+Abyssal_Talons B 4500 2

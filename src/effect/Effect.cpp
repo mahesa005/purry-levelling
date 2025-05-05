@@ -332,6 +332,7 @@ void witheringTouch::remove(Unit &target)
 
 /*Potion*/
 detoxification::detoxification() : Effect("Detoxification", "menghilangkan semua effect", 1) {
+    setOneParam(true);
 }
 
 detoxification::~detoxification() {
@@ -354,12 +355,14 @@ void detoxification::remove(Unit &target) {
 
 /*Armor*/
 dragonsFear::dragonsFear() : Effect("Dragon's Fear", "mengurangi 50% damage selama 3 turn", 3) {
+    setOneParam(true);
 }
 dragonsFear::~dragonsFear() {
 }
 
 void dragonsFear::apply(Unit &target) {
     if (remainingDuration == this->duration) {
+        cout << "added" << endl;
         target.addActiveEffect(this);
     }
     target.setAtkDmg(target.getAtkDmg() * 0.5);
@@ -375,18 +378,20 @@ void dragonsFear::remove(Unit &target) {
 }
 
 manaShield::manaShield() : Effect("Mana Shield", "meningkatkan defense 50% selama 3 turn, mengurangi mana 20% setiap turn", 3) {
+    setOneParam(true);
 }
 
 manaShield::~manaShield() {
 }
 
 void manaShield::apply(Unit &target) {
-    if (remainingDuration == this->duration) {
+    if (remainingDuration == duration) {
         target.addActiveEffect(this);
+        cout << BLUE << "🛡️ [Mana Shield] " << name << " applied: +50% Defense to " << target.getName() << RESET << endl;
+        target.setDefense(target.getDefense() * 1.5); // Increase defense by 50%
     }
-    target.setDefense(target.getDefense() * 1.5); // Increase defense by 50%
+   
     target.setCurrMana(target.getCurrMana() * 0.8); // Decrease mana by 20%
-    cout << BLUE << "🛡️ [Mana Shield] " << name << " applied: +50% Defense to " << target.getName() << RESET << endl;
     cout << BLUE << "💧 [Mana Shield] " << name << " applied: -20% Mana to " << target.getName() << RESET << endl;
     remainingDuration -= 1;
 }
@@ -401,6 +406,7 @@ void manaShield::remove(Unit &target) {
 /*Weapon*/
 frostBurn::frostBurn() : Effect("Frost Burn", "memicu salah satu efek acak: Burn atau Freeze", 1)
 {
+    setOneParam(true);
 }
 
 frostBurn::~frostBurn() {
@@ -424,12 +430,14 @@ void frostBurn::remove(Unit &target) {
 
 /* Armor/Pendant */
 eternalLife::eternalLife() : Effect("Eternal Life", "memberikan 5% HP & MP selama 5 turn", 5) {
+    setOneParam(true);
 }
 
 eternalLife::~eternalLife() {
 }
 
 void eternalLife::apply(Unit &target) {
+
     if (remainingDuration == this->duration) {
         target.addActiveEffect(this);
     }
@@ -446,6 +454,7 @@ void eternalLife::remove(Unit &target) {
 
 /*POTION*/
 tearsOfTheMoon::tearsOfTheMoon() : Effect("Tears of the Moon", "memberikan 30% HP", 1) {
+    setOneParam(true);
 }
 tearsOfTheMoon::~tearsOfTheMoon() {
 }

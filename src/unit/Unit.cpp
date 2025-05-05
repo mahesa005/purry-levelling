@@ -2,7 +2,16 @@
 #include "../../include/skill/Skill.hpp"
 #include "../../include/effect/Effect.hpp"
 
-
+#define RESET "\033[0m"
+#define RED "\033[31m"
+#define GREEN "\033[32m"
+#define YELLOW "\033[33m"
+#define BLUE "\033[34m"
+#define MAGENTA "\033[35m"
+#define CYAN "\033[36m"
+#define WHITE "\033[37m"
+#define BOLD "\033[1m"
+#define UNDERLINE "\033[4m"
 
 Unit::Unit( // user defined constructor
     std::string& name,
@@ -208,7 +217,7 @@ void Unit::removeActiveEffect(Effect *effect)
 
 void Unit::attack(Unit& target) {
     int damage = calculateBaseDamage();
-    std::cout << name << " attacks " << target.getName() << " for " << damage << " damage!" << std::endl;
+    std::cout << BOLD << CYAN << "⚔️  " << name << " strikes at " << target.getName() << " dealing " << damage << " damage!" << RESET << std::endl;
     target.takeDamage(damage);
 }
 
@@ -302,27 +311,30 @@ int Unit::getDefense() const
 }
 void Unit::displayInfo() const
 {
-    std::cout << "Name: " << name << std::endl;
-    std::cout << "Health: " << health << " / " << maxHealth << std::endl;
-    std::cout << "Level: " << level << std::endl;
-    std::cout << "Health Regen: " << healthRgn << std::endl;
-    std::cout << "Current Mana: " << currMana << " / " << maxMana << std::endl;
-    std::cout << "Mana Regen: " << manaRgn << std::endl;
-    std::cout << "Attack Damage: " << atkDamage << std::endl;
-    std::cout << "Strength: " << strength << std::endl;
-    std::cout << "Agility: " << agility << std::endl;
-    std::cout << "Intelligence: " << intelligence << std::endl;
-    std::cout << "Stunned: " << (isStunned ? "Yes" : "No") << std::endl;
-    std::cout << "Defense: " << defense << std::endl;
-    std::cout << "Skills: " << std::endl;
+    std::cout << CYAN << "===== 🧙 Unit Status Overview =====" << RESET << std::endl;
+    std::cout << BOLD << "Name        : " << RESET << name << std::endl;
+    std::cout << BOLD << "Health      : " << RESET << health << " / " << maxHealth << std::endl;
+    std::cout << BOLD << "Level       : " << RESET << level << std::endl;
+    std::cout << BOLD << "HP Regen    : " << RESET << healthRgn << std::endl;
+    std::cout << BOLD << "Mana        : " << RESET << currMana << " / " << maxMana << std::endl;
+    std::cout << BOLD << "MP Regen    : " << RESET << manaRgn << std::endl;
+    std::cout << BOLD << "Attack Dmg  : " << RESET << atkDamage << std::endl;
+    std::cout << BOLD << "Strength    : " << RESET << strength << std::endl;
+    std::cout << BOLD << "Agility     : " << RESET << agility << std::endl;
+    std::cout << BOLD << "Intelligence: " << RESET << intelligence << std::endl;
+    std::cout << BOLD << "Stunned     : " << RESET << (isStunned ? RED "Yes ⚡" RESET : GREEN "No" RESET) << std::endl;
+    std::cout << BOLD << "Defense     : " << RESET << defense << std::endl;
+
+    std::cout << BOLD << "\nSkills Known:" << RESET << std::endl;
     for (const auto &skill : skills)
     {
-        std::cout << "  - " << skill.getName() << std::endl;
+        std::cout << "  🔹 " << skill.getName() << std::endl;
     }
-    std::cout << "Active Effects: " << std::endl;
+
+    std::cout << BOLD << "\nActive Effects:" << RESET << std::endl;
     for (const auto &effect : activeEffects)
     {
-        std::cout << "  - " << effect->getName() << std::endl;
+        std::cout << "  ✴️  " << effect->getName() << std::endl;
     }
 }
 
