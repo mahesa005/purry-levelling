@@ -151,10 +151,10 @@ increaseMultiplier::increaseMultiplier() : Effect("Increase Multiplier", "Increa
 increaseMultiplier::~increaseMultiplier() {}
 void increaseMultiplier::apply(Unit &target, Unit &source)
 {
-    if (Berserker *berserkerTarget = dynamic_cast<Berserker *>(&target))
+    if (Berserker *berserkerTarget = dynamic_cast<Berserker *>(&source))
     {
         berserkerTarget->setRageMultiplier(berserkerTarget->getRageMultiplier() + 0.5);
-        cout << CYAN << "🔥 [Buff] " << name << " applied: Rage Multiplier now " << berserkerTarget->getRageMultiplier() << " to " << target.getName() << RESET << endl;
+        cout << CYAN << "🔥 [Buff] " << name << " applied: Rage Multiplier now " << berserkerTarget->getRageMultiplier() << " to " << source.getName() << RESET << endl;
     }
     else
     {
