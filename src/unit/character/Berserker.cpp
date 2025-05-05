@@ -64,6 +64,14 @@ float Berserker::getRageMultiplier()
     return rageMultiplier;
 }
 
+void Berserker::setCurrentRageMultiplier(float multiplier) {
+    currentRageMultiplier = multiplier;
+}
+
+float Berserker::getCurrentRageMultiplier() const {
+    return currentRageMultiplier;
+}
+
 void Berserker::attack(Unit& target) {
     int damage = calculateBaseDamage();
     target.takeDamage(damage);

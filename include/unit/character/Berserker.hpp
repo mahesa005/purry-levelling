@@ -18,8 +18,8 @@ public:
     void setRageMultiplier(float multiplier);
     float getRageMultiplier();
 
-    void setCurrentRageMultiplier(float multiplier) { currentRageMultiplier = multiplier; } // Setter for currentRageMultiplier
-    float getCurrentRageMultiplier() const { return currentRageMultiplier; } // Getter for currentRageMultiplier
+    void setCurrentRageMultiplier(float multiplier); // Setter for currentRageMultiplier
+    float getCurrentRageMultiplier() const; // Getter for currentRageMultiplier
 
 
     // berserkerTakeDamage
