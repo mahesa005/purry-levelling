@@ -28,18 +28,32 @@ void Equipment::equipItem(const std::string &slot, Item *item, Unit &unit)
       return;
    }
 
-   // If there's an item already in this slot, remove its effect
-   if (slots[slot])
+   if (slots[slot] != nullptr)
    {
-      slots[slot]->unuseItem(unit);
+      std::cout << "Slot \"" << slot << "\" sudah terisi. Unequip dulu sebelum equip item baru." << std::endl;
+      return;
    }
 
    // Tambahkan efek item baru ke unit
-   item->useItem(unit);
+   if (slots[slot] == nullptr)
+   {
+      item->useItem(unit);
 
-   // Ganti item lama
-   slots[slot] = std::move(item);
-   std::cout << "item equiped" << endl;
+      // Ganti item lama
+      slots[slot] = item;
+      std::cout << "item equiped" << endl;
+   }
+}
+
+Item *Equipment::getWeapon() const
+{
+   auto it = slots.find("WEAPON");
+   if (it != slots.end() && it->second)
+   {
+      return it->second;
+   }
+   // cout << "No weapon equipped." << std::endl;
+   return nullptr;
 }
 
 void Equipment::unequipItem(const std::string &slot, Unit &unit)
@@ -48,7 +62,7 @@ void Equipment::unequipItem(const std::string &slot, Unit &unit)
    if (it != slots.end() && it->second)
    {
       it->second->unuseItem(unit); // hilangkan efek
-      slots.erase(it);             // hapus item dari map
+      it->second = nullptr;        // kosongkan slot
       std::cout << "Unequipped " << slot << std::endl;
    }
    else
@@ -56,27 +70,6 @@ void Equipment::unequipItem(const std::string &slot, Unit &unit)
       std::cout << "No item equipped in slot: " << slot << std::endl;
    }
 }
-
-// void Equipment::unequipItem(const std::string &slot, Character &character)
-// {
-//    auto it = slots.find(slot);
-//    if (it == slots.end() || !it->second)
-//    {
-//       std::cout << "No item equipped in slot: " << slot << std::endl;
-//       return;
-//    }
-
-//    // Hapus efek dari karakter
-//    it->second->unuseItem(character);
-
-//    // Hapus item dari memori jika dialokasikan dengan 'new'
-//    delete it->second;
-
-//    // Hapus entry dari map
-//    slots.erase(it);
-
-//    std::cout << "Unequipped item from slot: " << slot << std::endl;
-// }
 
 Item *Equipment::getItem(const std::string &slot) const
 {
